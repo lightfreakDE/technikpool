@@ -68,4 +68,8 @@ export type * from './models/StocktakeCount.ts';
 export type * from './models/StocktakeEvent.ts';
 export type * from './models/ProductDocument.ts';
 export type * from './models/BillingDismissal.ts';
+export type * from './models/CablingArea.ts';
+export type * from './models/CablingDevice.ts';
+export type * from './models/CablingConnection.ts';
+export type * from './models/CablingUniverse.ts';
 export type * from './commonInputTypes.ts';

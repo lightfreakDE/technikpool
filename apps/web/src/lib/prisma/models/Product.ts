@@ -331,6 +331,7 @@ export type ProductWhereInput = {
 	stocktakeCounts?: Prisma.StocktakeCountListRelationFilter;
 	ports?: Prisma.ProductPortListRelationFilter;
 	dmxModes?: Prisma.DmxModeListRelationFilter;
+	cablingDevices?: Prisma.CablingDeviceListRelationFilter;
 	documents?: Prisma.ProductDocumentListRelationFilter;
 	featuredInBundleTemplates?: Prisma.BundleTemplateListRelationFilter;
 };
@@ -367,6 +368,7 @@ export type ProductOrderByWithRelationInput = {
 	stocktakeCounts?: Prisma.StocktakeCountOrderByRelationAggregateInput;
 	ports?: Prisma.ProductPortOrderByRelationAggregateInput;
 	dmxModes?: Prisma.DmxModeOrderByRelationAggregateInput;
+	cablingDevices?: Prisma.CablingDeviceOrderByRelationAggregateInput;
 	documents?: Prisma.ProductDocumentOrderByRelationAggregateInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateOrderByRelationAggregateInput;
 };
@@ -416,6 +418,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<
 		stocktakeCounts?: Prisma.StocktakeCountListRelationFilter;
 		ports?: Prisma.ProductPortListRelationFilter;
 		dmxModes?: Prisma.DmxModeListRelationFilter;
+		cablingDevices?: Prisma.CablingDeviceListRelationFilter;
 		documents?: Prisma.ProductDocumentListRelationFilter;
 		featuredInBundleTemplates?: Prisma.BundleTemplateListRelationFilter;
 	},
@@ -499,6 +502,7 @@ export type ProductCreateInput = {
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -530,6 +534,7 @@ export type ProductUncheckedCreateInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -561,6 +566,7 @@ export type ProductUpdateInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -592,6 +598,7 @@ export type ProductUncheckedUpdateInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -1506,6 +1513,32 @@ export type ProductUpdateOneRequiredWithoutDocumentsNestedInput = {
 	>;
 };
 
+export type ProductCreateNestedOneWithoutCablingDevicesInput = {
+	create?: Prisma.XOR<
+		Prisma.ProductCreateWithoutCablingDevicesInput,
+		Prisma.ProductUncheckedCreateWithoutCablingDevicesInput
+	>;
+	connectOrCreate?: Prisma.ProductCreateOrConnectWithoutCablingDevicesInput;
+	connect?: Prisma.ProductWhereUniqueInput;
+};
+
+export type ProductUpdateOneRequiredWithoutCablingDevicesNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.ProductCreateWithoutCablingDevicesInput,
+		Prisma.ProductUncheckedCreateWithoutCablingDevicesInput
+	>;
+	connectOrCreate?: Prisma.ProductCreateOrConnectWithoutCablingDevicesInput;
+	upsert?: Prisma.ProductUpsertWithoutCablingDevicesInput;
+	connect?: Prisma.ProductWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.ProductUpdateToOneWithWhereWithoutCablingDevicesInput,
+			Prisma.ProductUpdateWithoutCablingDevicesInput
+		>,
+		Prisma.ProductUncheckedUpdateWithoutCablingDevicesInput
+	>;
+};
+
 export type ProductCreateWithoutCreatedByInput = {
 	id?: string;
 	name: string;
@@ -1532,6 +1565,7 @@ export type ProductCreateWithoutCreatedByInput = {
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -1562,6 +1596,7 @@ export type ProductUncheckedCreateWithoutCreatedByInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -1656,6 +1691,7 @@ export type ProductCreateWithoutManufacturerInput = {
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -1686,6 +1722,7 @@ export type ProductUncheckedCreateWithoutManufacturerInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -1757,6 +1794,7 @@ export type ProductCreateWithoutConnectorARefInput = {
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -1787,6 +1825,7 @@ export type ProductUncheckedCreateWithoutConnectorARefInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -1830,6 +1869,7 @@ export type ProductCreateWithoutConnectorBRefInput = {
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -1860,6 +1900,7 @@ export type ProductUncheckedCreateWithoutConnectorBRefInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -1959,6 +2000,7 @@ export type ProductCreateWithoutPortsInput = {
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -1989,6 +2031,7 @@ export type ProductUncheckedCreateWithoutPortsInput = {
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -2047,6 +2090,7 @@ export type ProductUpdateWithoutPortsInput = {
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -2077,6 +2121,7 @@ export type ProductUncheckedUpdateWithoutPortsInput = {
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -2107,6 +2152,7 @@ export type ProductCreateWithoutDmxModesInput = {
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -2137,6 +2183,7 @@ export type ProductUncheckedCreateWithoutDmxModesInput = {
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -2195,6 +2242,7 @@ export type ProductUpdateWithoutDmxModesInput = {
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -2225,6 +2273,7 @@ export type ProductUncheckedUpdateWithoutDmxModesInput = {
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -2255,6 +2304,7 @@ export type ProductCreateWithoutWaysInput = {
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -2285,6 +2335,7 @@ export type ProductUncheckedCreateWithoutWaysInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -2343,6 +2394,7 @@ export type ProductUpdateWithoutWaysInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -2373,6 +2425,7 @@ export type ProductUncheckedUpdateWithoutWaysInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -2403,6 +2456,7 @@ export type ProductCreateWithoutCategoryInput = {
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -2433,6 +2487,7 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -2504,6 +2559,7 @@ export type ProductCreateWithoutOrgPricesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -2534,6 +2590,7 @@ export type ProductUncheckedCreateWithoutOrgPricesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -2592,6 +2649,7 @@ export type ProductUpdateWithoutOrgPricesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -2622,6 +2680,7 @@ export type ProductUncheckedUpdateWithoutOrgPricesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -2652,6 +2711,7 @@ export type ProductCreateWithoutAssetsInput = {
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -2682,6 +2742,7 @@ export type ProductUncheckedCreateWithoutAssetsInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -2740,6 +2801,7 @@ export type ProductUpdateWithoutAssetsInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -2770,6 +2832,7 @@ export type ProductUncheckedUpdateWithoutAssetsInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -2801,6 +2864,7 @@ export type ProductCreateWithoutFeaturedInBundleTemplatesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 };
 
@@ -2831,6 +2895,7 @@ export type ProductUncheckedCreateWithoutFeaturedInBundleTemplatesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 };
 
@@ -2896,6 +2961,7 @@ export type ProductCreateWithoutInspectionTypesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -2926,6 +2992,7 @@ export type ProductUncheckedCreateWithoutInspectionTypesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -2984,6 +3051,7 @@ export type ProductUpdateWithoutInspectionTypesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3014,6 +3082,7 @@ export type ProductUncheckedUpdateWithoutInspectionTypesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3044,6 +3113,7 @@ export type ProductCreateWithoutOrgInspectionIntervalsInput = {
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -3074,6 +3144,7 @@ export type ProductUncheckedCreateWithoutOrgInspectionIntervalsInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -3132,6 +3203,7 @@ export type ProductUpdateWithoutOrgInspectionIntervalsInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3162,6 +3234,7 @@ export type ProductUncheckedUpdateWithoutOrgInspectionIntervalsInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3192,6 +3265,7 @@ export type ProductCreateWithoutStocktakeLinesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -3222,6 +3296,7 @@ export type ProductUncheckedCreateWithoutStocktakeLinesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -3280,6 +3355,7 @@ export type ProductUpdateWithoutStocktakeLinesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3310,6 +3386,7 @@ export type ProductUncheckedUpdateWithoutStocktakeLinesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3340,6 +3417,7 @@ export type ProductCreateWithoutStocktakeCountsInput = {
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -3370,6 +3448,7 @@ export type ProductUncheckedCreateWithoutStocktakeCountsInput = {
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
@@ -3428,6 +3507,7 @@ export type ProductUpdateWithoutStocktakeCountsInput = {
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3458,6 +3538,7 @@ export type ProductUncheckedUpdateWithoutStocktakeCountsInput = {
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3489,6 +3570,7 @@ export type ProductCreateWithoutDocumentsInput = {
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
 };
 
@@ -3519,6 +3601,7 @@ export type ProductUncheckedCreateWithoutDocumentsInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
 };
 
@@ -3577,6 +3660,7 @@ export type ProductUpdateWithoutDocumentsInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
 
@@ -3607,6 +3691,159 @@ export type ProductUncheckedUpdateWithoutDocumentsInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
+	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
+};
+
+export type ProductCreateWithoutCablingDevicesInput = {
+	id?: string;
+	name: string;
+	imagePath?: string | null;
+	caption?: string | null;
+	details?: string | null;
+	cableType?: string | null;
+	lengthCm?: number | null;
+	isLicense?: boolean;
+	notInterchangeable?: boolean;
+	isContainer?: boolean;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	manufacturer?: Prisma.ManufacturerCreateNestedOneWithoutProductsInput;
+	category: Prisma.CategoryCreateNestedOneWithoutProductsInput;
+	connectorARef?: Prisma.ConnectorCreateNestedOneWithoutProductEndsAInput;
+	connectorBRef?: Prisma.ConnectorCreateNestedOneWithoutProductEndsBInput;
+	ways?: Prisma.CableWayCreateNestedManyWithoutProductInput;
+	inspectionTypes?: Prisma.ProductInspectionTypeCreateNestedManyWithoutProductInput;
+	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalCreateNestedManyWithoutProductInput;
+	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
+	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
+	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
+	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
+	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
+	dmxModes?: Prisma.DmxModeCreateNestedManyWithoutProductInput;
+	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
+	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
+};
+
+export type ProductUncheckedCreateWithoutCablingDevicesInput = {
+	id?: string;
+	name: string;
+	manufacturerId?: string | null;
+	categoryId: string;
+	imagePath?: string | null;
+	caption?: string | null;
+	details?: string | null;
+	cableType?: string | null;
+	connectorAId?: string | null;
+	connectorBId?: string | null;
+	lengthCm?: number | null;
+	isLicense?: boolean;
+	notInterchangeable?: boolean;
+	isContainer?: boolean;
+	createdById?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	ways?: Prisma.CableWayUncheckedCreateNestedManyWithoutProductInput;
+	inspectionTypes?: Prisma.ProductInspectionTypeUncheckedCreateNestedManyWithoutProductInput;
+	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
+	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
+	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
+	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
+	dmxModes?: Prisma.DmxModeUncheckedCreateNestedManyWithoutProductInput;
+	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
+	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
+};
+
+export type ProductCreateOrConnectWithoutCablingDevicesInput = {
+	where: Prisma.ProductWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.ProductCreateWithoutCablingDevicesInput,
+		Prisma.ProductUncheckedCreateWithoutCablingDevicesInput
+	>;
+};
+
+export type ProductUpsertWithoutCablingDevicesInput = {
+	update: Prisma.XOR<
+		Prisma.ProductUpdateWithoutCablingDevicesInput,
+		Prisma.ProductUncheckedUpdateWithoutCablingDevicesInput
+	>;
+	create: Prisma.XOR<
+		Prisma.ProductCreateWithoutCablingDevicesInput,
+		Prisma.ProductUncheckedCreateWithoutCablingDevicesInput
+	>;
+	where?: Prisma.ProductWhereInput;
+};
+
+export type ProductUpdateToOneWithWhereWithoutCablingDevicesInput = {
+	where?: Prisma.ProductWhereInput;
+	data: Prisma.XOR<
+		Prisma.ProductUpdateWithoutCablingDevicesInput,
+		Prisma.ProductUncheckedUpdateWithoutCablingDevicesInput
+	>;
+};
+
+export type ProductUpdateWithoutCablingDevicesInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	imagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cableType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	lengthCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+	isLicense?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	notInterchangeable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	isContainer?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	manufacturer?: Prisma.ManufacturerUpdateOneWithoutProductsNestedInput;
+	category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput;
+	connectorARef?: Prisma.ConnectorUpdateOneWithoutProductEndsANestedInput;
+	connectorBRef?: Prisma.ConnectorUpdateOneWithoutProductEndsBNestedInput;
+	ways?: Prisma.CableWayUpdateManyWithoutProductNestedInput;
+	inspectionTypes?: Prisma.ProductInspectionTypeUpdateManyWithoutProductNestedInput;
+	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUpdateManyWithoutProductNestedInput;
+	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
+	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
+	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
+	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
+	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
+	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
+};
+
+export type ProductUncheckedUpdateWithoutCablingDevicesInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	manufacturerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	categoryId?: Prisma.StringFieldUpdateOperationsInput | string;
+	imagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cableType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	connectorAId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	connectorBId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	lengthCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+	isLicense?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	notInterchangeable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	isContainer?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	ways?: Prisma.CableWayUncheckedUpdateManyWithoutProductNestedInput;
+	inspectionTypes?: Prisma.ProductInspectionTypeUncheckedUpdateManyWithoutProductNestedInput;
+	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
+	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
+	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
+	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
+	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
 
@@ -3655,6 +3892,7 @@ export type ProductUpdateWithoutCreatedByInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3685,6 +3923,7 @@ export type ProductUncheckedUpdateWithoutCreatedByInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3753,6 +3992,7 @@ export type ProductUpdateWithoutManufacturerInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3783,6 +4023,7 @@ export type ProductUncheckedUpdateWithoutManufacturerInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3870,6 +4111,7 @@ export type ProductUpdateWithoutConnectorARefInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3900,6 +4142,7 @@ export type ProductUncheckedUpdateWithoutConnectorARefInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3949,6 +4192,7 @@ export type ProductUpdateWithoutConnectorBRefInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -3979,6 +4223,7 @@ export type ProductUncheckedUpdateWithoutConnectorBRefInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -4047,6 +4292,7 @@ export type ProductUpdateWithoutCategoryInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -4077,6 +4323,7 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
 };
@@ -4127,6 +4374,7 @@ export type ProductUpdateWithoutFeaturedInBundleTemplatesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
 };
 
@@ -4157,6 +4405,7 @@ export type ProductUncheckedUpdateWithoutFeaturedInBundleTemplatesInput = {
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	dmxModes?: Prisma.DmxModeUncheckedUpdateManyWithoutProductNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
 };
 
@@ -4194,6 +4443,7 @@ export type ProductCountOutputType = {
 	stocktakeCounts: number;
 	ports: number;
 	dmxModes: number;
+	cablingDevices: number;
 	documents: number;
 	featuredInBundleTemplates: number;
 };
@@ -4210,6 +4460,7 @@ export type ProductCountOutputTypeSelect<
 	stocktakeCounts?: boolean | ProductCountOutputTypeCountStocktakeCountsArgs;
 	ports?: boolean | ProductCountOutputTypeCountPortsArgs;
 	dmxModes?: boolean | ProductCountOutputTypeCountDmxModesArgs;
+	cablingDevices?: boolean | ProductCountOutputTypeCountCablingDevicesArgs;
 	documents?: boolean | ProductCountOutputTypeCountDocumentsArgs;
 	featuredInBundleTemplates?: boolean | ProductCountOutputTypeCountFeaturedInBundleTemplatesArgs;
 };
@@ -4310,6 +4561,15 @@ export type ProductCountOutputTypeCountDmxModesArgs<
 /**
  * ProductCountOutputType without action
  */
+export type ProductCountOutputTypeCountCablingDevicesArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.CablingDeviceWhereInput;
+};
+
+/**
+ * ProductCountOutputType without action
+ */
 export type ProductCountOutputTypeCountDocumentsArgs<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = {
@@ -4360,6 +4620,7 @@ export type ProductSelect<
 		stocktakeCounts?: boolean | Prisma.Product$stocktakeCountsArgs<ExtArgs>;
 		ports?: boolean | Prisma.Product$portsArgs<ExtArgs>;
 		dmxModes?: boolean | Prisma.Product$dmxModesArgs<ExtArgs>;
+		cablingDevices?: boolean | Prisma.Product$cablingDevicesArgs<ExtArgs>;
 		documents?: boolean | Prisma.Product$documentsArgs<ExtArgs>;
 		featuredInBundleTemplates?: boolean | Prisma.Product$featuredInBundleTemplatesArgs<ExtArgs>;
 		_count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>;
@@ -4486,6 +4747,7 @@ export type ProductInclude<
 	stocktakeCounts?: boolean | Prisma.Product$stocktakeCountsArgs<ExtArgs>;
 	ports?: boolean | Prisma.Product$portsArgs<ExtArgs>;
 	dmxModes?: boolean | Prisma.Product$dmxModesArgs<ExtArgs>;
+	cablingDevices?: boolean | Prisma.Product$cablingDevicesArgs<ExtArgs>;
 	documents?: boolean | Prisma.Product$documentsArgs<ExtArgs>;
 	featuredInBundleTemplates?: boolean | Prisma.Product$featuredInBundleTemplatesArgs<ExtArgs>;
 	_count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>;
@@ -4539,6 +4801,7 @@ export type $ProductPayload<
 		 * DMX modes, on a fixture. Empty on everything else.
 		 */
 		dmxModes: Prisma.$DmxModePayload<ExtArgs>[];
+		cablingDevices: Prisma.$CablingDevicePayload<ExtArgs>[];
 		documents: Prisma.$ProductDocumentPayload<ExtArgs>[];
 		featuredInBundleTemplates: Prisma.$BundleTemplatePayload<ExtArgs>[];
 	};
@@ -5302,6 +5565,17 @@ export interface Prisma__ProductClient<
 	): Prisma.PrismaPromise<
 		| runtime.Types.Result.GetResult<
 				Prisma.$DmxModePayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
+	cablingDevices<T extends Prisma.Product$cablingDevicesArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.Product$cablingDevicesArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$CablingDevicePayload<ExtArgs>,
 				T,
 				'findMany',
 				GlobalOmitOptions
@@ -6133,6 +6407,33 @@ export type Product$dmxModesArgs<
 	take?: number;
 	skip?: number;
 	distinct?: Prisma.DmxModeScalarFieldEnum | Prisma.DmxModeScalarFieldEnum[];
+};
+
+/**
+ * Product.cablingDevices
+ */
+export type Product$cablingDevicesArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the CablingDevice
+	 */
+	select?: Prisma.CablingDeviceSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the CablingDevice
+	 */
+	omit?: Prisma.CablingDeviceOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.CablingDeviceInclude<ExtArgs> | null;
+	where?: Prisma.CablingDeviceWhereInput;
+	orderBy?:
+		Prisma.CablingDeviceOrderByWithRelationInput | Prisma.CablingDeviceOrderByWithRelationInput[];
+	cursor?: Prisma.CablingDeviceWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?: Prisma.CablingDeviceScalarFieldEnum | Prisma.CablingDeviceScalarFieldEnum[];
 };
 
 /**

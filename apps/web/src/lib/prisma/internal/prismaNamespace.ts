@@ -450,7 +450,11 @@ export const ModelName = {
 	StocktakeCount: 'StocktakeCount',
 	StocktakeEvent: 'StocktakeEvent',
 	ProductDocument: 'ProductDocument',
-	BillingDismissal: 'BillingDismissal'
+	BillingDismissal: 'BillingDismissal',
+	CablingArea: 'CablingArea',
+	CablingDevice: 'CablingDevice',
+	CablingConnection: 'CablingConnection',
+	CablingUniverse: 'CablingUniverse'
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -531,7 +535,11 @@ export type TypeMap<
 			| 'stocktakeCount'
 			| 'stocktakeEvent'
 			| 'productDocument'
-			| 'billingDismissal';
+			| 'billingDismissal'
+			| 'cablingArea'
+			| 'cablingDevice'
+			| 'cablingConnection'
+			| 'cablingUniverse';
 		txIsolationLevel: TransactionIsolationLevel;
 	};
 	model: {
@@ -5096,6 +5104,305 @@ export type TypeMap<
 				};
 			};
 		};
+		CablingArea: {
+			payload: Prisma.$CablingAreaPayload<ExtArgs>;
+			fields: Prisma.CablingAreaFieldRefs;
+			operations: {
+				findUnique: {
+					args: Prisma.CablingAreaFindUniqueArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingAreaPayload> | null;
+				};
+				findUniqueOrThrow: {
+					args: Prisma.CablingAreaFindUniqueOrThrowArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingAreaPayload>;
+				};
+				findFirst: {
+					args: Prisma.CablingAreaFindFirstArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingAreaPayload> | null;
+				};
+				findFirstOrThrow: {
+					args: Prisma.CablingAreaFindFirstOrThrowArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingAreaPayload>;
+				};
+				findMany: {
+					args: Prisma.CablingAreaFindManyArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingAreaPayload>[];
+				};
+				create: {
+					args: Prisma.CablingAreaCreateArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingAreaPayload>;
+				};
+				createMany: {
+					args: Prisma.CablingAreaCreateManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				createManyAndReturn: {
+					args: Prisma.CablingAreaCreateManyAndReturnArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingAreaPayload>[];
+				};
+				delete: {
+					args: Prisma.CablingAreaDeleteArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingAreaPayload>;
+				};
+				update: {
+					args: Prisma.CablingAreaUpdateArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingAreaPayload>;
+				};
+				deleteMany: {
+					args: Prisma.CablingAreaDeleteManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				updateMany: {
+					args: Prisma.CablingAreaUpdateManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				updateManyAndReturn: {
+					args: Prisma.CablingAreaUpdateManyAndReturnArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingAreaPayload>[];
+				};
+				upsert: {
+					args: Prisma.CablingAreaUpsertArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingAreaPayload>;
+				};
+				aggregate: {
+					args: Prisma.CablingAreaAggregateArgs<ExtArgs>;
+					result: runtime.Types.Utils.Optional<Prisma.AggregateCablingArea>;
+				};
+				groupBy: {
+					args: Prisma.CablingAreaGroupByArgs<ExtArgs>;
+					result: runtime.Types.Utils.Optional<Prisma.CablingAreaGroupByOutputType>[];
+				};
+				count: {
+					args: Prisma.CablingAreaCountArgs<ExtArgs>;
+					result: runtime.Types.Utils.Optional<Prisma.CablingAreaCountAggregateOutputType> | number;
+				};
+			};
+		};
+		CablingDevice: {
+			payload: Prisma.$CablingDevicePayload<ExtArgs>;
+			fields: Prisma.CablingDeviceFieldRefs;
+			operations: {
+				findUnique: {
+					args: Prisma.CablingDeviceFindUniqueArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingDevicePayload> | null;
+				};
+				findUniqueOrThrow: {
+					args: Prisma.CablingDeviceFindUniqueOrThrowArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingDevicePayload>;
+				};
+				findFirst: {
+					args: Prisma.CablingDeviceFindFirstArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingDevicePayload> | null;
+				};
+				findFirstOrThrow: {
+					args: Prisma.CablingDeviceFindFirstOrThrowArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingDevicePayload>;
+				};
+				findMany: {
+					args: Prisma.CablingDeviceFindManyArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingDevicePayload>[];
+				};
+				create: {
+					args: Prisma.CablingDeviceCreateArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingDevicePayload>;
+				};
+				createMany: {
+					args: Prisma.CablingDeviceCreateManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				createManyAndReturn: {
+					args: Prisma.CablingDeviceCreateManyAndReturnArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingDevicePayload>[];
+				};
+				delete: {
+					args: Prisma.CablingDeviceDeleteArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingDevicePayload>;
+				};
+				update: {
+					args: Prisma.CablingDeviceUpdateArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingDevicePayload>;
+				};
+				deleteMany: {
+					args: Prisma.CablingDeviceDeleteManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				updateMany: {
+					args: Prisma.CablingDeviceUpdateManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				updateManyAndReturn: {
+					args: Prisma.CablingDeviceUpdateManyAndReturnArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingDevicePayload>[];
+				};
+				upsert: {
+					args: Prisma.CablingDeviceUpsertArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingDevicePayload>;
+				};
+				aggregate: {
+					args: Prisma.CablingDeviceAggregateArgs<ExtArgs>;
+					result: runtime.Types.Utils.Optional<Prisma.AggregateCablingDevice>;
+				};
+				groupBy: {
+					args: Prisma.CablingDeviceGroupByArgs<ExtArgs>;
+					result: runtime.Types.Utils.Optional<Prisma.CablingDeviceGroupByOutputType>[];
+				};
+				count: {
+					args: Prisma.CablingDeviceCountArgs<ExtArgs>;
+					result:
+						runtime.Types.Utils.Optional<Prisma.CablingDeviceCountAggregateOutputType> | number;
+				};
+			};
+		};
+		CablingConnection: {
+			payload: Prisma.$CablingConnectionPayload<ExtArgs>;
+			fields: Prisma.CablingConnectionFieldRefs;
+			operations: {
+				findUnique: {
+					args: Prisma.CablingConnectionFindUniqueArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingConnectionPayload> | null;
+				};
+				findUniqueOrThrow: {
+					args: Prisma.CablingConnectionFindUniqueOrThrowArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingConnectionPayload>;
+				};
+				findFirst: {
+					args: Prisma.CablingConnectionFindFirstArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingConnectionPayload> | null;
+				};
+				findFirstOrThrow: {
+					args: Prisma.CablingConnectionFindFirstOrThrowArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingConnectionPayload>;
+				};
+				findMany: {
+					args: Prisma.CablingConnectionFindManyArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingConnectionPayload>[];
+				};
+				create: {
+					args: Prisma.CablingConnectionCreateArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingConnectionPayload>;
+				};
+				createMany: {
+					args: Prisma.CablingConnectionCreateManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				createManyAndReturn: {
+					args: Prisma.CablingConnectionCreateManyAndReturnArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingConnectionPayload>[];
+				};
+				delete: {
+					args: Prisma.CablingConnectionDeleteArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingConnectionPayload>;
+				};
+				update: {
+					args: Prisma.CablingConnectionUpdateArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingConnectionPayload>;
+				};
+				deleteMany: {
+					args: Prisma.CablingConnectionDeleteManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				updateMany: {
+					args: Prisma.CablingConnectionUpdateManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				updateManyAndReturn: {
+					args: Prisma.CablingConnectionUpdateManyAndReturnArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingConnectionPayload>[];
+				};
+				upsert: {
+					args: Prisma.CablingConnectionUpsertArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingConnectionPayload>;
+				};
+				aggregate: {
+					args: Prisma.CablingConnectionAggregateArgs<ExtArgs>;
+					result: runtime.Types.Utils.Optional<Prisma.AggregateCablingConnection>;
+				};
+				groupBy: {
+					args: Prisma.CablingConnectionGroupByArgs<ExtArgs>;
+					result: runtime.Types.Utils.Optional<Prisma.CablingConnectionGroupByOutputType>[];
+				};
+				count: {
+					args: Prisma.CablingConnectionCountArgs<ExtArgs>;
+					result:
+						runtime.Types.Utils.Optional<Prisma.CablingConnectionCountAggregateOutputType> | number;
+				};
+			};
+		};
+		CablingUniverse: {
+			payload: Prisma.$CablingUniversePayload<ExtArgs>;
+			fields: Prisma.CablingUniverseFieldRefs;
+			operations: {
+				findUnique: {
+					args: Prisma.CablingUniverseFindUniqueArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingUniversePayload> | null;
+				};
+				findUniqueOrThrow: {
+					args: Prisma.CablingUniverseFindUniqueOrThrowArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingUniversePayload>;
+				};
+				findFirst: {
+					args: Prisma.CablingUniverseFindFirstArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingUniversePayload> | null;
+				};
+				findFirstOrThrow: {
+					args: Prisma.CablingUniverseFindFirstOrThrowArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingUniversePayload>;
+				};
+				findMany: {
+					args: Prisma.CablingUniverseFindManyArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingUniversePayload>[];
+				};
+				create: {
+					args: Prisma.CablingUniverseCreateArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingUniversePayload>;
+				};
+				createMany: {
+					args: Prisma.CablingUniverseCreateManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				createManyAndReturn: {
+					args: Prisma.CablingUniverseCreateManyAndReturnArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingUniversePayload>[];
+				};
+				delete: {
+					args: Prisma.CablingUniverseDeleteArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingUniversePayload>;
+				};
+				update: {
+					args: Prisma.CablingUniverseUpdateArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingUniversePayload>;
+				};
+				deleteMany: {
+					args: Prisma.CablingUniverseDeleteManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				updateMany: {
+					args: Prisma.CablingUniverseUpdateManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				updateManyAndReturn: {
+					args: Prisma.CablingUniverseUpdateManyAndReturnArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingUniversePayload>[];
+				};
+				upsert: {
+					args: Prisma.CablingUniverseUpsertArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$CablingUniversePayload>;
+				};
+				aggregate: {
+					args: Prisma.CablingUniverseAggregateArgs<ExtArgs>;
+					result: runtime.Types.Utils.Optional<Prisma.AggregateCablingUniverse>;
+				};
+				groupBy: {
+					args: Prisma.CablingUniverseGroupByArgs<ExtArgs>;
+					result: runtime.Types.Utils.Optional<Prisma.CablingUniverseGroupByOutputType>[];
+				};
+				count: {
+					args: Prisma.CablingUniverseCountArgs<ExtArgs>;
+					result:
+						runtime.Types.Utils.Optional<Prisma.CablingUniverseCountAggregateOutputType> | number;
+				};
+			};
+		};
 	};
 } & {
 	other: {
@@ -6134,6 +6441,68 @@ export const BillingDismissalScalarFieldEnum = {
 export type BillingDismissalScalarFieldEnum =
 	(typeof BillingDismissalScalarFieldEnum)[keyof typeof BillingDismissalScalarFieldEnum];
 
+export const CablingAreaScalarFieldEnum = {
+	id: 'id',
+	productionId: 'productionId',
+	name: 'name',
+	sortOrder: 'sortOrder'
+} as const;
+
+export type CablingAreaScalarFieldEnum =
+	(typeof CablingAreaScalarFieldEnum)[keyof typeof CablingAreaScalarFieldEnum];
+
+export const CablingDeviceScalarFieldEnum = {
+	id: 'id',
+	productionId: 'productionId',
+	productId: 'productId',
+	productionItemId: 'productionItemId',
+	areaId: 'areaId',
+	name: 'name',
+	notes: 'notes',
+	ip: 'ip',
+	dmxModeId: 'dmxModeId',
+	dmxChannels: 'dmxChannels',
+	dmxUniverse: 'dmxUniverse',
+	dmxAddress: 'dmxAddress',
+	dmxLinkId: 'dmxLinkId',
+	portLabels: 'portLabels',
+	portUniverses: 'portUniverses',
+	sortOrder: 'sortOrder',
+	createdAt: 'createdAt'
+} as const;
+
+export type CablingDeviceScalarFieldEnum =
+	(typeof CablingDeviceScalarFieldEnum)[keyof typeof CablingDeviceScalarFieldEnum];
+
+export const CablingConnectionScalarFieldEnum = {
+	id: 'id',
+	productionId: 'productionId',
+	aDeviceId: 'aDeviceId',
+	aPort: 'aPort',
+	bDeviceId: 'bDeviceId',
+	bPort: 'bPort',
+	label: 'label',
+	cableType: 'cableType',
+	lengthCm: 'lengthCm',
+	status: 'status',
+	notes: 'notes',
+	createdAt: 'createdAt'
+} as const;
+
+export type CablingConnectionScalarFieldEnum =
+	(typeof CablingConnectionScalarFieldEnum)[keyof typeof CablingConnectionScalarFieldEnum];
+
+export const CablingUniverseScalarFieldEnum = {
+	id: 'id',
+	productionId: 'productionId',
+	number: 'number',
+	name: 'name',
+	align: 'align'
+} as const;
+
+export type CablingUniverseScalarFieldEnum =
+	(typeof CablingUniverseScalarFieldEnum)[keyof typeof CablingUniverseScalarFieldEnum];
+
 export const SortOrder = {
 	asc: 'asc',
 	desc: 'desc'
@@ -6506,6 +6875,10 @@ export type GlobalOmitConfig = {
 	stocktakeEvent?: Prisma.StocktakeEventOmit;
 	productDocument?: Prisma.ProductDocumentOmit;
 	billingDismissal?: Prisma.BillingDismissalOmit;
+	cablingArea?: Prisma.CablingAreaOmit;
+	cablingDevice?: Prisma.CablingDeviceOmit;
+	cablingConnection?: Prisma.CablingConnectionOmit;
+	cablingUniverse?: Prisma.CablingUniverseOmit;
 };
 
 /* Types for Logging */

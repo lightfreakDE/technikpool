@@ -516,6 +516,8 @@ model DmxMode {
   channels  Int
   sortOrder Int     @default(0)
 
+  cablingDevices CablingDevice[]
+
   @@index([productId])
 }
 
@@ -677,6 +679,7 @@ model Product {
   ports           ProductPort[]
   /// DMX modes, on a fixture. Empty on everything else.
   dmxModes        DmxMode[]
+  cablingDevices  CablingDevice[]
   documents       ProductDocument[]
 
   featuredInBundleTemplates BundleTemplate[] @relation("BundleTemplateFeaturedProducts")
@@ -965,6 +968,11 @@ model Production {
   offers            Offer[]
   invoices          Invoice[]
 
+  cablingAreas       CablingArea[]
+  cablingDevices     CablingDevice[]
+  cablingConnections CablingConnection[]
+  cablingUniverses   CablingUniverse[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -1060,6 +1068,8 @@ model ProductionItem {
   packedInItemId String?
   packedIn       ProductionItem?  @relation("PackedIn", fields: [packedInItemId], references: [id], onDelete: SetNull)
   packedItems    ProductionItem[] @relation("PackedIn")
+
+  cablingDevices CablingDevice[]
 
   @@unique([productionId, assetId])
   @@index([packedInItemId])
@@ -1981,4 +1991,105 @@ model BillingDismissal {
   createdAt      DateTime     @default(now())
 
   @@unique([productionId, organizationId])
+}
+
+// ── Cabling plan (Verkabelung) ───────────────────────────────────────────────
+// What is plugged into what on a production: devices placed in areas, the
+// cables between their ports, and the DMX universes the patch is worked out
+// from. Rules in src/lib/cabling.ts (pure) and services/cabling.ts. Nothing
+// here books, moves or changes a unit — the plan sits beside the bookings.
+
+/// A place on site the plan is sorted by — "FOH", "Bühne links", "Regie".
+model CablingArea {
+  id           String     @id @default(cuid())
+  productionId String
+  production   Production @relation(fields: [productionId], references: [id], onDelete: Cascade)
+  name         String
+  sortOrder    Int        @default(0)
+
+  devices CablingDevice[]
+
+  @@index([productionId])
+}
+
+/// One device in the plan. Its ports are its product's panel
+/// (`ProductPort`, named by `portNames`), so a device is always a catalogue
+/// product. Linked to a booked unit where there is one; a venue's own desk is
+/// a product with no booking.
+model CablingDevice {
+  id               String          @id @default(cuid())
+  productionId     String
+  production       Production      @relation(fields: [productionId], references: [id], onDelete: Cascade)
+  productId        String
+  product          Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productionItemId String?
+  productionItem   ProductionItem? @relation(fields: [productionItemId], references: [id], onDelete: SetNull)
+  areaId           String?
+  area             CablingArea?    @relation(fields: [areaId], references: [id], onDelete: SetNull)
+  /// What the plan calls it — "L3", "Pult", "Stagebox 1".
+  name             String
+  notes            String?
+  ip               String?
+  /// The fixture's mode; its channel count is the footprint unless
+  /// `dmxChannels` says otherwise.
+  dmxModeId        String?
+  dmxMode          DmxMode?        @relation(fields: [dmxModeId], references: [id], onDelete: SetNull)
+  dmxChannels      Int?
+  /// Set by hand for a fixture not reached by a cable (wireless DMX).
+  dmxUniverse      Int?
+  /// A pinned start address; null = worked out from the chain.
+  dmxAddress       Int?
+  /// Shares the address of another device (blinders doing the same thing).
+  dmxLinkId        String?
+  dmxLink          CablingDevice?  @relation("CablingDmxLink", fields: [dmxLinkId], references: [id], onDelete: SetNull)
+  dmxLinked        CablingDevice[] @relation("CablingDmxLink")
+  /// What sits on a port, by port name — "Gesang Max", "Main L".
+  portLabels       Json            @default("{}")
+  /// The universe an output sends, by port name — a node's or desk's DMX outs.
+  portUniverses    Json            @default("{}")
+  sortOrder        Int             @default(0)
+
+  connectionsA CablingConnection[] @relation("CablingConnectionA")
+  connectionsB CablingConnection[] @relation("CablingConnectionB")
+
+  createdAt DateTime @default(now())
+
+  @@index([productionId])
+}
+
+/// One cable, port to port.
+model CablingConnection {
+  id           String        @id @default(cuid())
+  productionId String
+  production   Production    @relation(fields: [productionId], references: [id], onDelete: Cascade)
+  aDeviceId    String
+  aDevice      CablingDevice @relation("CablingConnectionA", fields: [aDeviceId], references: [id], onDelete: Cascade)
+  aPort        String
+  bDeviceId    String
+  bDevice      CablingDevice @relation("CablingConnectionB", fields: [bDeviceId], references: [id], onDelete: Cascade)
+  bPort        String
+  /// The cable's number on its tape — "T12", "L3".
+  label        String?
+  cableType    String?
+  lengthCm     Int?
+  /// `planned`, `laid` or `tested`.
+  status       String        @default("planned")
+  notes        String?
+
+  createdAt DateTime @default(now())
+
+  @@index([productionId])
+}
+
+/// A DMX universe's name and how addresses are laid out in it.
+model CablingUniverse {
+  id           String     @id @default(cuid())
+  productionId String
+  production   Production @relation(fields: [productionId], references: [id], onDelete: Cascade)
+  number       Int
+  name         String?
+  /// `dense`, `x1_10`, `x0_10`, `x1_100` (`DMX_ALIGN_MODES`).
+  align        String     @default("dense")
+
+  @@unique([productionId, number])
 }

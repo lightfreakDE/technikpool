@@ -324,6 +324,14 @@ export function messageForErrorCode(code: AppErrorCode, params: ErrorParams = []
 			return 'A production cannot take over its own equipment.';
 		case 'production_cancelled':
 			return 'This production has been cancelled — reopen it before booking anything onto it.';
+		case 'cabling_same_port':
+			return 'A cable needs two different ports.';
+		case 'cabling_name_required':
+			return 'Please enter a name.';
+		case 'cabling_mixed_productions':
+			return 'These devices belong to different productions.';
+		case 'cabling_product_has_no_ports':
+			return `No connectors on ${p0} yet — add them to the product's panel first.`;
 		case 'production_already_cancelled':
 			return 'This production has already been cancelled.';
 		case 'production_not_cancelled':

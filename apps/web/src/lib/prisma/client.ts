@@ -406,3 +406,26 @@ export type ProductDocument = Prisma.ProductDocumentModel;
  *
  */
 export type BillingDismissal = Prisma.BillingDismissalModel;
+/**
+ * Model CablingArea
+ * A place on site the plan is sorted by — "FOH", "Bühne links", "Regie".
+ */
+export type CablingArea = Prisma.CablingAreaModel;
+/**
+ * Model CablingDevice
+ * One device in the plan. Its ports are its product's panel
+ * (`ProductPort`, named by `portNames`), so a device is always a catalogue
+ * product. Linked to a booked unit where there is one; a venue's own desk is
+ * a product with no booking.
+ */
+export type CablingDevice = Prisma.CablingDeviceModel;
+/**
+ * Model CablingConnection
+ * One cable, port to port.
+ */
+export type CablingConnection = Prisma.CablingConnectionModel;
+/**
+ * Model CablingUniverse
+ * A DMX universe's name and how addresses are laid out in it.
+ */
+export type CablingUniverse = Prisma.CablingUniverseModel;

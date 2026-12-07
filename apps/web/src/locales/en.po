@@ -149,6 +149,8 @@ msgstr "Org"
 #: src/routes/inspections/+page.svelte
 #: src/routes/invoices/+page.svelte
 #: src/routes/offers/+page.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
 #: src/routes/products/[id]/product-detail.svelte
 msgid "Status"
 msgstr "Status"
@@ -231,6 +233,7 @@ msgstr "Crew"
 #: src/routes/orgs/[id]/equipment/locations/+page.svelte
 #: src/routes/orgs/[id]/qualification-dialog.svelte
 #: src/routes/orgs/[id]/rental-terms-card.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
 #: src/routes/productions/[id]/copy-equipment-modal.svelte
 #: src/routes/productions/[id]/handout-detail.svelte
 #: src/routes/productions/[id]/handout-detail.svelte
@@ -281,6 +284,7 @@ msgstr "Adding…"
 #: src/lib/components/ui/data-view/DataView.svelte
 #: src/routes/admin/inspection-types/+page.svelte
 #: src/routes/assets/bundles/[id]/bundle-detail.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
 #: src/routes/productions/[id]/production-detail.svelte
 #: src/routes/productions/[id]/production-detail.svelte
 msgid "Add"
@@ -304,6 +308,7 @@ msgstr "No crew members added yet."
 #: src/routes/orgs/[id]/equipment/locations/+page.svelte
 #: src/routes/orgs/[id]/general/+page.svelte
 #: src/routes/productions/+page.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
 #: src/routes/profile/+page.svelte
 #: src/routes/profile/+page.svelte
 #: src/routes/stocktakes/+page.svelte
@@ -330,6 +335,8 @@ msgstr "Email"
 #: src/routes/assets/bundles/new/+page.svelte
 #: src/routes/orgs/[id]/+page.svelte
 #: src/routes/orgs/[id]/org-logo-card.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
 #: src/routes/productions/[id]/production-detail.svelte
 #: src/routes/productions/[id]/production-detail.svelte
 #: src/routes/productions/[id]/production-detail.svelte
@@ -555,6 +562,7 @@ msgstr "Broken"
 #~ msgid "Product catalog — equipment models and their stock levels."
 #~ msgstr "Product catalog — equipment models and their stock levels."
 
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
 #: src/routes/stocktakes/new/+page.svelte
 msgid "Search products…"
 msgstr "Search products…"
@@ -947,6 +955,8 @@ msgstr "Owning Organization"
 #: src/lib/components/ui/creatable-select/creatable-select.svelte
 #: src/lib/components/ui/data-view/DataView.svelte
 #: src/routes/assets/by-location/+page.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
 #: src/routes/productions/[id]/equipment/equipment-planner.svelte
 #: src/routes/stocktakes/[id]/stocktake-detail.svelte
 msgid "Search…"
@@ -956,6 +966,7 @@ msgstr "Search…"
 #: src/lib/components/ui/creatable-select/creatable-select.svelte
 #: src/lib/components/ui/location-select/location-select.svelte
 #: src/lib/components/ui/production-select/production-select.svelte
+#: src/routes/productions/[id]/cabling/port-picker.svelte
 msgid "ArrowDown"
 msgstr "ArrowDown"
 
@@ -968,12 +979,14 @@ msgstr "ArrowDown"
 #: src/routes/assets/new/cables/+page.svelte
 #: src/routes/assets/new/cables/+page.svelte
 #: src/routes/assets/new/cables/+page.svelte
+#: src/routes/productions/[id]/cabling/port-picker.svelte
 msgid "Enter"
 msgstr "Enter"
 
 #: src/lib/components/ui/creatable-select/creatable-select.svelte
 #: src/lib/components/ui/location-select/location-select.svelte
 #: src/lib/components/ui/production-select/production-select.svelte
+#: src/routes/productions/[id]/cabling/port-picker.svelte
 msgid "ArrowUp"
 msgstr "ArrowUp"
 
@@ -983,6 +996,7 @@ msgstr "ArrowUp"
 #: src/lib/components/ui/modal/modal.svelte
 #: src/lib/components/ui/org-multi-select/org-multi-select.svelte
 #: src/lib/components/ui/production-select/production-select.svelte
+#: src/routes/productions/[id]/cabling/port-picker.svelte
 #: src/routes/share/[id]/[signature]/+page.svelte
 msgid "Escape"
 msgstr "Escape"
@@ -1103,6 +1117,8 @@ msgstr "Loading…"
 msgid "No assets in this bundle yet. Click \"Add Assets\" to get started."
 msgstr "No assets in this bundle yet. Click \"Add Assets\" to get started."
 
+#: src/routes/productions/[id]/cabling/cabling-planner.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
 #: src/routes/productions/[id]/crew-passes/+page.svelte
 #: src/routes/productions/[id]/production-detail.svelte
 #: src/routes/stocktakes/[id]/stocktake-detail.svelte
@@ -1334,6 +1350,7 @@ msgstr "Asset"
 #: src/routes/orgs/[id]/billing/+page.svelte
 #: src/routes/orgs/[id]/equipment/locations/+page.svelte
 #: src/routes/orgs/[id]/rental-terms-card.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
 msgid "Edit"
 msgstr "Edit"
 
@@ -1398,6 +1415,7 @@ msgstr "Location"
 #: src/routes/orgs/[id]/general/+page.svelte
 #: src/routes/orgs/[id]/qualification-dialog.svelte
 #: src/routes/orgs/[id]/rental-terms-card.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
 #: src/routes/productions/[id]/production-detail.svelte
 #: src/routes/productions/[id]/production-detail.svelte
 #: src/routes/productions/[id]/production-detail.svelte
@@ -1421,6 +1439,8 @@ msgstr "No locations yet. Create one in <0>Locations</0>."
 #: src/lib/components/ui/address-input/address-input.svelte
 #: src/lib/components/ui/org-snapshot-banner/org-snapshot-banner.svelte
 #: src/routes/orgs/[id]/billing/+page.svelte
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
 #: src/routes/productions/[id]/production-detail.svelte
 #: src/routes/productions/new/+page.svelte
 msgid "Address"
@@ -1866,6 +1886,7 @@ msgstr "OK"
 
 #: src/routes/+error.svelte
 #: src/routes/checkout/+page.svelte
+#: src/routes/productions/[id]/cabling/checks-tab.svelte
 msgid "Error"
 msgstr "Error"
 
@@ -1873,6 +1894,7 @@ msgstr "Error"
 msgid "Search locations…"
 msgstr "Search locations…"
 
+#: src/lib/cabling-issues.svelte.ts
 #: src/routes/assets/+page.svelte
 #: src/routes/assets/license-list.svelte
 #: src/routes/products/dguv-quick.svelte
@@ -1880,6 +1902,8 @@ msgid "All"
 msgstr "All"
 
 #: src/lib/components/ui/org-multi-select/org-multi-select.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
 #: src/routes/products/dguv-quick.svelte
 msgid "Select all"
 msgstr "Select all"
@@ -2458,6 +2482,8 @@ msgstr "Devices | Technikpool"
 #: src/routes/assets/+page.svelte
 #: src/routes/assets/bundles/[id]/bundle-detail.svelte
 #: src/routes/orgs/+page.svelte
+#: src/routes/productions/[id]/cabling/cabling-planner.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
 #: src/routes/products/dguv-quick.svelte
 msgid "Devices"
 msgstr "Devices"
@@ -2561,6 +2587,9 @@ msgstr "Use <0/> for the full visible asset tag or <1/> for just the number."
 msgid "Use org prefix"
 msgstr "Use org prefix"
 
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
 #: src/routes/stickers/+page.svelte
 msgid "From"
 msgstr "From"
@@ -2826,6 +2855,8 @@ msgstr "Inspector"
 
 #: src/lib/components/ui/inspection-dialog/inspection-dialog.svelte
 #: src/routes/assets/[id]/asset-detail.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
 msgid "Notes"
 msgstr "Notes"
 
@@ -3669,6 +3700,7 @@ msgid "No organizations"
 msgstr "No organizations"
 
 #: src/lib/components/ui/org-multi-select/org-multi-select.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
 msgid "Select none"
 msgstr "Select none"
 
@@ -4280,6 +4312,10 @@ msgstr "Only possible while it has never been booked, scanned, inspected or bill
 #: src/routes/admin/connectors/+page.svelte
 #: src/routes/admin/users/+page.svelte
 #: src/routes/assets/[id]/asset-detail.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
 msgid "Delete"
 msgstr "Delete"
 
@@ -5871,6 +5907,7 @@ msgid "Subject"
 msgstr "Subject"
 
 #: src/routes/admin/catalog-log/+page.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
 #: src/routes/productions/[id]/production-detail.svelte
 msgid "Details"
 msgstr "Details"
@@ -5946,6 +5983,7 @@ msgstr "Registering cables? <0>Add them by the drawer</0> instead — one row pe
 #: src/lib/components/ui/product-fields/product-fields.svelte
 #: src/routes/assets/new/cables/+page.svelte
 #: src/routes/assets/new/cables/+page.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
 msgid "Length (m)"
 msgstr "Length (m)"
 
@@ -6252,8 +6290,11 @@ msgstr "Connector B <0/>"
 msgid "Direction"
 msgstr "Direction"
 
-#~ msgid "Length"
-#~ msgstr "Length"
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Length"
+msgstr "Length"
 
 #: src/lib/components/ui/product-fields/product-fields.svelte
 msgid "Additional info, e.g. CAT7 or 2.5mm²"
@@ -6385,10 +6426,19 @@ msgid "Please name the cable"
 msgstr "Please name the cable"
 
 #: src/lib/components/asset-form/asset-form.svelte
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+#: src/routes/productions/[id]/cabling/network-tab.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
 msgid "Device"
 msgstr "Device"
 
 #: src/lib/components/asset-form/asset-form.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
 msgid "Cable"
 msgstr "Cable"
 
@@ -7545,6 +7595,7 @@ msgstr "Username"
 #: src/lib/components/ui/billing-document/service-line-modal.svelte
 #: src/lib/components/ui/license-credentials/license-credentials.svelte
 #: src/lib/components/ui/license-credentials/license-reveal-modal.svelte
+#: src/routes/productions/[id]/cabling/checks-tab.svelte
 #: src/routes/stocktakes/[id]/stocktake-detail.svelte
 #: src/routes/stocktakes/[id]/stocktake-detail.svelte
 #: src/routes/stocktakes/[id]/stocktake-detail.svelte
@@ -7685,6 +7736,7 @@ msgid "Key"
 msgstr "Key"
 
 #: src/routes/assets/by-location/+page.svelte
+#: src/routes/productions/[id]/cabling/checks-tab.svelte
 msgid "Show"
 msgstr "Show"
 
@@ -7722,6 +7774,7 @@ msgid "Closes itself in {0} s. Viewing is recorded in the audit log."
 msgstr "Closes itself in {0} s. Viewing is recorded in the audit log."
 
 #: src/routes/assets/+page.svelte
+#: src/routes/productions/[id]/cabling/cabling-planner.svelte
 msgid "Cables"
 msgstr "Cables"
 
@@ -8167,6 +8220,7 @@ msgstr "One of these connectors is no longer in the catalog. Pick it again."
 #~ msgstr "Connector"
 
 #: src/lib/components/ui/product-ports/product-ports.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
 msgid "Count"
 msgstr "Count"
 
@@ -9272,11 +9326,15 @@ msgstr "Service removed"
 
 #: src/lib/components/ui/billing-document/billing-document.svelte
 #: src/routes/orgs/[id]/billing/rates/service-catalog.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
 msgid "Move up"
 msgstr "Move up"
 
 #: src/lib/components/ui/billing-document/billing-document.svelte
 #: src/routes/orgs/[id]/billing/rates/service-catalog.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
 msgid "Move down"
 msgstr "Move down"
 
@@ -12583,6 +12641,8 @@ msgstr "Each can be applied once. Worked out from the units as they are now, so 
 msgid "Select all in {0}"
 msgstr "Select all in {0}"
 
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
 #: src/routes/products/dguv-quick.svelte
 #: src/routes/stocktakes/[id]/stocktake-detail.svelte
 msgid "Select"
@@ -15146,6 +15206,7 @@ msgstr "Speaker"
 msgid "Ethernet"
 msgstr "Ethernet"
 
+#: src/lib/cabling-issues.svelte.ts
 #: src/lib/port-signals.svelte.ts
 msgid "Power"
 msgstr "Power"
@@ -15159,6 +15220,7 @@ msgid "The modes this fixture can run in, with their channel count — the first
 msgstr "The modes this fixture can run in, with their channel count — the first is the one a cabling plan starts with."
 
 #: src/lib/components/ui/product-ports/product-ports.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
 msgid "Signal"
 msgstr "Signal"
 
@@ -15189,6 +15251,9 @@ msgstr "Mode, e.g. 6ch"
 
 #: src/lib/components/ui/product-dmx-modes/product-dmx-modes.svelte
 #: src/lib/components/ui/product-dmx-modes/product-dmx-modes.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
 msgid "Channels"
 msgstr "Channels"
 
@@ -15229,3 +15294,712 @@ msgstr "Label or In #"
 #: src/lib/components/ui/product-ports/product-ports.svelte
 msgid "Label: plain text such as Input, or a pattern that names the ports one by one — # counts from 1 (In # → In 1, In 2 …), #9 starts at 9, @ runs A, B, C."
 msgstr "Label: plain text such as Input, or a pattern that names the ports one by one — # counts from 1 (In # → In 1, In 2 …), #9 starts at 9, @ runs A, B, C."
+
+#: src/lib/error-messages.svelte.ts
+msgid "A cable needs two different ports."
+msgstr "A cable needs two different ports."
+
+#: src/lib/error-messages.svelte.ts
+msgid "Please enter a name."
+msgstr "Please enter a name."
+
+#: src/lib/error-messages.svelte.ts
+msgid "These devices belong to different productions."
+msgstr "These devices belong to different productions."
+
+#. 0: p0
+#: src/lib/error-messages.svelte.ts
+msgid "No connectors on {0} yet — add them to the product's panel first."
+msgstr "No connectors on {0} yet — add them to the product's panel first."
+
+#: src/routes/productions/[id]/cabling/cabling-planner.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "No area"
+msgstr "No area"
+
+#: src/routes/productions/[id]/cabling/cabling-planner.svelte
+msgid "Patch"
+msgstr "Patch"
+
+#: src/lib/cabling-issues.svelte.ts
+#: src/routes/productions/[id]/cabling/cabling-planner.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Network"
+msgstr "Network"
+
+#: src/routes/productions/[id]/cabling/cabling-planner.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Signal flow"
+msgstr "Signal flow"
+
+#: src/routes/productions/[id]/cabling/cabling-planner.svelte
+msgid "Checks"
+msgstr "Checks"
+
+#: src/routes/productions/[id]/cabling/cabling-planner.svelte
+#: src/routes/productions/[id]/cabling/cabling-planner.svelte
+msgid "Cabling"
+msgstr "Cabling"
+
+#. 0: data.production.name; 1: data.devices.length; 2: data.connections.length
+#: src/routes/productions/[id]/cabling/cabling-planner.svelte
+msgid "{0} · {1} devices · {2} cables"
+msgstr "{0} · {1} devices · {2} cables"
+
+#: src/routes/productions/[id]/cabling/cabling-planner.svelte
+msgid "This production has been cancelled; its cabling plan can be read but not changed."
+msgstr "This production has been cancelled; its cabling plan can be read but not changed."
+
+#: src/routes/productions/[id]/cabling/cabling-planner.svelte
+msgid "You can read this plan. Changing it takes a member of the production's organization or a place on its crew."
+msgstr "You can read this plan. Changing it takes a member of the production's organization or a place on its crew."
+
+#. 0: name
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Delete area {0}?"
+msgstr "Delete area {0}?"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Its devices stay in the plan, without an area."
+msgstr "Its devices stay in the plan, without an area."
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Remove this device from the plan?"
+msgid_plural "Remove # devices from the plan?"
+msgstr[0] "Remove this device from the plan?"
+msgstr[1] "Remove # devices from the plan?"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Its one cable goes too."
+msgid_plural "Their # cables go too."
+msgstr[0] "Its one cable goes too."
+msgstr[1] "Their # cables go too."
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Move left"
+msgstr "Move left"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Move right"
+msgstr "Move right"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Delete area"
+msgstr "Delete area"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "New area, e.g. FOH"
+msgstr "New area, e.g. FOH"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "No areas yet."
+msgstr "No areas yet."
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Areas"
+msgstr "Areas"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Into area <0><0>No area</0> <1/></0>"
+msgstr "Into area <0><0>No area</0> <1/></0>"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "From booked equipment <0/>"
+msgstr "From booked equipment <0/>"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "From the catalogue"
+msgstr "From the catalogue"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Every booked unit with connectors on its panel is in the plan. Units without connectors (cables, cases) are not offered."
+msgstr "Every booked unit with connectors on its panel is in the plan. Units without connectors (cables, cases) are not offered."
+
+#. 0: selected.size
+#. 0: pickedItems.size
+#. 0: selected.size
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "{0} selected"
+msgstr "{0} selected"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Add to plan"
+msgstr "Add to plan"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Count <0/>"
+msgstr "Count <0/>"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Searching…"
+msgstr "Searching…"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "No product with connectors matches."
+msgstr "No product with connectors matches."
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "For what is not booked — the venue's desk, a borrowed laptop. Only products with connectors on their panel are found."
+msgstr "For what is not booked — the venue's desk, a borrowed laptop. Only products with connectors on their panel are found."
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Move to area…"
+msgstr "Move to area…"
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Clear selection"
+msgstr "Clear selection"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "No devices in the plan yet. Add them from the booked equipment or the catalogue."
+msgstr "No devices in the plan yet. Add them from the booked equipment or the catalogue."
+
+#. 0: fx.universe ?? '?'; 1: fx.address ?? '?'; 2: d.footprint
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "DMX {0}.{1} · {2} ch"
+msgstr "DMX {0}.{1} · {2} ch"
+
+#. 0: connectedCount(d); 1: d.ports.length
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "{0}/{1} ports"
+msgstr "{0}/{1} ports"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+#: src/routes/productions/[id]/cabling/network-tab.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Area"
+msgstr "Area"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+#: src/routes/productions/[id]/cabling/network-tab.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "IP address"
+msgstr "IP address"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "DMX mode"
+msgstr "DMX mode"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Address (pinned)"
+msgstr "Address (pinned)"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Universe (by hand)"
+msgstr "Universe (by hand)"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "— its own —"
+msgstr "— its own —"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Same address as"
+msgstr "Same address as"
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "This product has no connectors on its panel."
+msgstr "This product has no connectors on its panel."
+
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Remove from plan"
+msgstr "Remove from plan"
+
+#: src/routes/productions/[id]/cabling/port-table.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Port"
+msgstr "Port"
+
+#: src/routes/productions/[id]/cabling/port-table.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "What sits on it"
+msgstr "What sits on it"
+
+#: src/routes/productions/[id]/cabling/port-table.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Cabled to"
+msgstr "Cabled to"
+
+#: src/routes/productions/[id]/cabling/port-table.svelte
+msgid "Sends universe <0/>"
+msgstr "Sends universe <0/>"
+
+#: src/routes/productions/[id]/cabling/port-table.svelte
+#: src/routes/productions/[id]/cabling/port-table.svelte
+msgid "Unplug"
+msgstr "Unplug"
+
+#: src/routes/productions/[id]/cabling/port-table.svelte
+msgid "Connect…"
+msgstr "Connect…"
+
+#. 0: cable
+#: src/lib/cabling-issues.svelte.ts
+msgid "A cable points at a device that is no longer in the plan{0}"
+msgstr "A cable points at a device that is no longer in the plan{0}"
+
+#. 0: p0; 1: p1
+#: src/lib/cabling-issues.svelte.ts
+msgid "Port no longer exists: {0} · {1}"
+msgstr "Port no longer exists: {0} · {1}"
+
+#. 0: portSignalLabel(p1 as PortSignal); 1: p2; 2: portSignalLabel(p3 as PortSignal); 3: p4; 4: cable
+#: src/lib/cabling-issues.svelte.ts
+msgid "Signals do not match: {0} ({1}) to {2} ({3}){4}"
+msgstr "Signals do not match: {0} ({1}) to {2} ({3}){4}"
+
+#. 0: p1; 1: p2; 2: cable
+#: src/lib/cabling-issues.svelte.ts
+msgid "Output to output: {0} ↔ {1}{2}"
+msgstr "Output to output: {0} ↔ {1}{2}"
+
+#. 0: p1; 1: p2; 2: cable
+#: src/lib/cabling-issues.svelte.ts
+msgid "Input to input: {0} ↔ {1}{2}"
+msgstr "Input to input: {0} ↔ {1}{2}"
+
+#. 0: p0; 1: p1; 2: p2
+#: src/lib/cabling-issues.svelte.ts
+msgid "Adapter needed: {0} — {1}× ({2})"
+msgstr "Adapter needed: {0} — {1}× ({2})"
+
+#. 0: p1; 1: p2; 2: cable
+#: src/lib/cabling-issues.svelte.ts
+msgid "No cable type: {0} → {1}{2}"
+msgstr "No cable type: {0} → {1}{2}"
+
+#. 0: p0; 1: p1
+#: src/lib/cabling-issues.svelte.ts
+msgid "No length on {0} of {1} cables — the packing summary can only count them by type."
+msgstr "No length on {0} of {1} cables — the packing summary can only count them by type."
+
+#. 0: p0; 1: p1; 2: p2
+#: src/lib/cabling-issues.svelte.ts
+msgid "Port used more than once: {0} · {1} ({2} cables)"
+msgstr "Port used more than once: {0} · {1} ({2} cables)"
+
+#. 0: p0; 1: p1; 2: p2
+#: src/lib/cabling-issues.svelte.ts
+msgid "On two DMX lines: {0} (universe {1} and {2})"
+msgstr "On two DMX lines: {0} (universe {1} and {2})"
+
+#. 0: p0; 1: p1; 2: p2
+#: src/lib/cabling-issues.svelte.ts
+msgid "Universe entered by hand differs: {0} is set to {1}, the cable brings {2}"
+msgstr "Universe entered by hand differs: {0} is set to {1}, the cable brings {2}"
+
+#. 0: p0
+#: src/lib/cabling-issues.svelte.ts
+msgid "No DMX universe: {0} is not on any DMX line"
+msgstr "No DMX universe: {0} is not on any DMX line"
+
+#. 0: p0; 1: p1; 2: p2; 3: p4; 4: p3
+#: src/lib/cabling-issues.svelte.ts
+msgid "Address does not fit: {0} at {1} with {2} channels would end at {3} in universe {4}"
+msgstr "Address does not fit: {0} at {1} with {2} channels would end at {3} in universe {4}"
+
+#. 0: p0; 1: p1; 2: p2; 3: p3
+#: src/lib/cabling-issues.svelte.ts
+msgid "Universe {0} is full: {1} needs {2} channels, only {3} are free"
+msgstr "Universe {0} is full: {1} needs {2} channels, only {3} are free"
+
+#. 0: p0; 1: p1; 2: p2; 3: p3
+#: src/lib/cabling-issues.svelte.ts
+msgid "Universe {0}: {1} needs {2} channels — {3} are free, but not in one block"
+msgstr "Universe {0}: {1} needs {2} channels — {3} are free, but not in one block"
+
+#. 0: p0; 1: p1; 2: p2; 3: p3; 4: p4
+#: src/lib/cabling-issues.svelte.ts
+msgid "DMX overlap in universe {0}: {1} ({2}) and {3} ({4})"
+msgstr "DMX overlap in universe {0}: {1} ({2}) and {3} ({4})"
+
+#. 0: p0; 1: p1
+#: src/lib/cabling-issues.svelte.ts
+msgid "Universe {0} is {1} % full"
+msgstr "Universe {0} is {1} % full"
+
+#. 0: p0; 1: p1; 2: p2; 3: p3
+#: src/lib/cabling-issues.svelte.ts
+msgid "Shared address on another universe: {0} follows {1} but is on universe {2} instead of {3}"
+msgstr "Shared address on another universe: {0} follows {1} but is on universe {2} instead of {3}"
+
+#. 0: p0; 1: p1; 2: p2; 3: p3
+#: src/lib/cabling-issues.svelte.ts
+msgid "Shared address with other channel count: {0} follows {1} but has {2} channels instead of {3}"
+msgstr "Shared address with other channel count: {0} follows {1} but has {2} channels instead of {3}"
+
+#. 0: p0; 1: p1
+#: src/lib/cabling-issues.svelte.ts
+msgid "Invalid IP address: {0} ({1})"
+msgstr "Invalid IP address: {0} ({1})"
+
+#. 0: p0; 1: p1
+#: src/lib/cabling-issues.svelte.ts
+msgid "IP address used twice: {0} — {1}"
+msgstr "IP address used twice: {0} — {1}"
+
+#. 0: p0; 1: p1
+#: src/lib/cabling-issues.svelte.ts
+msgid "No area: {0} and {1} more"
+msgstr "No area: {0} and {1} more"
+
+#. 0: p0
+#: src/lib/cabling-issues.svelte.ts
+msgid "No area: {0}"
+msgstr "No area: {0}"
+
+#. 0: p0; 1: p1
+#: src/lib/cabling-issues.svelte.ts
+msgid "Open: {0} — {1}"
+msgstr "Open: {0} — {1}"
+
+#. 0: p1
+#: src/lib/cabling-issues.svelte.ts
+msgid "Open: {0}"
+msgstr "Open: {0}"
+
+#: src/lib/cabling-issues.svelte.ts
+msgid "Laid"
+msgstr "Laid"
+
+#: src/lib/cabling-issues.svelte.ts
+msgid "Tested"
+msgstr "Tested"
+
+#: src/lib/cabling-issues.svelte.ts
+msgid "Planned"
+msgstr "Planned"
+
+#: src/lib/cabling-issues.svelte.ts
+msgid "Steps of 10 (1, 11, 21 …)"
+msgstr "Steps of 10 (1, 11, 21 …)"
+
+#: src/lib/cabling-issues.svelte.ts
+msgid "Steps of 10 (1, 10, 20 …)"
+msgstr "Steps of 10 (1, 10, 20 …)"
+
+#: src/lib/cabling-issues.svelte.ts
+msgid "Steps of 100 (1, 101, 201 …)"
+msgstr "Steps of 100 (1, 101, 201 …)"
+
+#: src/lib/cabling-issues.svelte.ts
+msgid "Packed (1, 7, 13 …)"
+msgstr "Packed (1, 7, 13 …)"
+
+#: src/lib/cabling-issues.svelte.ts
+msgid "Sound"
+msgstr "Sound"
+
+#: src/lib/cabling-issues.svelte.ts
+msgid "Light"
+msgstr "Light"
+
+#: src/lib/cabling-issues.svelte.ts
+msgid "Video"
+msgstr "Video"
+
+#~ msgid "In"
+#~ msgstr "In"
+
+#: src/lib/cabling-issues.svelte.ts
+msgid "In/Out"
+msgstr "In/Out"
+
+#: src/routes/productions/[id]/cabling/port-picker.svelte
+msgid "Device or port…"
+msgstr "Device or port…"
+
+#: src/routes/productions/[id]/cabling/port-picker.svelte
+msgid "Adapter"
+msgstr "Adapter"
+
+#: src/routes/productions/[id]/cabling/port-picker.svelte
+msgid "No free port fits."
+msgstr "No free port fits."
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "Delete this cable?"
+msgid_plural "Delete # cables?"
+msgstr[0] "Delete this cable?"
+msgstr[1] "Delete # cables?"
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "One cable got a number."
+msgid_plural "# cables got a number."
+msgstr[0] "One cable got a number."
+msgstr[1] "# cables got a number."
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "Every cable already has a number."
+msgstr "Every cable already has a number."
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "All signals"
+msgstr "All signals"
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "Every status"
+msgstr "Every status"
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "Showing the cable from the check"
+msgid_plural "Showing # cables from the check"
+msgstr[0] "Showing the cable from the check"
+msgstr[1] "Showing # cables from the check"
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "Number cables"
+msgstr "Number cables"
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "New cable"
+msgstr "New cable"
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "No."
+msgstr "No."
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "No cable matches."
+msgstr "No cable matches."
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "No cables yet. Connect ports in Devices or Patch, or add one here."
+msgstr "No cables yet. Connect ports in Devices or Patch, or add one here."
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Cables to pack"
+msgstr "Cables to pack"
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "No adapter needed."
+msgstr "No adapter needed."
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "Adapters"
+msgstr "Adapters"
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "Edit cable"
+msgstr "Edit cable"
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Device…"
+msgstr "Device…"
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "Port…"
+msgstr "Port…"
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+msgid "● the port already has a cable."
+msgstr "● the port already has a cable."
+
+#: src/routes/productions/[id]/cabling/patch-tab.svelte
+msgid "All devices"
+msgstr "All devices"
+
+#: src/routes/productions/[id]/cabling/patch-tab.svelte
+msgid "No device in the plan has ports of this kind."
+msgstr "No device in the plan has ports of this kind."
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "One cable laid."
+msgid_plural "# cables laid."
+msgstr[0] "One cable laid."
+msgstr[1] "# cables laid."
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "The line stopped at a device without a free DMX input or output."
+msgstr "The line stopped at a device without a free DMX input or output."
+
+#: src/lib/cabling-issues.svelte.ts
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Output"
+msgstr "Output"
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Universe"
+msgstr "Universe"
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Line"
+msgstr "Line"
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "No device in the plan sends DMX yet — add a desk or node whose panel has DMX outputs."
+msgstr "No device in the plan sends DMX yet — add a desk or node whose panel has DMX outputs."
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "DMX outputs"
+msgstr "DMX outputs"
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Starts at"
+msgstr "Starts at"
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Length each (m)"
+msgstr "Length each (m)"
+
+#. 0: sequence.length
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Lay line ({0})"
+msgstr "Lay line ({0})"
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Lay a DMX line"
+msgstr "Lay a DMX line"
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Pick where the line starts, then click the fixtures in the order the cable runs. Each gets a cable from the previous one's free output into its free input."
+msgstr "Pick where the line starts, then click the fixtures in the order the cable runs. Each gets a cable from the previous one's free output into its free input."
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Name, e.g. Front truss"
+msgstr "Name, e.g. Front truss"
+
+#. 0: u.number
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Universe {0}"
+msgstr "Universe {0}"
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Pinned"
+msgstr "Pinned"
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Set by hand"
+msgstr "Set by hand"
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "No fixture on this universe yet."
+msgstr "No fixture on this universe yet."
+
+#. 0: d.name; 1: d.footprint
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "{0} · {1} ch"
+msgstr "{0} · {1} ch"
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Fixtures without a universe"
+msgstr "Fixtures without a universe"
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "Not on any DMX line yet. Cable them, or set a universe by hand for wireless DMX."
+msgstr "Not on any DMX line yet. Cable them, or set a universe by hand for wireless DMX."
+
+#: src/routes/productions/[id]/cabling/dmx-tab.svelte
+msgid "No fixtures with DMX channels in the plan. A fixture's channel count comes from its product's DMX modes, or can be set on the device."
+msgstr "No fixtures with DMX channels in the plan. A fixture's channel count comes from its product's DMX modes, or can be set on the device."
+
+#: src/routes/productions/[id]/cabling/network-tab.svelte
+msgid "Plugged into"
+msgstr "Plugged into"
+
+#: src/routes/productions/[id]/cabling/network-tab.svelte
+msgid "No device in the plan has a network port or an IP address."
+msgstr "No device in the plan has a network port or an IP address."
+
+#: src/routes/productions/[id]/cabling/flow-tab.svelte
+msgid "No cables of this kind in the plan."
+msgstr "No cables of this kind in the plan."
+
+#: src/routes/productions/[id]/cabling/flow-tab.svelte
+msgid "Drawn from the cables: sources on the left, targets on the right. Only ports with a cable are shown."
+msgstr "Drawn from the cables: sources on the left, targets on the right. Only ports with a cable are shown."
+
+#: src/routes/productions/[id]/cabling/checks-tab.svelte
+msgid "Warning"
+msgstr "Warning"
+
+#: src/routes/productions/[id]/cabling/checks-tab.svelte
+msgid "Nothing to report — every cable fits, every fixture has an address."
+msgstr "Nothing to report — every cable fits, every fixture has an address."
+
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Cable list"
+msgstr "Cable list"
+
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Patch per device"
+msgstr "Patch per device"
+
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "DMX patch"
+msgstr "DMX patch"
+
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Open points"
+msgstr "Open points"
+
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Cabling plan"
+msgstr "Cabling plan"
+
+#. 0: data.production.name
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Cabling plan — {0}"
+msgstr "Cabling plan — {0}"
+
+#. 0: data.production.organizationName; 1: data.devices.length; 2: data.connections.length; 3: formatDate( new Date() )
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "{0} <0/> <1/> · {1} devices · {2} cables · printed {3}"
+msgstr "{0} <0/> <1/> · {1} devices · {2} cables · printed {3}"
+
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Product · mode"
+msgstr "Product · mode"
+
+#. 0: u.number; 1: u.name ? ` — ${u.name}` \\: ''
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Universe {0}{1} <0/>"
+msgstr "Universe {0}{1} <0/>"
+
+#. 0: a.params[0]
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Adapter {0}"
+msgstr "Adapter {0}"
+
+#. 0: flowGroupLabel(g)
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Signal flow — {0}"
+msgstr "Signal flow — {0}"
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/print/+page.svelte
+msgid "Leading to"
+msgstr "Leading to"
+
+#: src/lib/cabling-issues.svelte.ts
+msgid "Input"
+msgstr "Input"
+
+#: src/routes/productions/[id]/cabling/connections-tab.svelte
+#: src/routes/productions/[id]/cabling/devices-tab.svelte
+msgid "Mark open points with ??"
+msgstr "Mark open points with ??"

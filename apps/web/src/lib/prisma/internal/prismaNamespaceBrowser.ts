@@ -108,7 +108,11 @@ export const ModelName = {
 	StocktakeCount: 'StocktakeCount',
 	StocktakeEvent: 'StocktakeEvent',
 	ProductDocument: 'ProductDocument',
-	BillingDismissal: 'BillingDismissal'
+	BillingDismissal: 'BillingDismissal',
+	CablingArea: 'CablingArea',
+	CablingDevice: 'CablingDevice',
+	CablingConnection: 'CablingConnection',
+	CablingUniverse: 'CablingUniverse'
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -1125,6 +1129,68 @@ export const BillingDismissalScalarFieldEnum = {
 
 export type BillingDismissalScalarFieldEnum =
 	(typeof BillingDismissalScalarFieldEnum)[keyof typeof BillingDismissalScalarFieldEnum];
+
+export const CablingAreaScalarFieldEnum = {
+	id: 'id',
+	productionId: 'productionId',
+	name: 'name',
+	sortOrder: 'sortOrder'
+} as const;
+
+export type CablingAreaScalarFieldEnum =
+	(typeof CablingAreaScalarFieldEnum)[keyof typeof CablingAreaScalarFieldEnum];
+
+export const CablingDeviceScalarFieldEnum = {
+	id: 'id',
+	productionId: 'productionId',
+	productId: 'productId',
+	productionItemId: 'productionItemId',
+	areaId: 'areaId',
+	name: 'name',
+	notes: 'notes',
+	ip: 'ip',
+	dmxModeId: 'dmxModeId',
+	dmxChannels: 'dmxChannels',
+	dmxUniverse: 'dmxUniverse',
+	dmxAddress: 'dmxAddress',
+	dmxLinkId: 'dmxLinkId',
+	portLabels: 'portLabels',
+	portUniverses: 'portUniverses',
+	sortOrder: 'sortOrder',
+	createdAt: 'createdAt'
+} as const;
+
+export type CablingDeviceScalarFieldEnum =
+	(typeof CablingDeviceScalarFieldEnum)[keyof typeof CablingDeviceScalarFieldEnum];
+
+export const CablingConnectionScalarFieldEnum = {
+	id: 'id',
+	productionId: 'productionId',
+	aDeviceId: 'aDeviceId',
+	aPort: 'aPort',
+	bDeviceId: 'bDeviceId',
+	bPort: 'bPort',
+	label: 'label',
+	cableType: 'cableType',
+	lengthCm: 'lengthCm',
+	status: 'status',
+	notes: 'notes',
+	createdAt: 'createdAt'
+} as const;
+
+export type CablingConnectionScalarFieldEnum =
+	(typeof CablingConnectionScalarFieldEnum)[keyof typeof CablingConnectionScalarFieldEnum];
+
+export const CablingUniverseScalarFieldEnum = {
+	id: 'id',
+	productionId: 'productionId',
+	number: 'number',
+	name: 'name',
+	align: 'align'
+} as const;
+
+export type CablingUniverseScalarFieldEnum =
+	(typeof CablingUniverseScalarFieldEnum)[keyof typeof CablingUniverseScalarFieldEnum];
 
 export const SortOrder = {
 	asc: 'asc',

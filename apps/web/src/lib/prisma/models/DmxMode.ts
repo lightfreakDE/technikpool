@@ -220,6 +220,7 @@ export type DmxModeWhereInput = {
 	channels?: Prisma.IntFilter<'DmxMode'> | number;
 	sortOrder?: Prisma.IntFilter<'DmxMode'> | number;
 	product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>;
+	cablingDevices?: Prisma.CablingDeviceListRelationFilter;
 };
 
 export type DmxModeOrderByWithRelationInput = {
@@ -229,6 +230,7 @@ export type DmxModeOrderByWithRelationInput = {
 	channels?: Prisma.SortOrder;
 	sortOrder?: Prisma.SortOrder;
 	product?: Prisma.ProductOrderByWithRelationInput;
+	cablingDevices?: Prisma.CablingDeviceOrderByRelationAggregateInput;
 };
 
 export type DmxModeWhereUniqueInput = Prisma.AtLeast<
@@ -242,6 +244,7 @@ export type DmxModeWhereUniqueInput = Prisma.AtLeast<
 		channels?: Prisma.IntFilter<'DmxMode'> | number;
 		sortOrder?: Prisma.IntFilter<'DmxMode'> | number;
 		product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>;
+		cablingDevices?: Prisma.CablingDeviceListRelationFilter;
 	},
 	'id'
 >;
@@ -278,6 +281,7 @@ export type DmxModeCreateInput = {
 	channels: number;
 	sortOrder?: number;
 	product: Prisma.ProductCreateNestedOneWithoutDmxModesInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutDmxModeInput;
 };
 
 export type DmxModeUncheckedCreateInput = {
@@ -286,6 +290,7 @@ export type DmxModeUncheckedCreateInput = {
 	name: string;
 	channels: number;
 	sortOrder?: number;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutDmxModeInput;
 };
 
 export type DmxModeUpdateInput = {
@@ -294,6 +299,7 @@ export type DmxModeUpdateInput = {
 	channels?: Prisma.IntFieldUpdateOperationsInput | number;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
 	product?: Prisma.ProductUpdateOneRequiredWithoutDmxModesNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutDmxModeNestedInput;
 };
 
 export type DmxModeUncheckedUpdateInput = {
@@ -302,6 +308,7 @@ export type DmxModeUncheckedUpdateInput = {
 	name?: Prisma.StringFieldUpdateOperationsInput | string;
 	channels?: Prisma.IntFieldUpdateOperationsInput | number;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutDmxModeNestedInput;
 };
 
 export type DmxModeCreateManyInput = {
@@ -369,6 +376,11 @@ export type DmxModeListRelationFilter = {
 
 export type DmxModeOrderByRelationAggregateInput = {
 	_count?: Prisma.SortOrder;
+};
+
+export type DmxModeNullableScalarRelationFilter = {
+	is?: Prisma.DmxModeWhereInput | null;
+	isNot?: Prisma.DmxModeWhereInput | null;
 };
 
 export type DmxModeCreateNestedManyWithoutProductInput = {
@@ -457,11 +469,40 @@ export type DmxModeUncheckedUpdateManyWithoutProductNestedInput = {
 	deleteMany?: Prisma.DmxModeScalarWhereInput | Prisma.DmxModeScalarWhereInput[];
 };
 
+export type DmxModeCreateNestedOneWithoutCablingDevicesInput = {
+	create?: Prisma.XOR<
+		Prisma.DmxModeCreateWithoutCablingDevicesInput,
+		Prisma.DmxModeUncheckedCreateWithoutCablingDevicesInput
+	>;
+	connectOrCreate?: Prisma.DmxModeCreateOrConnectWithoutCablingDevicesInput;
+	connect?: Prisma.DmxModeWhereUniqueInput;
+};
+
+export type DmxModeUpdateOneWithoutCablingDevicesNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.DmxModeCreateWithoutCablingDevicesInput,
+		Prisma.DmxModeUncheckedCreateWithoutCablingDevicesInput
+	>;
+	connectOrCreate?: Prisma.DmxModeCreateOrConnectWithoutCablingDevicesInput;
+	upsert?: Prisma.DmxModeUpsertWithoutCablingDevicesInput;
+	disconnect?: Prisma.DmxModeWhereInput | boolean;
+	delete?: Prisma.DmxModeWhereInput | boolean;
+	connect?: Prisma.DmxModeWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.DmxModeUpdateToOneWithWhereWithoutCablingDevicesInput,
+			Prisma.DmxModeUpdateWithoutCablingDevicesInput
+		>,
+		Prisma.DmxModeUncheckedUpdateWithoutCablingDevicesInput
+	>;
+};
+
 export type DmxModeCreateWithoutProductInput = {
 	id?: string;
 	name: string;
 	channels: number;
 	sortOrder?: number;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutDmxModeInput;
 };
 
 export type DmxModeUncheckedCreateWithoutProductInput = {
@@ -469,6 +510,7 @@ export type DmxModeUncheckedCreateWithoutProductInput = {
 	name: string;
 	channels: number;
 	sortOrder?: number;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutDmxModeInput;
 };
 
 export type DmxModeCreateOrConnectWithoutProductInput = {
@@ -523,6 +565,66 @@ export type DmxModeScalarWhereInput = {
 	sortOrder?: Prisma.IntFilter<'DmxMode'> | number;
 };
 
+export type DmxModeCreateWithoutCablingDevicesInput = {
+	id?: string;
+	name: string;
+	channels: number;
+	sortOrder?: number;
+	product: Prisma.ProductCreateNestedOneWithoutDmxModesInput;
+};
+
+export type DmxModeUncheckedCreateWithoutCablingDevicesInput = {
+	id?: string;
+	productId: string;
+	name: string;
+	channels: number;
+	sortOrder?: number;
+};
+
+export type DmxModeCreateOrConnectWithoutCablingDevicesInput = {
+	where: Prisma.DmxModeWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.DmxModeCreateWithoutCablingDevicesInput,
+		Prisma.DmxModeUncheckedCreateWithoutCablingDevicesInput
+	>;
+};
+
+export type DmxModeUpsertWithoutCablingDevicesInput = {
+	update: Prisma.XOR<
+		Prisma.DmxModeUpdateWithoutCablingDevicesInput,
+		Prisma.DmxModeUncheckedUpdateWithoutCablingDevicesInput
+	>;
+	create: Prisma.XOR<
+		Prisma.DmxModeCreateWithoutCablingDevicesInput,
+		Prisma.DmxModeUncheckedCreateWithoutCablingDevicesInput
+	>;
+	where?: Prisma.DmxModeWhereInput;
+};
+
+export type DmxModeUpdateToOneWithWhereWithoutCablingDevicesInput = {
+	where?: Prisma.DmxModeWhereInput;
+	data: Prisma.XOR<
+		Prisma.DmxModeUpdateWithoutCablingDevicesInput,
+		Prisma.DmxModeUncheckedUpdateWithoutCablingDevicesInput
+	>;
+};
+
+export type DmxModeUpdateWithoutCablingDevicesInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	channels?: Prisma.IntFieldUpdateOperationsInput | number;
+	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+	product?: Prisma.ProductUpdateOneRequiredWithoutDmxModesNestedInput;
+};
+
+export type DmxModeUncheckedUpdateWithoutCablingDevicesInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	productId?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	channels?: Prisma.IntFieldUpdateOperationsInput | number;
+	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+};
+
 export type DmxModeCreateManyProductInput = {
 	id?: string;
 	name: string;
@@ -535,6 +637,7 @@ export type DmxModeUpdateWithoutProductInput = {
 	name?: Prisma.StringFieldUpdateOperationsInput | string;
 	channels?: Prisma.IntFieldUpdateOperationsInput | number;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutDmxModeNestedInput;
 };
 
 export type DmxModeUncheckedUpdateWithoutProductInput = {
@@ -542,6 +645,7 @@ export type DmxModeUncheckedUpdateWithoutProductInput = {
 	name?: Prisma.StringFieldUpdateOperationsInput | string;
 	channels?: Prisma.IntFieldUpdateOperationsInput | number;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutDmxModeNestedInput;
 };
 
 export type DmxModeUncheckedUpdateManyWithoutProductInput = {
@@ -549,6 +653,41 @@ export type DmxModeUncheckedUpdateManyWithoutProductInput = {
 	name?: Prisma.StringFieldUpdateOperationsInput | string;
 	channels?: Prisma.IntFieldUpdateOperationsInput | number;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+};
+
+/**
+ * Count Type DmxModeCountOutputType
+ */
+
+export type DmxModeCountOutputType = {
+	cablingDevices: number;
+};
+
+export type DmxModeCountOutputTypeSelect<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	cablingDevices?: boolean | DmxModeCountOutputTypeCountCablingDevicesArgs;
+};
+
+/**
+ * DmxModeCountOutputType without action
+ */
+export type DmxModeCountOutputTypeDefaultArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the DmxModeCountOutputType
+	 */
+	select?: Prisma.DmxModeCountOutputTypeSelect<ExtArgs> | null;
+};
+
+/**
+ * DmxModeCountOutputType without action
+ */
+export type DmxModeCountOutputTypeCountCablingDevicesArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.CablingDeviceWhereInput;
 };
 
 export type DmxModeSelect<
@@ -561,6 +700,8 @@ export type DmxModeSelect<
 		channels?: boolean;
 		sortOrder?: boolean;
 		product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>;
+		cablingDevices?: boolean | Prisma.DmxMode$cablingDevicesArgs<ExtArgs>;
+		_count?: boolean | Prisma.DmxModeCountOutputTypeDefaultArgs<ExtArgs>;
 	},
 	ExtArgs['result']['dmxMode']
 >;
@@ -611,6 +752,8 @@ export type DmxModeInclude<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = {
 	product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>;
+	cablingDevices?: boolean | Prisma.DmxMode$cablingDevicesArgs<ExtArgs>;
+	_count?: boolean | Prisma.DmxModeCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type DmxModeIncludeCreateManyAndReturn<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
@@ -629,6 +772,7 @@ export type $DmxModePayload<
 	name: 'DmxMode';
 	objects: {
 		product: Prisma.$ProductPayload<ExtArgs>;
+		cablingDevices: Prisma.$CablingDevicePayload<ExtArgs>[];
 	};
 	scalars: runtime.Types.Extensions.GetPayloadResult<
 		{
@@ -1166,6 +1310,17 @@ export interface Prisma__DmxModeClient<
 		ExtArgs,
 		GlobalOmitOptions
 	>;
+	cablingDevices<T extends Prisma.DmxMode$cablingDevicesArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.DmxMode$cablingDevicesArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$CablingDevicePayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
 	/**
 	 * Attaches callbacks for the resolution and/or rejection of the Promise.
 	 * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1627,6 +1782,33 @@ export type DmxModeDeleteManyArgs<
 	 * Limit how many DmxModes to delete.
 	 */
 	limit?: number;
+};
+
+/**
+ * DmxMode.cablingDevices
+ */
+export type DmxMode$cablingDevicesArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the CablingDevice
+	 */
+	select?: Prisma.CablingDeviceSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the CablingDevice
+	 */
+	omit?: Prisma.CablingDeviceOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.CablingDeviceInclude<ExtArgs> | null;
+	where?: Prisma.CablingDeviceWhereInput;
+	orderBy?:
+		Prisma.CablingDeviceOrderByWithRelationInput | Prisma.CablingDeviceOrderByWithRelationInput[];
+	cursor?: Prisma.CablingDeviceWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?: Prisma.CablingDeviceScalarFieldEnum | Prisma.CablingDeviceScalarFieldEnum[];
 };
 
 /**

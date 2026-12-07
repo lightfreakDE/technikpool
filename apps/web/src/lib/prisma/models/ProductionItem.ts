@@ -292,6 +292,7 @@ export type ProductionItemWhereInput = {
 		Prisma.ProductionItemWhereInput
 	> | null;
 	packedItems?: Prisma.ProductionItemListRelationFilter;
+	cablingDevices?: Prisma.CablingDeviceListRelationFilter;
 };
 
 export type ProductionItemOrderByWithRelationInput = {
@@ -320,6 +321,7 @@ export type ProductionItemOrderByWithRelationInput = {
 	loanRequest?: Prisma.LoanRequestOrderByWithRelationInput;
 	packedIn?: Prisma.ProductionItemOrderByWithRelationInput;
 	packedItems?: Prisma.ProductionItemOrderByRelationAggregateInput;
+	cablingDevices?: Prisma.CablingDeviceOrderByRelationAggregateInput;
 };
 
 export type ProductionItemWhereUniqueInput = Prisma.AtLeast<
@@ -365,6 +367,7 @@ export type ProductionItemWhereUniqueInput = Prisma.AtLeast<
 			Prisma.ProductionItemWhereInput
 		> | null;
 		packedItems?: Prisma.ProductionItemListRelationFilter;
+		cablingDevices?: Prisma.CablingDeviceListRelationFilter;
 	},
 	'id' | 'productionId_assetId'
 >;
@@ -437,6 +440,7 @@ export type ProductionItemCreateInput = {
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
 	packedIn?: Prisma.ProductionItemCreateNestedOneWithoutPackedItemsInput;
 	packedItems?: Prisma.ProductionItemCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemUncheckedCreateInput = {
@@ -457,6 +461,7 @@ export type ProductionItemUncheckedCreateInput = {
 	freeOfCharge?: boolean;
 	packedInItemId?: string | null;
 	packedItems?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemUpdateInput = {
@@ -477,6 +482,7 @@ export type ProductionItemUpdateInput = {
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
 	packedIn?: Prisma.ProductionItemUpdateOneWithoutPackedItemsNestedInput;
 	packedItems?: Prisma.ProductionItemUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateInput = {
@@ -497,6 +503,7 @@ export type ProductionItemUncheckedUpdateInput = {
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	packedInItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	packedItems?: Prisma.ProductionItemUncheckedUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemCreateManyInput = {
@@ -1341,6 +1348,34 @@ export type ProductionItemUncheckedUpdateManyWithoutLoanRequestNestedInput = {
 	deleteMany?: Prisma.ProductionItemScalarWhereInput | Prisma.ProductionItemScalarWhereInput[];
 };
 
+export type ProductionItemCreateNestedOneWithoutCablingDevicesInput = {
+	create?: Prisma.XOR<
+		Prisma.ProductionItemCreateWithoutCablingDevicesInput,
+		Prisma.ProductionItemUncheckedCreateWithoutCablingDevicesInput
+	>;
+	connectOrCreate?: Prisma.ProductionItemCreateOrConnectWithoutCablingDevicesInput;
+	connect?: Prisma.ProductionItemWhereUniqueInput;
+};
+
+export type ProductionItemUpdateOneWithoutCablingDevicesNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.ProductionItemCreateWithoutCablingDevicesInput,
+		Prisma.ProductionItemUncheckedCreateWithoutCablingDevicesInput
+	>;
+	connectOrCreate?: Prisma.ProductionItemCreateOrConnectWithoutCablingDevicesInput;
+	upsert?: Prisma.ProductionItemUpsertWithoutCablingDevicesInput;
+	disconnect?: Prisma.ProductionItemWhereInput | boolean;
+	delete?: Prisma.ProductionItemWhereInput | boolean;
+	connect?: Prisma.ProductionItemWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.ProductionItemUpdateToOneWithWhereWithoutCablingDevicesInput,
+			Prisma.ProductionItemUpdateWithoutCablingDevicesInput
+		>,
+		Prisma.ProductionItemUncheckedUpdateWithoutCablingDevicesInput
+	>;
+};
+
 export type ProductionItemCreateWithoutReceivedByInput = {
 	id?: string;
 	sourceParentAssetId?: string | null;
@@ -1358,6 +1393,7 @@ export type ProductionItemCreateWithoutReceivedByInput = {
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
 	packedIn?: Prisma.ProductionItemCreateNestedOneWithoutPackedItemsInput;
 	packedItems?: Prisma.ProductionItemCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemUncheckedCreateWithoutReceivedByInput = {
@@ -1377,6 +1413,7 @@ export type ProductionItemUncheckedCreateWithoutReceivedByInput = {
 	freeOfCharge?: boolean;
 	packedInItemId?: string | null;
 	packedItems?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemCreateOrConnectWithoutReceivedByInput = {
@@ -1411,6 +1448,7 @@ export type ProductionItemCreateWithoutReturnReportedByInput = {
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
 	packedIn?: Prisma.ProductionItemCreateNestedOneWithoutPackedItemsInput;
 	packedItems?: Prisma.ProductionItemCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemUncheckedCreateWithoutReturnReportedByInput = {
@@ -1430,6 +1468,7 @@ export type ProductionItemUncheckedCreateWithoutReturnReportedByInput = {
 	freeOfCharge?: boolean;
 	packedInItemId?: string | null;
 	packedItems?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemCreateOrConnectWithoutReturnReportedByInput = {
@@ -1464,6 +1503,7 @@ export type ProductionItemCreateWithoutWithdrawnByInput = {
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
 	packedIn?: Prisma.ProductionItemCreateNestedOneWithoutPackedItemsInput;
 	packedItems?: Prisma.ProductionItemCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemUncheckedCreateWithoutWithdrawnByInput = {
@@ -1483,6 +1523,7 @@ export type ProductionItemUncheckedCreateWithoutWithdrawnByInput = {
 	freeOfCharge?: boolean;
 	packedInItemId?: string | null;
 	packedItems?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemCreateOrConnectWithoutWithdrawnByInput = {
@@ -1623,6 +1664,7 @@ export type ProductionItemCreateWithoutAssetInput = {
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
 	packedIn?: Prisma.ProductionItemCreateNestedOneWithoutPackedItemsInput;
 	packedItems?: Prisma.ProductionItemCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemUncheckedCreateWithoutAssetInput = {
@@ -1642,6 +1684,7 @@ export type ProductionItemUncheckedCreateWithoutAssetInput = {
 	freeOfCharge?: boolean;
 	packedInItemId?: string | null;
 	packedItems?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemCreateOrConnectWithoutAssetInput = {
@@ -1702,6 +1745,7 @@ export type ProductionItemCreateWithoutSourceBundleInput = {
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
 	packedIn?: Prisma.ProductionItemCreateNestedOneWithoutPackedItemsInput;
 	packedItems?: Prisma.ProductionItemCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemUncheckedCreateWithoutSourceBundleInput = {
@@ -1721,6 +1765,7 @@ export type ProductionItemUncheckedCreateWithoutSourceBundleInput = {
 	freeOfCharge?: boolean;
 	packedInItemId?: string | null;
 	packedItems?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemCreateOrConnectWithoutSourceBundleInput = {
@@ -1783,6 +1828,7 @@ export type ProductionItemCreateWithoutProductionInput = {
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
 	packedIn?: Prisma.ProductionItemCreateNestedOneWithoutPackedItemsInput;
 	packedItems?: Prisma.ProductionItemCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemUncheckedCreateWithoutProductionInput = {
@@ -1802,6 +1848,7 @@ export type ProductionItemUncheckedCreateWithoutProductionInput = {
 	freeOfCharge?: boolean;
 	packedInItemId?: string | null;
 	packedItems?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemCreateOrConnectWithoutProductionInput = {
@@ -1864,6 +1911,7 @@ export type ProductionItemCreateWithoutPackedItemsInput = {
 	returnReportedBy?: Prisma.UserCreateNestedOneWithoutReturnsReportedInput;
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
 	packedIn?: Prisma.ProductionItemCreateNestedOneWithoutPackedItemsInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemUncheckedCreateWithoutPackedItemsInput = {
@@ -1883,6 +1931,7 @@ export type ProductionItemUncheckedCreateWithoutPackedItemsInput = {
 	loanRequestId?: string | null;
 	freeOfCharge?: boolean;
 	packedInItemId?: string | null;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemCreateOrConnectWithoutPackedItemsInput = {
@@ -1910,6 +1959,7 @@ export type ProductionItemCreateWithoutPackedInInput = {
 	returnReportedBy?: Prisma.UserCreateNestedOneWithoutReturnsReportedInput;
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
 	packedItems?: Prisma.ProductionItemCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemUncheckedCreateWithoutPackedInInput = {
@@ -1929,6 +1979,7 @@ export type ProductionItemUncheckedCreateWithoutPackedInInput = {
 	loanRequestId?: string | null;
 	freeOfCharge?: boolean;
 	packedItems?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemCreateOrConnectWithoutPackedInInput = {
@@ -1982,6 +2033,7 @@ export type ProductionItemUpdateWithoutPackedItemsInput = {
 	returnReportedBy?: Prisma.UserUpdateOneWithoutReturnsReportedNestedInput;
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
 	packedIn?: Prisma.ProductionItemUpdateOneWithoutPackedItemsNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateWithoutPackedItemsInput = {
@@ -2001,6 +2053,7 @@ export type ProductionItemUncheckedUpdateWithoutPackedItemsInput = {
 	loanRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	packedInItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUpsertWithWhereUniqueWithoutPackedInInput = {
@@ -2048,6 +2101,7 @@ export type ProductionItemCreateWithoutLoanRequestInput = {
 	returnReportedBy?: Prisma.UserCreateNestedOneWithoutReturnsReportedInput;
 	packedIn?: Prisma.ProductionItemCreateNestedOneWithoutPackedItemsInput;
 	packedItems?: Prisma.ProductionItemCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemUncheckedCreateWithoutLoanRequestInput = {
@@ -2067,6 +2121,7 @@ export type ProductionItemUncheckedCreateWithoutLoanRequestInput = {
 	freeOfCharge?: boolean;
 	packedInItemId?: string | null;
 	packedItems?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutPackedInInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionItemInput;
 };
 
 export type ProductionItemCreateOrConnectWithoutLoanRequestInput = {
@@ -2110,6 +2165,114 @@ export type ProductionItemUpdateManyWithWhereWithoutLoanRequestInput = {
 		Prisma.ProductionItemUpdateManyMutationInput,
 		Prisma.ProductionItemUncheckedUpdateManyWithoutLoanRequestInput
 	>;
+};
+
+export type ProductionItemCreateWithoutCablingDevicesInput = {
+	id?: string;
+	sourceParentAssetId?: string | null;
+	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawalReason?: string | null;
+	receivedAt?: Date | string | null;
+	returnReportedAt?: Date | string | null;
+	freeOfCharge?: boolean;
+	production: Prisma.ProductionCreateNestedOneWithoutItemsInput;
+	asset: Prisma.AssetCreateNestedOneWithoutProductionItemsInput;
+	sourceBundle?: Prisma.AssetBundleCreateNestedOneWithoutProductionItemsInput;
+	withdrawnBy?: Prisma.UserCreateNestedOneWithoutApprovalsWithdrawnInput;
+	receivedBy?: Prisma.UserCreateNestedOneWithoutItemsReceivedInput;
+	returnReportedBy?: Prisma.UserCreateNestedOneWithoutReturnsReportedInput;
+	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
+	packedIn?: Prisma.ProductionItemCreateNestedOneWithoutPackedItemsInput;
+	packedItems?: Prisma.ProductionItemCreateNestedManyWithoutPackedInInput;
+};
+
+export type ProductionItemUncheckedCreateWithoutCablingDevicesInput = {
+	id?: string;
+	productionId: string;
+	assetId: string;
+	sourceBundleId?: string | null;
+	sourceParentAssetId?: string | null;
+	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
+	receivedAt?: Date | string | null;
+	receivedById?: string | null;
+	returnReportedAt?: Date | string | null;
+	returnReportedById?: string | null;
+	loanRequestId?: string | null;
+	freeOfCharge?: boolean;
+	packedInItemId?: string | null;
+	packedItems?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutPackedInInput;
+};
+
+export type ProductionItemCreateOrConnectWithoutCablingDevicesInput = {
+	where: Prisma.ProductionItemWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.ProductionItemCreateWithoutCablingDevicesInput,
+		Prisma.ProductionItemUncheckedCreateWithoutCablingDevicesInput
+	>;
+};
+
+export type ProductionItemUpsertWithoutCablingDevicesInput = {
+	update: Prisma.XOR<
+		Prisma.ProductionItemUpdateWithoutCablingDevicesInput,
+		Prisma.ProductionItemUncheckedUpdateWithoutCablingDevicesInput
+	>;
+	create: Prisma.XOR<
+		Prisma.ProductionItemCreateWithoutCablingDevicesInput,
+		Prisma.ProductionItemUncheckedCreateWithoutCablingDevicesInput
+	>;
+	where?: Prisma.ProductionItemWhereInput;
+};
+
+export type ProductionItemUpdateToOneWithWhereWithoutCablingDevicesInput = {
+	where?: Prisma.ProductionItemWhereInput;
+	data: Prisma.XOR<
+		Prisma.ProductionItemUpdateWithoutCablingDevicesInput,
+		Prisma.ProductionItemUncheckedUpdateWithoutCablingDevicesInput
+	>;
+};
+
+export type ProductionItemUpdateWithoutCablingDevicesInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	production?: Prisma.ProductionUpdateOneRequiredWithoutItemsNestedInput;
+	asset?: Prisma.AssetUpdateOneRequiredWithoutProductionItemsNestedInput;
+	sourceBundle?: Prisma.AssetBundleUpdateOneWithoutProductionItemsNestedInput;
+	withdrawnBy?: Prisma.UserUpdateOneWithoutApprovalsWithdrawnNestedInput;
+	receivedBy?: Prisma.UserUpdateOneWithoutItemsReceivedNestedInput;
+	returnReportedBy?: Prisma.UserUpdateOneWithoutReturnsReportedNestedInput;
+	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
+	packedIn?: Prisma.ProductionItemUpdateOneWithoutPackedItemsNestedInput;
+	packedItems?: Prisma.ProductionItemUpdateManyWithoutPackedInNestedInput;
+};
+
+export type ProductionItemUncheckedUpdateWithoutCablingDevicesInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	productionId?: Prisma.StringFieldUpdateOperationsInput | string;
+	assetId?: Prisma.StringFieldUpdateOperationsInput | string;
+	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	returnReportedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	loanRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	packedInItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	packedItems?: Prisma.ProductionItemUncheckedUpdateManyWithoutPackedInNestedInput;
 };
 
 export type ProductionItemCreateManyReceivedByInput = {
@@ -2183,6 +2346,7 @@ export type ProductionItemUpdateWithoutReceivedByInput = {
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
 	packedIn?: Prisma.ProductionItemUpdateOneWithoutPackedItemsNestedInput;
 	packedItems?: Prisma.ProductionItemUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateWithoutReceivedByInput = {
@@ -2202,6 +2366,7 @@ export type ProductionItemUncheckedUpdateWithoutReceivedByInput = {
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	packedInItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	packedItems?: Prisma.ProductionItemUncheckedUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateManyWithoutReceivedByInput = {
@@ -2239,6 +2404,7 @@ export type ProductionItemUpdateWithoutReturnReportedByInput = {
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
 	packedIn?: Prisma.ProductionItemUpdateOneWithoutPackedItemsNestedInput;
 	packedItems?: Prisma.ProductionItemUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateWithoutReturnReportedByInput = {
@@ -2258,6 +2424,7 @@ export type ProductionItemUncheckedUpdateWithoutReturnReportedByInput = {
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	packedInItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	packedItems?: Prisma.ProductionItemUncheckedUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateManyWithoutReturnReportedByInput = {
@@ -2295,6 +2462,7 @@ export type ProductionItemUpdateWithoutWithdrawnByInput = {
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
 	packedIn?: Prisma.ProductionItemUpdateOneWithoutPackedItemsNestedInput;
 	packedItems?: Prisma.ProductionItemUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateWithoutWithdrawnByInput = {
@@ -2314,6 +2482,7 @@ export type ProductionItemUncheckedUpdateWithoutWithdrawnByInput = {
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	packedInItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	packedItems?: Prisma.ProductionItemUncheckedUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateManyWithoutWithdrawnByInput = {
@@ -2369,6 +2538,7 @@ export type ProductionItemUpdateWithoutAssetInput = {
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
 	packedIn?: Prisma.ProductionItemUpdateOneWithoutPackedItemsNestedInput;
 	packedItems?: Prisma.ProductionItemUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateWithoutAssetInput = {
@@ -2388,6 +2558,7 @@ export type ProductionItemUncheckedUpdateWithoutAssetInput = {
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	packedInItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	packedItems?: Prisma.ProductionItemUncheckedUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateManyWithoutAssetInput = {
@@ -2443,6 +2614,7 @@ export type ProductionItemUpdateWithoutSourceBundleInput = {
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
 	packedIn?: Prisma.ProductionItemUpdateOneWithoutPackedItemsNestedInput;
 	packedItems?: Prisma.ProductionItemUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateWithoutSourceBundleInput = {
@@ -2462,6 +2634,7 @@ export type ProductionItemUncheckedUpdateWithoutSourceBundleInput = {
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	packedInItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	packedItems?: Prisma.ProductionItemUncheckedUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateManyWithoutSourceBundleInput = {
@@ -2517,6 +2690,7 @@ export type ProductionItemUpdateWithoutProductionInput = {
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
 	packedIn?: Prisma.ProductionItemUpdateOneWithoutPackedItemsNestedInput;
 	packedItems?: Prisma.ProductionItemUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateWithoutProductionInput = {
@@ -2536,6 +2710,7 @@ export type ProductionItemUncheckedUpdateWithoutProductionInput = {
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	packedInItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	packedItems?: Prisma.ProductionItemUncheckedUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateManyWithoutProductionInput = {
@@ -2591,6 +2766,7 @@ export type ProductionItemUpdateWithoutPackedInInput = {
 	returnReportedBy?: Prisma.UserUpdateOneWithoutReturnsReportedNestedInput;
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
 	packedItems?: Prisma.ProductionItemUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateWithoutPackedInInput = {
@@ -2610,6 +2786,7 @@ export type ProductionItemUncheckedUpdateWithoutPackedInInput = {
 	loanRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	packedItems?: Prisma.ProductionItemUncheckedUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateManyWithoutPackedInInput = {
@@ -2665,6 +2842,7 @@ export type ProductionItemUpdateWithoutLoanRequestInput = {
 	returnReportedBy?: Prisma.UserUpdateOneWithoutReturnsReportedNestedInput;
 	packedIn?: Prisma.ProductionItemUpdateOneWithoutPackedItemsNestedInput;
 	packedItems?: Prisma.ProductionItemUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateWithoutLoanRequestInput = {
@@ -2684,6 +2862,7 @@ export type ProductionItemUncheckedUpdateWithoutLoanRequestInput = {
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	packedInItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	packedItems?: Prisma.ProductionItemUncheckedUpdateManyWithoutPackedInNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionItemNestedInput;
 };
 
 export type ProductionItemUncheckedUpdateManyWithoutLoanRequestInput = {
@@ -2710,12 +2889,14 @@ export type ProductionItemUncheckedUpdateManyWithoutLoanRequestInput = {
 
 export type ProductionItemCountOutputType = {
 	packedItems: number;
+	cablingDevices: number;
 };
 
 export type ProductionItemCountOutputTypeSelect<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = {
 	packedItems?: boolean | ProductionItemCountOutputTypeCountPackedItemsArgs;
+	cablingDevices?: boolean | ProductionItemCountOutputTypeCountCablingDevicesArgs;
 };
 
 /**
@@ -2737,6 +2918,15 @@ export type ProductionItemCountOutputTypeCountPackedItemsArgs<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = {
 	where?: Prisma.ProductionItemWhereInput;
+};
+
+/**
+ * ProductionItemCountOutputType without action
+ */
+export type ProductionItemCountOutputTypeCountCablingDevicesArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.CablingDeviceWhereInput;
 };
 
 export type ProductionItemSelect<
@@ -2768,6 +2958,7 @@ export type ProductionItemSelect<
 		loanRequest?: boolean | Prisma.ProductionItem$loanRequestArgs<ExtArgs>;
 		packedIn?: boolean | Prisma.ProductionItem$packedInArgs<ExtArgs>;
 		packedItems?: boolean | Prisma.ProductionItem$packedItemsArgs<ExtArgs>;
+		cablingDevices?: boolean | Prisma.ProductionItem$cablingDevicesArgs<ExtArgs>;
 		_count?: boolean | Prisma.ProductionItemCountOutputTypeDefaultArgs<ExtArgs>;
 	},
 	ExtArgs['result']['productionItem']
@@ -2889,6 +3080,7 @@ export type ProductionItemInclude<
 	loanRequest?: boolean | Prisma.ProductionItem$loanRequestArgs<ExtArgs>;
 	packedIn?: boolean | Prisma.ProductionItem$packedInArgs<ExtArgs>;
 	packedItems?: boolean | Prisma.ProductionItem$packedItemsArgs<ExtArgs>;
+	cablingDevices?: boolean | Prisma.ProductionItem$cablingDevicesArgs<ExtArgs>;
 	_count?: boolean | Prisma.ProductionItemCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type ProductionItemIncludeCreateManyAndReturn<
@@ -2930,6 +3122,7 @@ export type $ProductionItemPayload<
 		loanRequest: Prisma.$LoanRequestPayload<ExtArgs> | null;
 		packedIn: Prisma.$ProductionItemPayload<ExtArgs> | null;
 		packedItems: Prisma.$ProductionItemPayload<ExtArgs>[];
+		cablingDevices: Prisma.$CablingDevicePayload<ExtArgs>[];
 	};
 	scalars: runtime.Types.Extensions.GetPayloadResult<
 		{
@@ -3607,6 +3800,17 @@ export interface Prisma__ProductionItemClient<
 		  >
 		| Null
 	>;
+	cablingDevices<T extends Prisma.ProductionItem$cablingDevicesArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.ProductionItem$cablingDevicesArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$CablingDevicePayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
 	/**
 	 * Attaches callbacks for the resolution and/or rejection of the Promise.
 	 * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4241,6 +4445,33 @@ export type ProductionItem$packedItemsArgs<
 	take?: number;
 	skip?: number;
 	distinct?: Prisma.ProductionItemScalarFieldEnum | Prisma.ProductionItemScalarFieldEnum[];
+};
+
+/**
+ * ProductionItem.cablingDevices
+ */
+export type ProductionItem$cablingDevicesArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the CablingDevice
+	 */
+	select?: Prisma.CablingDeviceSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the CablingDevice
+	 */
+	omit?: Prisma.CablingDeviceOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.CablingDeviceInclude<ExtArgs> | null;
+	where?: Prisma.CablingDeviceWhereInput;
+	orderBy?:
+		Prisma.CablingDeviceOrderByWithRelationInput | Prisma.CablingDeviceOrderByWithRelationInput[];
+	cursor?: Prisma.CablingDeviceWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?: Prisma.CablingDeviceScalarFieldEnum | Prisma.CablingDeviceScalarFieldEnum[];
 };
 
 /**

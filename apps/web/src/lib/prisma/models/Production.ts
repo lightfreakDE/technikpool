@@ -324,6 +324,10 @@ export type ProductionWhereInput = {
 	billingDismissals?: Prisma.BillingDismissalListRelationFilter;
 	offers?: Prisma.OfferListRelationFilter;
 	invoices?: Prisma.InvoiceListRelationFilter;
+	cablingAreas?: Prisma.CablingAreaListRelationFilter;
+	cablingDevices?: Prisma.CablingDeviceListRelationFilter;
+	cablingConnections?: Prisma.CablingConnectionListRelationFilter;
+	cablingUniverses?: Prisma.CablingUniverseListRelationFilter;
 };
 
 export type ProductionOrderByWithRelationInput = {
@@ -356,6 +360,10 @@ export type ProductionOrderByWithRelationInput = {
 	billingDismissals?: Prisma.BillingDismissalOrderByRelationAggregateInput;
 	offers?: Prisma.OfferOrderByRelationAggregateInput;
 	invoices?: Prisma.InvoiceOrderByRelationAggregateInput;
+	cablingAreas?: Prisma.CablingAreaOrderByRelationAggregateInput;
+	cablingDevices?: Prisma.CablingDeviceOrderByRelationAggregateInput;
+	cablingConnections?: Prisma.CablingConnectionOrderByRelationAggregateInput;
+	cablingUniverses?: Prisma.CablingUniverseOrderByRelationAggregateInput;
 };
 
 export type ProductionWhereUniqueInput = Prisma.AtLeast<
@@ -401,6 +409,10 @@ export type ProductionWhereUniqueInput = Prisma.AtLeast<
 		billingDismissals?: Prisma.BillingDismissalListRelationFilter;
 		offers?: Prisma.OfferListRelationFilter;
 		invoices?: Prisma.InvoiceListRelationFilter;
+		cablingAreas?: Prisma.CablingAreaListRelationFilter;
+		cablingDevices?: Prisma.CablingDeviceListRelationFilter;
+		cablingConnections?: Prisma.CablingConnectionListRelationFilter;
+		cablingUniverses?: Prisma.CablingUniverseListRelationFilter;
 	},
 	'id'
 >;
@@ -483,6 +495,10 @@ export type ProductionCreateInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionUncheckedCreateInput = {
@@ -511,6 +527,10 @@ export type ProductionUncheckedCreateInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionUpdateInput = {
@@ -539,6 +559,10 @@ export type ProductionUpdateInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateInput = {
@@ -567,6 +591,10 @@ export type ProductionUncheckedUpdateInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionCreateManyInput = {
@@ -1271,6 +1299,110 @@ export type ProductionUpdateOneRequiredWithoutBillingDismissalsNestedInput = {
 	>;
 };
 
+export type ProductionCreateNestedOneWithoutCablingAreasInput = {
+	create?: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingAreasInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingAreasInput
+	>;
+	connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutCablingAreasInput;
+	connect?: Prisma.ProductionWhereUniqueInput;
+};
+
+export type ProductionUpdateOneRequiredWithoutCablingAreasNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingAreasInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingAreasInput
+	>;
+	connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutCablingAreasInput;
+	upsert?: Prisma.ProductionUpsertWithoutCablingAreasInput;
+	connect?: Prisma.ProductionWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.ProductionUpdateToOneWithWhereWithoutCablingAreasInput,
+			Prisma.ProductionUpdateWithoutCablingAreasInput
+		>,
+		Prisma.ProductionUncheckedUpdateWithoutCablingAreasInput
+	>;
+};
+
+export type ProductionCreateNestedOneWithoutCablingDevicesInput = {
+	create?: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingDevicesInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingDevicesInput
+	>;
+	connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutCablingDevicesInput;
+	connect?: Prisma.ProductionWhereUniqueInput;
+};
+
+export type ProductionUpdateOneRequiredWithoutCablingDevicesNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingDevicesInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingDevicesInput
+	>;
+	connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutCablingDevicesInput;
+	upsert?: Prisma.ProductionUpsertWithoutCablingDevicesInput;
+	connect?: Prisma.ProductionWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.ProductionUpdateToOneWithWhereWithoutCablingDevicesInput,
+			Prisma.ProductionUpdateWithoutCablingDevicesInput
+		>,
+		Prisma.ProductionUncheckedUpdateWithoutCablingDevicesInput
+	>;
+};
+
+export type ProductionCreateNestedOneWithoutCablingConnectionsInput = {
+	create?: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingConnectionsInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingConnectionsInput
+	>;
+	connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutCablingConnectionsInput;
+	connect?: Prisma.ProductionWhereUniqueInput;
+};
+
+export type ProductionUpdateOneRequiredWithoutCablingConnectionsNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingConnectionsInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingConnectionsInput
+	>;
+	connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutCablingConnectionsInput;
+	upsert?: Prisma.ProductionUpsertWithoutCablingConnectionsInput;
+	connect?: Prisma.ProductionWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.ProductionUpdateToOneWithWhereWithoutCablingConnectionsInput,
+			Prisma.ProductionUpdateWithoutCablingConnectionsInput
+		>,
+		Prisma.ProductionUncheckedUpdateWithoutCablingConnectionsInput
+	>;
+};
+
+export type ProductionCreateNestedOneWithoutCablingUniversesInput = {
+	create?: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingUniversesInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingUniversesInput
+	>;
+	connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutCablingUniversesInput;
+	connect?: Prisma.ProductionWhereUniqueInput;
+};
+
+export type ProductionUpdateOneRequiredWithoutCablingUniversesNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingUniversesInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingUniversesInput
+	>;
+	connectOrCreate?: Prisma.ProductionCreateOrConnectWithoutCablingUniversesInput;
+	upsert?: Prisma.ProductionUpsertWithoutCablingUniversesInput;
+	connect?: Prisma.ProductionWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.ProductionUpdateToOneWithWhereWithoutCablingUniversesInput,
+			Prisma.ProductionUpdateWithoutCablingUniversesInput
+		>,
+		Prisma.ProductionUncheckedUpdateWithoutCablingUniversesInput
+	>;
+};
+
 export type ProductionCreateWithoutCancelledByInput = {
 	id?: string;
 	name: string;
@@ -1296,6 +1428,10 @@ export type ProductionCreateWithoutCancelledByInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionUncheckedCreateWithoutCancelledByInput = {
@@ -1323,6 +1459,10 @@ export type ProductionUncheckedCreateWithoutCancelledByInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionCreateOrConnectWithoutCancelledByInput = {
@@ -1414,6 +1554,10 @@ export type ProductionCreateWithoutOrganizationInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionUncheckedCreateWithoutOrganizationInput = {
@@ -1441,6 +1585,10 @@ export type ProductionUncheckedCreateWithoutOrganizationInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionCreateOrConnectWithoutOrganizationInput = {
@@ -1510,6 +1658,10 @@ export type ProductionCreateWithoutAddressInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionUncheckedCreateWithoutAddressInput = {
@@ -1537,6 +1689,10 @@ export type ProductionUncheckedCreateWithoutAddressInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionCreateOrConnectWithoutAddressInput = {
@@ -1605,6 +1761,10 @@ export type ProductionCreateWithoutCustomerInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionUncheckedCreateWithoutCustomerInput = {
@@ -1632,6 +1792,10 @@ export type ProductionUncheckedCreateWithoutCustomerInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionCreateOrConnectWithoutCustomerInput = {
@@ -1700,6 +1864,10 @@ export type ProductionCreateWithoutItemsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionUncheckedCreateWithoutItemsInput = {
@@ -1727,6 +1895,10 @@ export type ProductionUncheckedCreateWithoutItemsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionCreateOrConnectWithoutItemsInput = {
@@ -1782,6 +1954,10 @@ export type ProductionUpdateWithoutItemsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateWithoutItemsInput = {
@@ -1809,6 +1985,10 @@ export type ProductionUncheckedUpdateWithoutItemsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionCreateWithoutLoanRequestsInput = {
@@ -1836,6 +2016,10 @@ export type ProductionCreateWithoutLoanRequestsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionUncheckedCreateWithoutLoanRequestsInput = {
@@ -1863,6 +2047,10 @@ export type ProductionUncheckedCreateWithoutLoanRequestsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionCreateOrConnectWithoutLoanRequestsInput = {
@@ -1918,6 +2106,10 @@ export type ProductionUpdateWithoutLoanRequestsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateWithoutLoanRequestsInput = {
@@ -1945,6 +2137,10 @@ export type ProductionUncheckedUpdateWithoutLoanRequestsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionCreateWithoutChecksInput = {
@@ -1972,6 +2168,10 @@ export type ProductionCreateWithoutChecksInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionUncheckedCreateWithoutChecksInput = {
@@ -1999,6 +2199,10 @@ export type ProductionUncheckedCreateWithoutChecksInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionCreateOrConnectWithoutChecksInput = {
@@ -2054,6 +2258,10 @@ export type ProductionUpdateWithoutChecksInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateWithoutChecksInput = {
@@ -2081,6 +2289,10 @@ export type ProductionUncheckedUpdateWithoutChecksInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionCreateWithoutCrewInput = {
@@ -2108,6 +2320,10 @@ export type ProductionCreateWithoutCrewInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionUncheckedCreateWithoutCrewInput = {
@@ -2135,6 +2351,10 @@ export type ProductionUncheckedCreateWithoutCrewInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionCreateOrConnectWithoutCrewInput = {
@@ -2190,6 +2410,10 @@ export type ProductionUpdateWithoutCrewInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateWithoutCrewInput = {
@@ -2217,6 +2441,10 @@ export type ProductionUncheckedUpdateWithoutCrewInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionCreateWithoutTransactionsInput = {
@@ -2244,6 +2472,10 @@ export type ProductionCreateWithoutTransactionsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionUncheckedCreateWithoutTransactionsInput = {
@@ -2271,6 +2503,10 @@ export type ProductionUncheckedCreateWithoutTransactionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionCreateOrConnectWithoutTransactionsInput = {
@@ -2326,6 +2562,10 @@ export type ProductionUpdateWithoutTransactionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateWithoutTransactionsInput = {
@@ -2353,6 +2593,10 @@ export type ProductionUncheckedUpdateWithoutTransactionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionCreateWithoutOffersInput = {
@@ -2380,6 +2624,10 @@ export type ProductionCreateWithoutOffersInput = {
 	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutProductionInput;
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionUncheckedCreateWithoutOffersInput = {
@@ -2407,6 +2655,10 @@ export type ProductionUncheckedCreateWithoutOffersInput = {
 	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutProductionInput;
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionCreateOrConnectWithoutOffersInput = {
@@ -2462,6 +2714,10 @@ export type ProductionUpdateWithoutOffersInput = {
 	loanRequests?: Prisma.LoanRequestUpdateManyWithoutProductionNestedInput;
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateWithoutOffersInput = {
@@ -2489,6 +2745,10 @@ export type ProductionUncheckedUpdateWithoutOffersInput = {
 	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutProductionNestedInput;
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionCreateWithoutInvoicesInput = {
@@ -2516,6 +2776,10 @@ export type ProductionCreateWithoutInvoicesInput = {
 	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutProductionInput;
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionUncheckedCreateWithoutInvoicesInput = {
@@ -2543,6 +2807,10 @@ export type ProductionUncheckedCreateWithoutInvoicesInput = {
 	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutProductionInput;
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionCreateOrConnectWithoutInvoicesInput = {
@@ -2598,6 +2866,10 @@ export type ProductionUpdateWithoutInvoicesInput = {
 	loanRequests?: Prisma.LoanRequestUpdateManyWithoutProductionNestedInput;
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateWithoutInvoicesInput = {
@@ -2625,6 +2897,10 @@ export type ProductionUncheckedUpdateWithoutInvoicesInput = {
 	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutProductionNestedInput;
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionCreateWithoutBillingDismissalsInput = {
@@ -2652,6 +2928,10 @@ export type ProductionCreateWithoutBillingDismissalsInput = {
 	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionUncheckedCreateWithoutBillingDismissalsInput = {
@@ -2679,6 +2959,10 @@ export type ProductionUncheckedCreateWithoutBillingDismissalsInput = {
 	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutProductionInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
 };
 
 export type ProductionCreateOrConnectWithoutBillingDismissalsInput = {
@@ -2734,6 +3018,10 @@ export type ProductionUpdateWithoutBillingDismissalsInput = {
 	loanRequests?: Prisma.LoanRequestUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateWithoutBillingDismissalsInput = {
@@ -2761,6 +3049,618 @@ export type ProductionUncheckedUpdateWithoutBillingDismissalsInput = {
 	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
+};
+
+export type ProductionCreateWithoutCablingAreasInput = {
+	id?: string;
+	name: string;
+	startDate?: Date | string | null;
+	endDate?: Date | string | null;
+	showStartDate?: Date | string | null;
+	showEndDate?: Date | string | null;
+	venueName?: string | null;
+	cancelledAt?: Date | string | null;
+	cancellationReason?: string | null;
+	shareLinkActive?: boolean;
+	shareLinkVersion?: number;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	organization: Prisma.OrganizationCreateNestedOneWithoutProductionsInput;
+	address?: Prisma.AddressCreateNestedOneWithoutProductionsInput;
+	customer?: Prisma.CustomerCreateNestedOneWithoutProductionsInput;
+	cancelledBy?: Prisma.UserCreateNestedOneWithoutCancelledProductionsInput;
+	items?: Prisma.ProductionItemCreateNestedManyWithoutProductionInput;
+	crew?: Prisma.ProductionCrewCreateNestedManyWithoutProductionInput;
+	transactions?: Prisma.AssetTransactionCreateNestedManyWithoutProductionInput;
+	checks?: Prisma.ProductionCheckCreateNestedManyWithoutProductionInput;
+	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutProductionInput;
+	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
+	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
+	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
+};
+
+export type ProductionUncheckedCreateWithoutCablingAreasInput = {
+	id?: string;
+	name: string;
+	startDate?: Date | string | null;
+	endDate?: Date | string | null;
+	showStartDate?: Date | string | null;
+	showEndDate?: Date | string | null;
+	organizationId: string;
+	venueName?: string | null;
+	addressId?: string | null;
+	customerId?: string | null;
+	cancelledAt?: Date | string | null;
+	cancellationReason?: string | null;
+	cancelledById?: string | null;
+	shareLinkActive?: boolean;
+	shareLinkVersion?: number;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	items?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutProductionInput;
+	crew?: Prisma.ProductionCrewUncheckedCreateNestedManyWithoutProductionInput;
+	transactions?: Prisma.AssetTransactionUncheckedCreateNestedManyWithoutProductionInput;
+	checks?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutProductionInput;
+	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutProductionInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
+	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
+	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
+};
+
+export type ProductionCreateOrConnectWithoutCablingAreasInput = {
+	where: Prisma.ProductionWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingAreasInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingAreasInput
+	>;
+};
+
+export type ProductionUpsertWithoutCablingAreasInput = {
+	update: Prisma.XOR<
+		Prisma.ProductionUpdateWithoutCablingAreasInput,
+		Prisma.ProductionUncheckedUpdateWithoutCablingAreasInput
+	>;
+	create: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingAreasInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingAreasInput
+	>;
+	where?: Prisma.ProductionWhereInput;
+};
+
+export type ProductionUpdateToOneWithWhereWithoutCablingAreasInput = {
+	where?: Prisma.ProductionWhereInput;
+	data: Prisma.XOR<
+		Prisma.ProductionUpdateWithoutCablingAreasInput,
+		Prisma.ProductionUncheckedUpdateWithoutCablingAreasInput
+	>;
+};
+
+export type ProductionUpdateWithoutCablingAreasInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	shareLinkActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	shareLinkVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductionsNestedInput;
+	address?: Prisma.AddressUpdateOneWithoutProductionsNestedInput;
+	customer?: Prisma.CustomerUpdateOneWithoutProductionsNestedInput;
+	cancelledBy?: Prisma.UserUpdateOneWithoutCancelledProductionsNestedInput;
+	items?: Prisma.ProductionItemUpdateManyWithoutProductionNestedInput;
+	crew?: Prisma.ProductionCrewUpdateManyWithoutProductionNestedInput;
+	transactions?: Prisma.AssetTransactionUpdateManyWithoutProductionNestedInput;
+	checks?: Prisma.ProductionCheckUpdateManyWithoutProductionNestedInput;
+	loanRequests?: Prisma.LoanRequestUpdateManyWithoutProductionNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
+	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
+	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
+};
+
+export type ProductionUncheckedUpdateWithoutCablingAreasInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	organizationId?: Prisma.StringFieldUpdateOperationsInput | string;
+	venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	shareLinkActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	shareLinkVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	items?: Prisma.ProductionItemUncheckedUpdateManyWithoutProductionNestedInput;
+	crew?: Prisma.ProductionCrewUncheckedUpdateManyWithoutProductionNestedInput;
+	transactions?: Prisma.AssetTransactionUncheckedUpdateManyWithoutProductionNestedInput;
+	checks?: Prisma.ProductionCheckUncheckedUpdateManyWithoutProductionNestedInput;
+	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutProductionNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
+	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
+	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
+};
+
+export type ProductionCreateWithoutCablingDevicesInput = {
+	id?: string;
+	name: string;
+	startDate?: Date | string | null;
+	endDate?: Date | string | null;
+	showStartDate?: Date | string | null;
+	showEndDate?: Date | string | null;
+	venueName?: string | null;
+	cancelledAt?: Date | string | null;
+	cancellationReason?: string | null;
+	shareLinkActive?: boolean;
+	shareLinkVersion?: number;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	organization: Prisma.OrganizationCreateNestedOneWithoutProductionsInput;
+	address?: Prisma.AddressCreateNestedOneWithoutProductionsInput;
+	customer?: Prisma.CustomerCreateNestedOneWithoutProductionsInput;
+	cancelledBy?: Prisma.UserCreateNestedOneWithoutCancelledProductionsInput;
+	items?: Prisma.ProductionItemCreateNestedManyWithoutProductionInput;
+	crew?: Prisma.ProductionCrewCreateNestedManyWithoutProductionInput;
+	transactions?: Prisma.AssetTransactionCreateNestedManyWithoutProductionInput;
+	checks?: Prisma.ProductionCheckCreateNestedManyWithoutProductionInput;
+	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutProductionInput;
+	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
+	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
+	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
+};
+
+export type ProductionUncheckedCreateWithoutCablingDevicesInput = {
+	id?: string;
+	name: string;
+	startDate?: Date | string | null;
+	endDate?: Date | string | null;
+	showStartDate?: Date | string | null;
+	showEndDate?: Date | string | null;
+	organizationId: string;
+	venueName?: string | null;
+	addressId?: string | null;
+	customerId?: string | null;
+	cancelledAt?: Date | string | null;
+	cancellationReason?: string | null;
+	cancelledById?: string | null;
+	shareLinkActive?: boolean;
+	shareLinkVersion?: number;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	items?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutProductionInput;
+	crew?: Prisma.ProductionCrewUncheckedCreateNestedManyWithoutProductionInput;
+	transactions?: Prisma.AssetTransactionUncheckedCreateNestedManyWithoutProductionInput;
+	checks?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutProductionInput;
+	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutProductionInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
+	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
+	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
+};
+
+export type ProductionCreateOrConnectWithoutCablingDevicesInput = {
+	where: Prisma.ProductionWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingDevicesInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingDevicesInput
+	>;
+};
+
+export type ProductionUpsertWithoutCablingDevicesInput = {
+	update: Prisma.XOR<
+		Prisma.ProductionUpdateWithoutCablingDevicesInput,
+		Prisma.ProductionUncheckedUpdateWithoutCablingDevicesInput
+	>;
+	create: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingDevicesInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingDevicesInput
+	>;
+	where?: Prisma.ProductionWhereInput;
+};
+
+export type ProductionUpdateToOneWithWhereWithoutCablingDevicesInput = {
+	where?: Prisma.ProductionWhereInput;
+	data: Prisma.XOR<
+		Prisma.ProductionUpdateWithoutCablingDevicesInput,
+		Prisma.ProductionUncheckedUpdateWithoutCablingDevicesInput
+	>;
+};
+
+export type ProductionUpdateWithoutCablingDevicesInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	shareLinkActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	shareLinkVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductionsNestedInput;
+	address?: Prisma.AddressUpdateOneWithoutProductionsNestedInput;
+	customer?: Prisma.CustomerUpdateOneWithoutProductionsNestedInput;
+	cancelledBy?: Prisma.UserUpdateOneWithoutCancelledProductionsNestedInput;
+	items?: Prisma.ProductionItemUpdateManyWithoutProductionNestedInput;
+	crew?: Prisma.ProductionCrewUpdateManyWithoutProductionNestedInput;
+	transactions?: Prisma.AssetTransactionUpdateManyWithoutProductionNestedInput;
+	checks?: Prisma.ProductionCheckUpdateManyWithoutProductionNestedInput;
+	loanRequests?: Prisma.LoanRequestUpdateManyWithoutProductionNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
+	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
+	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
+};
+
+export type ProductionUncheckedUpdateWithoutCablingDevicesInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	organizationId?: Prisma.StringFieldUpdateOperationsInput | string;
+	venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	shareLinkActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	shareLinkVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	items?: Prisma.ProductionItemUncheckedUpdateManyWithoutProductionNestedInput;
+	crew?: Prisma.ProductionCrewUncheckedUpdateManyWithoutProductionNestedInput;
+	transactions?: Prisma.AssetTransactionUncheckedUpdateManyWithoutProductionNestedInput;
+	checks?: Prisma.ProductionCheckUncheckedUpdateManyWithoutProductionNestedInput;
+	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutProductionNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
+	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
+	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
+};
+
+export type ProductionCreateWithoutCablingConnectionsInput = {
+	id?: string;
+	name: string;
+	startDate?: Date | string | null;
+	endDate?: Date | string | null;
+	showStartDate?: Date | string | null;
+	showEndDate?: Date | string | null;
+	venueName?: string | null;
+	cancelledAt?: Date | string | null;
+	cancellationReason?: string | null;
+	shareLinkActive?: boolean;
+	shareLinkVersion?: number;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	organization: Prisma.OrganizationCreateNestedOneWithoutProductionsInput;
+	address?: Prisma.AddressCreateNestedOneWithoutProductionsInput;
+	customer?: Prisma.CustomerCreateNestedOneWithoutProductionsInput;
+	cancelledBy?: Prisma.UserCreateNestedOneWithoutCancelledProductionsInput;
+	items?: Prisma.ProductionItemCreateNestedManyWithoutProductionInput;
+	crew?: Prisma.ProductionCrewCreateNestedManyWithoutProductionInput;
+	transactions?: Prisma.AssetTransactionCreateNestedManyWithoutProductionInput;
+	checks?: Prisma.ProductionCheckCreateNestedManyWithoutProductionInput;
+	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutProductionInput;
+	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
+	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
+	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseCreateNestedManyWithoutProductionInput;
+};
+
+export type ProductionUncheckedCreateWithoutCablingConnectionsInput = {
+	id?: string;
+	name: string;
+	startDate?: Date | string | null;
+	endDate?: Date | string | null;
+	showStartDate?: Date | string | null;
+	showEndDate?: Date | string | null;
+	organizationId: string;
+	venueName?: string | null;
+	addressId?: string | null;
+	customerId?: string | null;
+	cancelledAt?: Date | string | null;
+	cancellationReason?: string | null;
+	cancelledById?: string | null;
+	shareLinkActive?: boolean;
+	shareLinkVersion?: number;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	items?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutProductionInput;
+	crew?: Prisma.ProductionCrewUncheckedCreateNestedManyWithoutProductionInput;
+	transactions?: Prisma.AssetTransactionUncheckedCreateNestedManyWithoutProductionInput;
+	checks?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutProductionInput;
+	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutProductionInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
+	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
+	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedCreateNestedManyWithoutProductionInput;
+};
+
+export type ProductionCreateOrConnectWithoutCablingConnectionsInput = {
+	where: Prisma.ProductionWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingConnectionsInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingConnectionsInput
+	>;
+};
+
+export type ProductionUpsertWithoutCablingConnectionsInput = {
+	update: Prisma.XOR<
+		Prisma.ProductionUpdateWithoutCablingConnectionsInput,
+		Prisma.ProductionUncheckedUpdateWithoutCablingConnectionsInput
+	>;
+	create: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingConnectionsInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingConnectionsInput
+	>;
+	where?: Prisma.ProductionWhereInput;
+};
+
+export type ProductionUpdateToOneWithWhereWithoutCablingConnectionsInput = {
+	where?: Prisma.ProductionWhereInput;
+	data: Prisma.XOR<
+		Prisma.ProductionUpdateWithoutCablingConnectionsInput,
+		Prisma.ProductionUncheckedUpdateWithoutCablingConnectionsInput
+	>;
+};
+
+export type ProductionUpdateWithoutCablingConnectionsInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	shareLinkActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	shareLinkVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductionsNestedInput;
+	address?: Prisma.AddressUpdateOneWithoutProductionsNestedInput;
+	customer?: Prisma.CustomerUpdateOneWithoutProductionsNestedInput;
+	cancelledBy?: Prisma.UserUpdateOneWithoutCancelledProductionsNestedInput;
+	items?: Prisma.ProductionItemUpdateManyWithoutProductionNestedInput;
+	crew?: Prisma.ProductionCrewUpdateManyWithoutProductionNestedInput;
+	transactions?: Prisma.AssetTransactionUpdateManyWithoutProductionNestedInput;
+	checks?: Prisma.ProductionCheckUpdateManyWithoutProductionNestedInput;
+	loanRequests?: Prisma.LoanRequestUpdateManyWithoutProductionNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
+	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
+	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
+};
+
+export type ProductionUncheckedUpdateWithoutCablingConnectionsInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	organizationId?: Prisma.StringFieldUpdateOperationsInput | string;
+	venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	shareLinkActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	shareLinkVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	items?: Prisma.ProductionItemUncheckedUpdateManyWithoutProductionNestedInput;
+	crew?: Prisma.ProductionCrewUncheckedUpdateManyWithoutProductionNestedInput;
+	transactions?: Prisma.AssetTransactionUncheckedUpdateManyWithoutProductionNestedInput;
+	checks?: Prisma.ProductionCheckUncheckedUpdateManyWithoutProductionNestedInput;
+	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutProductionNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
+	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
+	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
+};
+
+export type ProductionCreateWithoutCablingUniversesInput = {
+	id?: string;
+	name: string;
+	startDate?: Date | string | null;
+	endDate?: Date | string | null;
+	showStartDate?: Date | string | null;
+	showEndDate?: Date | string | null;
+	venueName?: string | null;
+	cancelledAt?: Date | string | null;
+	cancellationReason?: string | null;
+	shareLinkActive?: boolean;
+	shareLinkVersion?: number;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	organization: Prisma.OrganizationCreateNestedOneWithoutProductionsInput;
+	address?: Prisma.AddressCreateNestedOneWithoutProductionsInput;
+	customer?: Prisma.CustomerCreateNestedOneWithoutProductionsInput;
+	cancelledBy?: Prisma.UserCreateNestedOneWithoutCancelledProductionsInput;
+	items?: Prisma.ProductionItemCreateNestedManyWithoutProductionInput;
+	crew?: Prisma.ProductionCrewCreateNestedManyWithoutProductionInput;
+	transactions?: Prisma.AssetTransactionCreateNestedManyWithoutProductionInput;
+	checks?: Prisma.ProductionCheckCreateNestedManyWithoutProductionInput;
+	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutProductionInput;
+	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutProductionInput;
+	offers?: Prisma.OfferCreateNestedManyWithoutProductionInput;
+	invoices?: Prisma.InvoiceCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionCreateNestedManyWithoutProductionInput;
+};
+
+export type ProductionUncheckedCreateWithoutCablingUniversesInput = {
+	id?: string;
+	name: string;
+	startDate?: Date | string | null;
+	endDate?: Date | string | null;
+	showStartDate?: Date | string | null;
+	showEndDate?: Date | string | null;
+	organizationId: string;
+	venueName?: string | null;
+	addressId?: string | null;
+	customerId?: string | null;
+	cancelledAt?: Date | string | null;
+	cancellationReason?: string | null;
+	cancelledById?: string | null;
+	shareLinkActive?: boolean;
+	shareLinkVersion?: number;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	items?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutProductionInput;
+	crew?: Prisma.ProductionCrewUncheckedCreateNestedManyWithoutProductionInput;
+	transactions?: Prisma.AssetTransactionUncheckedCreateNestedManyWithoutProductionInput;
+	checks?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutProductionInput;
+	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutProductionInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutProductionInput;
+	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutProductionInput;
+	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedCreateNestedManyWithoutProductionInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedCreateNestedManyWithoutProductionInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedCreateNestedManyWithoutProductionInput;
+};
+
+export type ProductionCreateOrConnectWithoutCablingUniversesInput = {
+	where: Prisma.ProductionWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingUniversesInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingUniversesInput
+	>;
+};
+
+export type ProductionUpsertWithoutCablingUniversesInput = {
+	update: Prisma.XOR<
+		Prisma.ProductionUpdateWithoutCablingUniversesInput,
+		Prisma.ProductionUncheckedUpdateWithoutCablingUniversesInput
+	>;
+	create: Prisma.XOR<
+		Prisma.ProductionCreateWithoutCablingUniversesInput,
+		Prisma.ProductionUncheckedCreateWithoutCablingUniversesInput
+	>;
+	where?: Prisma.ProductionWhereInput;
+};
+
+export type ProductionUpdateToOneWithWhereWithoutCablingUniversesInput = {
+	where?: Prisma.ProductionWhereInput;
+	data: Prisma.XOR<
+		Prisma.ProductionUpdateWithoutCablingUniversesInput,
+		Prisma.ProductionUncheckedUpdateWithoutCablingUniversesInput
+	>;
+};
+
+export type ProductionUpdateWithoutCablingUniversesInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	shareLinkActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	shareLinkVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductionsNestedInput;
+	address?: Prisma.AddressUpdateOneWithoutProductionsNestedInput;
+	customer?: Prisma.CustomerUpdateOneWithoutProductionsNestedInput;
+	cancelledBy?: Prisma.UserUpdateOneWithoutCancelledProductionsNestedInput;
+	items?: Prisma.ProductionItemUpdateManyWithoutProductionNestedInput;
+	crew?: Prisma.ProductionCrewUpdateManyWithoutProductionNestedInput;
+	transactions?: Prisma.AssetTransactionUpdateManyWithoutProductionNestedInput;
+	checks?: Prisma.ProductionCheckUpdateManyWithoutProductionNestedInput;
+	loanRequests?: Prisma.LoanRequestUpdateManyWithoutProductionNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
+	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
+	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+};
+
+export type ProductionUncheckedUpdateWithoutCablingUniversesInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	showEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	organizationId?: Prisma.StringFieldUpdateOperationsInput | string;
+	venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	shareLinkActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	shareLinkVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	items?: Prisma.ProductionItemUncheckedUpdateManyWithoutProductionNestedInput;
+	crew?: Prisma.ProductionCrewUncheckedUpdateManyWithoutProductionNestedInput;
+	transactions?: Prisma.AssetTransactionUncheckedUpdateManyWithoutProductionNestedInput;
+	checks?: Prisma.ProductionCheckUncheckedUpdateManyWithoutProductionNestedInput;
+	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutProductionNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
+	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
+	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionCreateManyCancelledByInput = {
@@ -2807,6 +3707,10 @@ export type ProductionUpdateWithoutCancelledByInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateWithoutCancelledByInput = {
@@ -2834,6 +3738,10 @@ export type ProductionUncheckedUpdateWithoutCancelledByInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateManyWithoutCancelledByInput = {
@@ -2899,6 +3807,10 @@ export type ProductionUpdateWithoutOrganizationInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateWithoutOrganizationInput = {
@@ -2926,6 +3838,10 @@ export type ProductionUncheckedUpdateWithoutOrganizationInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateManyWithoutOrganizationInput = {
@@ -2991,6 +3907,10 @@ export type ProductionUpdateWithoutAddressInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateWithoutAddressInput = {
@@ -3018,6 +3938,10 @@ export type ProductionUncheckedUpdateWithoutAddressInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateManyWithoutAddressInput = {
@@ -3083,6 +4007,10 @@ export type ProductionUpdateWithoutCustomerInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateWithoutCustomerInput = {
@@ -3110,6 +4038,10 @@ export type ProductionUncheckedUpdateWithoutCustomerInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutProductionNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutProductionNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingAreas?: Prisma.CablingAreaUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingDevices?: Prisma.CablingDeviceUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingConnections?: Prisma.CablingConnectionUncheckedUpdateManyWithoutProductionNestedInput;
+	cablingUniverses?: Prisma.CablingUniverseUncheckedUpdateManyWithoutProductionNestedInput;
 };
 
 export type ProductionUncheckedUpdateManyWithoutCustomerInput = {
@@ -3144,6 +4076,10 @@ export type ProductionCountOutputType = {
 	billingDismissals: number;
 	offers: number;
 	invoices: number;
+	cablingAreas: number;
+	cablingDevices: number;
+	cablingConnections: number;
+	cablingUniverses: number;
 };
 
 export type ProductionCountOutputTypeSelect<
@@ -3157,6 +4093,10 @@ export type ProductionCountOutputTypeSelect<
 	billingDismissals?: boolean | ProductionCountOutputTypeCountBillingDismissalsArgs;
 	offers?: boolean | ProductionCountOutputTypeCountOffersArgs;
 	invoices?: boolean | ProductionCountOutputTypeCountInvoicesArgs;
+	cablingAreas?: boolean | ProductionCountOutputTypeCountCablingAreasArgs;
+	cablingDevices?: boolean | ProductionCountOutputTypeCountCablingDevicesArgs;
+	cablingConnections?: boolean | ProductionCountOutputTypeCountCablingConnectionsArgs;
+	cablingUniverses?: boolean | ProductionCountOutputTypeCountCablingUniversesArgs;
 };
 
 /**
@@ -3243,6 +4183,42 @@ export type ProductionCountOutputTypeCountInvoicesArgs<
 	where?: Prisma.InvoiceWhereInput;
 };
 
+/**
+ * ProductionCountOutputType without action
+ */
+export type ProductionCountOutputTypeCountCablingAreasArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.CablingAreaWhereInput;
+};
+
+/**
+ * ProductionCountOutputType without action
+ */
+export type ProductionCountOutputTypeCountCablingDevicesArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.CablingDeviceWhereInput;
+};
+
+/**
+ * ProductionCountOutputType without action
+ */
+export type ProductionCountOutputTypeCountCablingConnectionsArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.CablingConnectionWhereInput;
+};
+
+/**
+ * ProductionCountOutputType without action
+ */
+export type ProductionCountOutputTypeCountCablingUniversesArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.CablingUniverseWhereInput;
+};
+
 export type ProductionSelect<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = runtime.Types.Extensions.GetSelect<
@@ -3276,6 +4252,10 @@ export type ProductionSelect<
 		billingDismissals?: boolean | Prisma.Production$billingDismissalsArgs<ExtArgs>;
 		offers?: boolean | Prisma.Production$offersArgs<ExtArgs>;
 		invoices?: boolean | Prisma.Production$invoicesArgs<ExtArgs>;
+		cablingAreas?: boolean | Prisma.Production$cablingAreasArgs<ExtArgs>;
+		cablingDevices?: boolean | Prisma.Production$cablingDevicesArgs<ExtArgs>;
+		cablingConnections?: boolean | Prisma.Production$cablingConnectionsArgs<ExtArgs>;
+		cablingUniverses?: boolean | Prisma.Production$cablingUniversesArgs<ExtArgs>;
 		_count?: boolean | Prisma.ProductionCountOutputTypeDefaultArgs<ExtArgs>;
 	},
 	ExtArgs['result']['production']
@@ -3396,6 +4376,10 @@ export type ProductionInclude<
 	billingDismissals?: boolean | Prisma.Production$billingDismissalsArgs<ExtArgs>;
 	offers?: boolean | Prisma.Production$offersArgs<ExtArgs>;
 	invoices?: boolean | Prisma.Production$invoicesArgs<ExtArgs>;
+	cablingAreas?: boolean | Prisma.Production$cablingAreasArgs<ExtArgs>;
+	cablingDevices?: boolean | Prisma.Production$cablingDevicesArgs<ExtArgs>;
+	cablingConnections?: boolean | Prisma.Production$cablingConnectionsArgs<ExtArgs>;
+	cablingUniverses?: boolean | Prisma.Production$cablingUniversesArgs<ExtArgs>;
 	_count?: boolean | Prisma.ProductionCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type ProductionIncludeCreateManyAndReturn<
@@ -3432,6 +4416,10 @@ export type $ProductionPayload<
 		billingDismissals: Prisma.$BillingDismissalPayload<ExtArgs>[];
 		offers: Prisma.$OfferPayload<ExtArgs>[];
 		invoices: Prisma.$InvoicePayload<ExtArgs>[];
+		cablingAreas: Prisma.$CablingAreaPayload<ExtArgs>[];
+		cablingDevices: Prisma.$CablingDevicePayload<ExtArgs>[];
+		cablingConnections: Prisma.$CablingConnectionPayload<ExtArgs>[];
+		cablingUniverses: Prisma.$CablingUniversePayload<ExtArgs>[];
 	};
 	scalars: runtime.Types.Extensions.GetPayloadResult<
 		{
@@ -4125,6 +5113,50 @@ export interface Prisma__ProductionClient<
 	): Prisma.PrismaPromise<
 		| runtime.Types.Result.GetResult<
 				Prisma.$InvoicePayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
+	cablingAreas<T extends Prisma.Production$cablingAreasArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.Production$cablingAreasArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$CablingAreaPayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
+	cablingDevices<T extends Prisma.Production$cablingDevicesArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.Production$cablingDevicesArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$CablingDevicePayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
+	cablingConnections<T extends Prisma.Production$cablingConnectionsArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.Production$cablingConnectionsArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$CablingConnectionPayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
+	cablingUniverses<T extends Prisma.Production$cablingUniversesArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.Production$cablingUniversesArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$CablingUniversePayload<ExtArgs>,
 				T,
 				'findMany',
 				GlobalOmitOptions
@@ -4890,6 +5922,116 @@ export type Production$invoicesArgs<
 	take?: number;
 	skip?: number;
 	distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[];
+};
+
+/**
+ * Production.cablingAreas
+ */
+export type Production$cablingAreasArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the CablingArea
+	 */
+	select?: Prisma.CablingAreaSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the CablingArea
+	 */
+	omit?: Prisma.CablingAreaOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.CablingAreaInclude<ExtArgs> | null;
+	where?: Prisma.CablingAreaWhereInput;
+	orderBy?:
+		Prisma.CablingAreaOrderByWithRelationInput | Prisma.CablingAreaOrderByWithRelationInput[];
+	cursor?: Prisma.CablingAreaWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?: Prisma.CablingAreaScalarFieldEnum | Prisma.CablingAreaScalarFieldEnum[];
+};
+
+/**
+ * Production.cablingDevices
+ */
+export type Production$cablingDevicesArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the CablingDevice
+	 */
+	select?: Prisma.CablingDeviceSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the CablingDevice
+	 */
+	omit?: Prisma.CablingDeviceOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.CablingDeviceInclude<ExtArgs> | null;
+	where?: Prisma.CablingDeviceWhereInput;
+	orderBy?:
+		Prisma.CablingDeviceOrderByWithRelationInput | Prisma.CablingDeviceOrderByWithRelationInput[];
+	cursor?: Prisma.CablingDeviceWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?: Prisma.CablingDeviceScalarFieldEnum | Prisma.CablingDeviceScalarFieldEnum[];
+};
+
+/**
+ * Production.cablingConnections
+ */
+export type Production$cablingConnectionsArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the CablingConnection
+	 */
+	select?: Prisma.CablingConnectionSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the CablingConnection
+	 */
+	omit?: Prisma.CablingConnectionOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.CablingConnectionInclude<ExtArgs> | null;
+	where?: Prisma.CablingConnectionWhereInput;
+	orderBy?:
+		| Prisma.CablingConnectionOrderByWithRelationInput
+		| Prisma.CablingConnectionOrderByWithRelationInput[];
+	cursor?: Prisma.CablingConnectionWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?: Prisma.CablingConnectionScalarFieldEnum | Prisma.CablingConnectionScalarFieldEnum[];
+};
+
+/**
+ * Production.cablingUniverses
+ */
+export type Production$cablingUniversesArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the CablingUniverse
+	 */
+	select?: Prisma.CablingUniverseSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the CablingUniverse
+	 */
+	omit?: Prisma.CablingUniverseOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.CablingUniverseInclude<ExtArgs> | null;
+	where?: Prisma.CablingUniverseWhereInput;
+	orderBy?:
+		| Prisma.CablingUniverseOrderByWithRelationInput
+		| Prisma.CablingUniverseOrderByWithRelationInput[];
+	cursor?: Prisma.CablingUniverseWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?: Prisma.CablingUniverseScalarFieldEnum | Prisma.CablingUniverseScalarFieldEnum[];
 };
 
 /**

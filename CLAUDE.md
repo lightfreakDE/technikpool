@@ -108,6 +108,7 @@ async function requireAuth() {
 | `src/lib/remote/equipment-sheets.remote.ts`   | `streamEquipmentSheet` — a `query.live` that yields progress, then the delivery note or packing list PDF; see "Delivery note and packing list"                                                                                            |
 | `src/lib/remote/product-documents.remote.ts`  | `getProductDocuments`, `addProductDocument`, `updateProductDocument`, `removeProductDocument` — a product's PDFs, public by design (see `services/product-documents.ts`)                                                                  |
 | `src/lib/remote/rental-terms.remote.ts`       | `getRentalTerms`, `saveRentalTerms`, `setRentalTermsEnabled`, `getLoanRentalTerms` — an org's rental terms (Miet-AGB), see "Rental terms"                                                                                                 |
+| `src/lib/remote/cabling.remote.ts`            | `getCabling`, `searchCablingProducts` and the commands for areas, devices, cables, DMX lines and universes — see "Cabling plan"                                                                                                           |
 | `src/lib/remote/inspections.remote.ts`        | `getInspectionTypes`, `getOverdueAssets` (a row per unit and type), `getAssetInspections`, `logInspection`, `deleteInspection`, `setInspectionInterval` — see "Inspections"                                                               |
 
 ## External API (`/api/v1`)
@@ -377,6 +378,34 @@ like the rest of the panel, and changed under the same rule (`assertMayDescribe`
   plan starts with. Shown in the product editor for Light products and wherever modes exist.
   `setProductDmxModes` (service and remote), `dmxModes` on `CatalogProduct` and
   `ProductUpdateRequest`.
+
+## Cabling plan (Verkabelung)
+
+`/productions/[id]/cabling` — what is plugged into what, the cables between, and the DMX patch
+that follows from them. It sits beside the bookings and changes no unit. Plan:
+`docs/plans/verkabelung.md` (step 3: book cables from the plan; step 4: tick off by scanner,
+import from the stand-alone planner).
+
+- **Tables**: `CablingArea` (FOH, Bühne …), `CablingDevice` (always a catalogue product — its
+  ports are the product's panel; `productionItemId` links a booked unit, a venue's desk has
+  none), `CablingConnection` (port name to port name, number, cable type, length, status
+  `planned|laid|tested`), `CablingUniverse` (name and address layout per universe). Port labels
+  and an output's universe are JSON by port name on the device.
+- **Rules are pure** in `#lib/cabling.ts`, tested in `cabling.test.ts`: `devicePorts` (names via
+  `portNames`, direction from the label's words, else `portFlow`, network/AES50 both ways),
+  `analyzePlan` (signal and direction clashes, double use, adapters, missing type/length, DMX,
+  IPs, `??` open points — findings are codes, worded in `#lib/cabling-issues.svelte.ts`),
+  `flowLayout` (the signal flow drawing), `connectCandidates`, `numberCables`, `dmxChain`.
+  The page runs `analyzePlan` itself on what `getCabling` sent, so checks answer while typing.
+- **DMX**: an output with a universe starts a line; DMX cables are followed out → in through
+  each fixture's Thru. Pinned addresses first, the rest in line order on the universe's grid
+  (`alignNext`); "same address as" shares a fixture's address and is counted once. Footprint:
+  `dmxChannels`, else the chosen mode, else the product's first mode.
+- **Access** (`services/cabling.ts`): read as the production; change as MEMBER+ of its org, its
+  crew or a system admin (`requireCablingWrite`); nothing on a cancelled one. All in
+  `cabling.remote.ts`; every command refreshes `getCabling` only.
+- Print: `/productions/[id]/cabling/print` (cable list, patch per device, DMX patch, network,
+  cables to pack, signal flow, open points; chosen by checkbox).
 
 ## Swapping linked units (Austausch)
 

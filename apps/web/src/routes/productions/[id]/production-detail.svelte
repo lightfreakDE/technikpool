@@ -884,6 +884,9 @@
 			{#if !cancelled}
 				<CheckButton productionId={production.id} />
 			{/if}
+			<Button variant="outline" href={resolve(`productions/${productionId}/cabling`)}
+				>Cabling</Button
+			>
 			{#if canEdit}
 				<ShareLinkMenu productionId={production.id} />
 			{/if}
