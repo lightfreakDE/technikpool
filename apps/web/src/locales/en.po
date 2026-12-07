@@ -8190,9 +8190,8 @@ msgstr "No connectors recorded for this device yet."
 #~ msgid "Label (optional), e.g. DMX In"
 #~ msgstr "Label (optional), e.g. DMX In"
 
-#: src/lib/components/ui/product-ports/product-ports.svelte
-msgid "Label (optional)"
-msgstr "Label (optional)"
+#~ msgid "Label (optional)"
+#~ msgstr "Label (optional)"
 
 #: src/lib/components/ui/product-ports/product-ports.svelte
 msgid "Already added"
@@ -15136,9 +15135,8 @@ msgstr "Hide withdrawn devices"
 msgid "Show withdrawn devices"
 msgstr "Show withdrawn devices"
 
-#: src/lib/port-signals.svelte.ts
-msgid "Audio (analog)"
-msgstr "Audio (analog)"
+#~ msgid "Audio (analog)"
+#~ msgstr "Audio (analog)"
 
 #: src/lib/port-signals.svelte.ts
 msgid "Speaker"
@@ -15168,17 +15166,14 @@ msgstr "Signal"
 msgid "Signal …"
 msgstr "Signal …"
 
-#: src/lib/components/ui/product-ports/product-ports.svelte
-msgid "Port names"
-msgstr "Port names"
+#~ msgid "Port names"
+#~ msgstr "Port names"
 
-#: src/lib/components/ui/product-ports/product-ports.svelte
-msgid "Names, e.g. In #"
-msgstr "Names, e.g. In #"
+#~ msgid "Names, e.g. In #"
+#~ msgstr "Names, e.g. In #"
 
-#: src/lib/components/ui/product-ports/product-ports.svelte
-msgid "Names: # counts from 1 (In # → In 1, In 2 …), #9 starts at 9, @ runs A, B, C. Left empty, the label is numbered."
-msgstr "Names: # counts from 1 (In # → In 1, In 2 …), #9 starts at 9, @ runs A, B, C. Left empty, the label is numbered."
+#~ msgid "Names: # counts from 1 (In # → In 1, In 2 …), #9 starts at 9, @ runs A, B, C. Left empty, the label is numbered."
+#~ msgstr "Names: # counts from 1 (In # → In 1, In 2 …), #9 starts at 9, @ runs A, B, C. Left empty, the label is numbered."
 
 #: src/lib/components/ui/product-dmx-modes/product-dmx-modes.svelte
 msgid "No DMX modes recorded for this fixture yet."
@@ -15217,6 +15212,20 @@ msgstr "channels"
 msgid "Add DMX mode"
 msgstr "Add DMX mode"
 
+#~ msgid "Placeholders: # counts from 1 (In # → In 1, In 2 …), #9 from 9, @ runs A, B, C"
+#~ msgstr "Placeholders: # counts from 1 (In # → In 1, In 2 …), #9 from 9, @ runs A, B, C"
+
+#~ msgid "In #"
+#~ msgstr "In #"
+
+#: src/lib/port-signals.svelte.ts
+msgid "Audio"
+msgstr "Audio"
+
 #: src/lib/components/ui/product-ports/product-ports.svelte
-msgid "Placeholders: # counts from 1 (In # → In 1, In 2 …), #9 from 9, @ runs A, B, C"
-msgstr "Placeholders: # counts from 1 (In # → In 1, In 2 …), #9 from 9, @ runs A, B, C"
+msgid "Label or In #"
+msgstr "Label or In #"
+
+#: src/lib/components/ui/product-ports/product-ports.svelte
+msgid "Label: plain text such as Input, or a pattern that names the ports one by one — # counts from 1 (In # → In 1, In 2 …), #9 starts at 9, @ runs A, B, C."
+msgstr "Label: plain text such as Input, or a pattern that names the ports one by one — # counts from 1 (In # → In 1, In 2 …), #9 starts at 9, @ runs A, B, C."

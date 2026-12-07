@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { LIGHT_CATEGORY_ID, POWER_CATEGORY_ID, portNames, suggestPortSignal } from './ports.ts';
+import {
+	LIGHT_CATEGORY_ID,
+	POWER_CATEGORY_ID,
+	portLabelSuggestions,
+	portLineFields,
+	portLineText,
+	portNames,
+	suggestPortSignal
+} from './ports.ts';
 
 const categories = [
 	{ id: POWER_CATEGORY_ID, cableInputGender: 'male' },
@@ -68,5 +76,45 @@ describe('suggestPortSignal', () => {
 		expect(suggestPortSignal(c('HDMI A'), null, categories)).toBe('hdmi');
 		expect(suggestPortSignal(c('NL4', { family: 'speakON' }), audio, categories)).toBe('speaker');
 		expect(suggestPortSignal(c('Toslink'), null, categories)).toBeNull();
+	});
+});
+
+describe('portLabelSuggestions for audio XLR', () => {
+	it('calls a socket an input and a plug an output', () => {
+		const xlrF = { name: 'XLR3 F', family: 'XLR3', gender: 'female' };
+		const xlrM = { name: 'XLR3 M', family: 'XLR3', gender: 'male' };
+		expect(portLabelSuggestions(xlrF, audio, categories).preferred).toBe('Input');
+		expect(portLabelSuggestions(xlrM, audio, categories).preferred).toBe('Output');
+	});
+
+	it("leaves a fixture's XLR to the DMX rule and a jack alone", () => {
+		const xlrM = { name: 'XLR5 M', family: 'XLR5', gender: 'male' };
+		expect(portLabelSuggestions(xlrM, LIGHT_CATEGORY_ID, categories).preferred).toBe('DMX In');
+		const jack = { name: 'Klinke 6.3', family: 'Klinke 6.3', gender: 'male' };
+		expect(portLabelSuggestions(jack, audio, categories).preferred).toBeNull();
+	});
+});
+
+describe('portLineFields', () => {
+	it('keeps a pattern and labels the line with the range it names', () => {
+		expect(portLineFields('In #', 16, 'XLR3 F')).toEqual({ label: 'In 1–16', namePattern: 'In #' });
+		expect(portLineFields('AES50 @', 2, 'etherCON')).toEqual({
+			label: 'AES50 A–B',
+			namePattern: 'AES50 @'
+		});
+		expect(portLineFields('Out #9', 1, 'XLR3 M')).toEqual({
+			label: 'Out 9',
+			namePattern: 'Out #9'
+		});
+	});
+
+	it('takes plain text as the label, as before', () => {
+		expect(portLineFields(' Input ', 8, 'XLR3 F')).toEqual({ label: 'Input', namePattern: null });
+		expect(portLineFields('', 8, 'XLR3 F')).toEqual({ label: null, namePattern: null });
+	});
+
+	it('shows the pattern back, else the label', () => {
+		expect(portLineText({ label: 'In 1–16', namePattern: 'In #' })).toBe('In #');
+		expect(portLineText({ label: 'Input', namePattern: null })).toBe('Input');
 	});
 });

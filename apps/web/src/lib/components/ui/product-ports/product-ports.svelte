@@ -2,6 +2,8 @@
 	import type { Prisma } from '#lib/prisma/client.js';
 
 	import {
+		portLineFields,
+		portLineText,
 		portRequirement,
 		portSignal,
 		type PortRequirement,
@@ -13,7 +15,9 @@
 	/**
 	 * One line of the form. `name` rides along with the id so a connector created
 	 * from the picker shows at once, before the catalogue refresh that lists it
-	 * has landed. `autoLabel` is the label this form filled in by itself, so a
+	 * has landed. `label` is the line's one text field: a plain label, or a
+	 * naming pattern ("In #") from which the stored label is worked out
+	 * (`portLineFields`). `autoLabel` is what this form filled in by itself, so a
 	 * later pick can replace it without ever touching one somebody typed.
 	 */
 	export type PortDraft = {
@@ -29,7 +33,6 @@
 		signal: PortSignal | null;
 		/** Like `autoLabel`. */
 		autoSignal: PortSignal | null;
-		namePattern: string;
 	};
 
 	let nextKey = 0;
@@ -40,13 +43,12 @@
 			connectorId: port?.connectorId ?? '',
 			name: port?.connector.name ?? '',
 			count: port?.count ?? 1,
-			label: port?.label ?? '',
+			label: port ? portLineText(port) : '',
 			autoLabel: '',
 			requirement: portRequirement(port?.requirement),
 			autoRequirement: null,
 			signal: portSignal(port?.signal),
-			autoSignal: null,
-			namePattern: port?.namePattern ?? ''
+			autoSignal: null
 		};
 	}
 
@@ -58,14 +60,16 @@
 	export function portInputsFrom(drafts: readonly PortDraft[]) {
 		return drafts
 			.filter((d) => d.connectorId)
-			.map((d) => ({
-				connectorId: d.connectorId,
-				count: Math.max(1, Math.round(d.count ?? 1)),
-				label: d.label.trim() || null,
-				requirement: d.requirement,
-				signal: d.signal,
-				namePattern: d.namePattern.trim() || null
-			}));
+			.map((d) => {
+				const count = Math.max(1, Math.round(d.count ?? 1));
+				return {
+					connectorId: d.connectorId,
+					count,
+					...portLineFields(d.label, count, d.name),
+					requirement: d.requirement,
+					signal: d.signal
+				};
+			});
 	}
 
 	/** Whether the form still says what is stored. Order counts, as it does on the server. */
@@ -99,6 +103,7 @@
 	import {
 		PORT_SIGNALS,
 		nextPortRequirement,
+		hasNamePlaceholder,
 		portLabelSuggestions,
 		portNames,
 		suggestPortSignal
@@ -191,8 +196,7 @@
 	function namesPreview(row: PortDraft) {
 		const names = portNames({
 			count: row.count ?? 1,
-			label: row.label,
-			namePattern: row.namePattern,
+			namePattern: row.label,
 			connectorName: row.name
 		});
 		return names.length <= 3 ? names.join(', ') : `${names[0]} … ${names[names.length - 1]}`;
@@ -238,20 +242,22 @@
 	     column. -->
 	{#each rows as r (r.key)}
 		{@const labels = suggestionsFor(r).labels}
-		<div class="flex items-center gap-2">
+		<!-- One line per connector type. Wraps on a narrow screen rather than
+		     squeezing the fields unreadable. -->
+		<div class="flex flex-wrap items-center gap-2">
 			<Input
 				id="{idPrefix}-count-{r.key}"
 				type="number"
 				min="1"
 				max="999"
 				aria-label="Count"
-				class="w-16 shrink-0 text-right tabular-nums"
+				class="w-14 shrink-0 text-right tabular-nums"
 				{disabled}
 				bind:value={r.count}
 			/>
 			<span class="shrink-0 text-sm text-muted-foreground">×</span>
 			<CreatableSelect
-				class="min-w-0 flex-1"
+				class="min-w-24 flex-1"
 				items={optionsFor(r)}
 				value={r.connectorId ? { id: r.connectorId, name: r.name } : null}
 				onchange={(sel) => pick(r, sel)}
@@ -260,14 +266,37 @@
 				showImages
 				placeholder="XLR3 F…"
 			/>
-			<Input
-				aria-label="Label"
-				class="min-w-0 flex-1"
-				placeholder="Label (optional)"
-				list={labels.length > 0 ? `${idPrefix}-labels-${r.key}` : undefined}
+			<!-- One field for both: plain text is the label, a pattern with # or @
+			     names the ports one by one; what it gives shows at its right end. -->
+			<div class="relative min-w-28 flex-1">
+				<Input
+					aria-label="Label"
+					class="w-full {hasNamePlaceholder(r.label) && r.connectorId ? 'pr-24' : ''}"
+					placeholder="Label or In #"
+					title={r.connectorId && r.label.trim() ? namesPreview(r) : undefined}
+					list={labels.length > 0 ? `${idPrefix}-labels-${r.key}` : undefined}
+					{disabled}
+					bind:value={r.label}
+				/>
+				{#if hasNamePlaceholder(r.label) && r.connectorId}
+					<span
+						class="pointer-events-none absolute top-1/2 right-2 max-w-22 -translate-y-1/2 truncate text-xs text-muted-foreground"
+						>{namesPreview(r)}</span
+					>
+				{/if}
+			</div>
+			<!-- What the line carries, for patch lists and the cabling plan. -->
+			<select
+				aria-label="Signal"
+				class="h-9 w-32 shrink-0 rounded-md border border-input bg-background px-1.5 text-sm"
 				{disabled}
-				bind:value={r.label}
-			/>
+				bind:value={r.signal}
+			>
+				<option value={null}>Signal …</option>
+				{#each PORT_SIGNALS as signal (signal)}
+					<option value={signal}>{portSignalLabel(signal)}</option>
+				{/each}
+			</select>
 			<button
 				type="button"
 				class="flex size-8 shrink-0 items-center justify-center rounded-full border text-xs font-semibold transition-colors disabled:opacity-50 {r.requirement
@@ -295,33 +324,6 @@
 				onclick={() => removeRow(r.key)}
 			/>
 		</div>
-		<!-- What the line carries and what its ports are called, one by one —
-		     for patch lists and the cabling plan. Under the line it belongs to,
-		     indented past the count. -->
-		<div class="flex items-center gap-2 pl-[5.25rem]">
-			<select
-				aria-label="Signal"
-				class="h-8 shrink-0 rounded-md border border-input bg-background px-2 text-xs"
-				{disabled}
-				bind:value={r.signal}
-			>
-				<option value={null}>Signal …</option>
-				{#each PORT_SIGNALS as signal (signal)}
-					<option value={signal}>{portSignalLabel(signal)}</option>
-				{/each}
-			</select>
-			<Input
-				aria-label="Port names"
-				class="h-8 w-40 shrink-0 text-xs"
-				placeholder="Names, e.g. In #"
-				title="Placeholders: # counts from 1 (In # → In 1, In 2 …), #9 from 9, @ runs A, B, C"
-				{disabled}
-				bind:value={r.namePattern}
-			/>
-			{#if r.connectorId}
-				<span class="min-w-0 truncate text-xs text-muted-foreground">{namesPreview(r)}</span>
-			{/if}
-		</div>
 	{/each}
 	{#if !disabled}
 		<Button icon="add" variant="outline" size="sm" onclick={addRow}>Add connector</Button>
@@ -332,8 +334,8 @@
 			production's connection check expects a cable on every required line.
 		</p>
 		<p class="text-xs text-muted-foreground">
-			Names: # counts from 1 (In # → In 1, In 2 …), #9 starts at 9, @ runs A, B, C. Left empty, the
-			label is numbered.
+			Label: plain text such as Input, or a pattern that names the ports one by one — # counts from
+			1 (In # → In 1, In 2 …), #9 starts at 9, @ runs A, B, C.
 		</p>
 	{/if}
 </div>

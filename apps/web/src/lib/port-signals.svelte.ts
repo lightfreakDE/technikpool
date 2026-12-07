@@ -6,7 +6,7 @@ import type { PortSignal } from '#lib/ports.js';
 export function portSignalLabel(signal: PortSignal): string {
 	switch (signal) {
 		case 'audio':
-			return 'Audio (analog)';
+			return 'Audio';
 		case 'aes50':
 			return 'AES50';
 		case 'speaker':

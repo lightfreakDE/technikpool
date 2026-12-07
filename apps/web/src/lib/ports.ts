@@ -110,7 +110,27 @@ export function portLabelSuggestions(
 	categories: readonly { id: string; cableInputGender?: string | null }[]
 ): { labels: string[]; preferred: string | null } {
 	const flow = portFlow(connector, productCategoryId, categories);
-	if (!flow) return { labels: [], preferred: null };
+	if (!flow) {
+		// An audio XLR on a device: the panel's socket is an input (a mixer's mic
+		// input), its plug an output. Only XLR — a jack is a socket either way.
+		const family = (
+			connector.family?.trim() ||
+			connector.name.trim().split(/\s+/)[0] ||
+			''
+		).toLowerCase();
+		const gender = connector.gender?.toLowerCase();
+		if (
+			/^xlr/.test(family) &&
+			suggestPortSignal(connector, productCategoryId, categories) === 'audio'
+		) {
+			const labels = ['Input', 'Output'];
+			return {
+				labels,
+				preferred: gender === 'female' ? labels[0] : gender === 'male' ? labels[1] : null
+			};
+		}
+		return { labels: [], preferred: null };
+	}
 	const labels = [`${flow.kind} In`, `${flow.kind} Out`];
 	return {
 		labels,
@@ -209,4 +229,40 @@ export function portNames(port: {
 	const base = pattern || port.label?.trim() || port.connectorName.trim();
 	if (count === 1) return [base];
 	return Array.from({ length: count }, (_, i) => `${base} ${i + 1}`);
+}
+
+/** Whether a line's text is a naming pattern (`#`, `#9` or `@`) rather than a plain label. */
+export function hasNamePlaceholder(text: string | null | undefined): boolean {
+	return /#\d*|@/.test(text ?? '');
+}
+
+/**
+ * The one field the form shows for a line → what is stored. A pattern ("In #")
+ * is kept as `namePattern`, and the label becomes the range it names ("In
+ * 1–16", "AES50 A–B"), which is how the device page and the connection check
+ * show it. Plain text is the label, as it always was.
+ */
+export function portLineFields(
+	text: string,
+	count: number,
+	connectorName: string
+): { label: string | null; namePattern: string | null } {
+	const t = text.trim();
+	if (!t) return { label: null, namePattern: null };
+	const placeholder = /#(\d*)|@/.exec(t);
+	if (!placeholder) return { label: t, namePattern: null };
+	const names = portNames({ count, namePattern: t, connectorName });
+	if (names.length === 1) return { label: names[0], namePattern: t };
+	const before = t.slice(0, placeholder.index);
+	const after = t.slice(placeholder.index + placeholder[0].length);
+	const token = (name: string) => name.slice(before.length, name.length - after.length);
+	return {
+		label: `${before}${token(names[0])}–${token(names[names.length - 1])}${after}`,
+		namePattern: t
+	};
+}
+
+/** What the form's one field shows for a stored line: its pattern, else its label. */
+export function portLineText(port: { label?: string | null; namePattern?: string | null }) {
+	return port.namePattern?.trim() || port.label?.trim() || '';
 }

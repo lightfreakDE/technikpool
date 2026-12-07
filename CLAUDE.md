@@ -369,7 +369,10 @@ like the rest of the panel, and changed under the same rule (`assertMayDescribe`
 - **`ProductPort.namePattern`** — the ports of a line one by one: `#` counts from 1
   (`In #` → In 1 … In 16), `#9` from 9, `@` runs A, B, C. Without one the label is numbered.
   `portNames` is the one rule (tested in `ports.test.ts`); `/api/v1` sends the result as
-  `ProductPort.names`.
+  `ProductPort.names`. The product editor shows label and pattern as **one field**: text with a
+  placeholder is stored as the pattern and the label becomes the range it names ("In 1–16",
+  `portLineFields`), plain text is the label as before. An audio XLR is suggested as "Input"
+  (socket) or "Output" (plug).
 - **`DmxMode`** — a fixture's modes with their channel count, in order; the first is the one a
   plan starts with. Shown in the product editor for Light products and wherever modes exist.
   `setProductDmxModes` (service and remote), `dmxModes` on `CatalogProduct` and
