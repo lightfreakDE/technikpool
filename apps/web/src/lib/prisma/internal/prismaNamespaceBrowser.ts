@@ -63,6 +63,7 @@ export const ModelName = {
 	Manufacturer: 'Manufacturer',
 	Connector: 'Connector',
 	ProductPort: 'ProductPort',
+	DmxMode: 'DmxMode',
 	CableWay: 'CableWay',
 	Category: 'Category',
 	Product: 'Product',
@@ -351,11 +352,24 @@ export const ProductPortScalarFieldEnum = {
 	count: 'count',
 	label: 'label',
 	requirement: 'requirement',
-	sortOrder: 'sortOrder'
+	sortOrder: 'sortOrder',
+	signal: 'signal',
+	namePattern: 'namePattern'
 } as const;
 
 export type ProductPortScalarFieldEnum =
 	(typeof ProductPortScalarFieldEnum)[keyof typeof ProductPortScalarFieldEnum];
+
+export const DmxModeScalarFieldEnum = {
+	id: 'id',
+	productId: 'productId',
+	name: 'name',
+	channels: 'channels',
+	sortOrder: 'sortOrder'
+} as const;
+
+export type DmxModeScalarFieldEnum =
+	(typeof DmxModeScalarFieldEnum)[keyof typeof DmxModeScalarFieldEnum];
 
 export const CableWayScalarFieldEnum = {
 	id: 'id',

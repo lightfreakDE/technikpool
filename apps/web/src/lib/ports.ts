@@ -117,3 +117,96 @@ export function portLabelSuggestions(
 		preferred: flow.direction === 'in' ? labels[0] : flow.direction === 'out' ? labels[1] : null
 	};
 }
+
+// ── What a line carries, and what its lines are called ───────────────────────
+
+/**
+ * What a port carries — `ProductPort.signal`. Lowercase on purpose: these are
+ * keys, translated for display in `#lib/port-signals.svelte.ts`. AES50 is a
+ * signal of its own although it runs on etherCON: it is a point-to-point link
+ * between a desk and a stagebox and must never be patched into a switch.
+ */
+export const PORT_SIGNALS = [
+	'audio',
+	'aes50',
+	'speaker',
+	'dmx',
+	'ethernet',
+	'sdi',
+	'hdmi',
+	'power',
+	'usb',
+	'other'
+] as const;
+export type PortSignal = (typeof PORT_SIGNALS)[number];
+
+export function portSignal(value: string | null | undefined): PortSignal | null {
+	return (PORT_SIGNALS as readonly string[]).includes(value ?? '') ? (value as PortSignal) : null;
+}
+
+/**
+ * The signal to fill in when a connector is picked — only a suggestion, the
+ * form keeps whatever somebody chose. Power and DMX follow `portFlow`; the
+ * rest goes by the connector's family. An etherCON is suggested as Ethernet,
+ * which is what it is on most devices; a stagebox's AES50 ports are changed
+ * by hand.
+ */
+export function suggestPortSignal(
+	connector: ConnectorLike,
+	productCategoryId: string | null | undefined,
+	categories: readonly { id: string; cableInputGender?: string | null }[]
+): PortSignal | null {
+	const flow = portFlow(connector, productCategoryId, categories);
+	if (flow) return flow.kind === 'Power' ? 'power' : 'dmx';
+	const family = (connector.family?.trim() || connector.name.trim().split(/\s+/)[0] || '')
+		.toLowerCase()
+		.replace(/[^a-z0-9]/g, '');
+	if (/^(rj45|ethercon|cat\d)/.test(family)) return 'ethernet';
+	if (/^bnc/.test(family)) return 'sdi';
+	if (/^hdmi/.test(family)) return 'hdmi';
+	if (/^(speakon|nl\d)/.test(family)) return 'speaker';
+	if (/^usb/.test(family)) return 'usb';
+	if (/^(xlr|klinke|jack|trs|ts|miniklinke|cinch|rca)/.test(family)) return 'audio';
+	return null;
+}
+
+/** A, B … Z, AA, AB … — like spreadsheet columns, so a 30-port panel still reads. */
+function letters(n: number): string {
+	let s = '';
+	for (let i = n; i > 0; i = Math.floor((i - 1) / 26))
+		s = String.fromCharCode(65 + ((i - 1) % 26)) + s;
+	return s;
+}
+
+/**
+ * The names of one panel line's ports, one per `count`: what a patch list and
+ * the cabling plan call them.
+ *
+ * `namePattern` decides: `#` counts from 1 ("In #" → In 1 … In 16), `#9` from
+ * 9 ("Out #9" → Out 9 … Out 16), `@` runs A, B, C ("AES50 @"). Without a
+ * pattern, the label — else the connector's name — stands for a single port and
+ * is numbered for several ("DMX Out" ×4 → DMX Out 1 … DMX Out 4). A pattern
+ * without a placeholder is treated like a label.
+ */
+export function portNames(port: {
+	count: number;
+	label?: string | null;
+	namePattern?: string | null;
+	connectorName: string;
+}): string[] {
+	const count = Math.max(1, Math.round(port.count));
+	const pattern = port.namePattern?.trim() || '';
+	const placeholder = /#(\d*)|@/.exec(pattern);
+	if (placeholder) {
+		const before = pattern.slice(0, placeholder.index);
+		const after = pattern.slice(placeholder.index + placeholder[0].length);
+		const start = placeholder[0] === '@' ? 1 : Number(placeholder[1] || 1);
+		return Array.from({ length: count }, (_, i) => {
+			const n = start + i;
+			return before + (placeholder[0] === '@' ? letters(n) : String(n)) + after;
+		});
+	}
+	const base = pattern || port.label?.trim() || port.connectorName.trim();
+	if (count === 1) return [base];
+	return Array.from({ length: count }, (_, i) => `${base} ${i + 1}`);
+}

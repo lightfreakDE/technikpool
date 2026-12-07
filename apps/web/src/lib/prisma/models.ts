@@ -22,6 +22,7 @@ export type * from './models/Invitation.ts';
 export type * from './models/Manufacturer.ts';
 export type * from './models/Connector.ts';
 export type * from './models/ProductPort.ts';
+export type * from './models/DmxMode.ts';
 export type * from './models/CableWay.ts';
 export type * from './models/Category.ts';
 export type * from './models/Product.ts';

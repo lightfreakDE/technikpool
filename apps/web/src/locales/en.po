@@ -321,6 +321,7 @@ msgstr "Email"
 
 #: src/lib/components/ui/address-input/address-input.svelte
 #: src/lib/components/ui/license-credentials/license-credentials.svelte
+#: src/lib/components/ui/product-dmx-modes/product-dmx-modes.svelte
 #: src/lib/components/ui/product-documents/product-documents.svelte
 #: src/lib/components/ui/product-documents/product-documents.svelte
 #: src/lib/components/ui/product-ports/product-ports.svelte
@@ -10739,6 +10740,7 @@ msgstr "Datasheet"
 #: src/lib/components/ui/product-documents/product-documents.svelte
 #: src/lib/components/ui/product-documents/product-documents.svelte
 #: src/lib/components/ui/product-documents/product-documents.svelte
+#: src/lib/port-signals.svelte.ts
 msgid "Other"
 msgstr "Other"
 
@@ -15133,3 +15135,88 @@ msgstr "Hide withdrawn devices"
 #: src/routes/productions/[id]/production-detail.svelte
 msgid "Show withdrawn devices"
 msgstr "Show withdrawn devices"
+
+#: src/lib/port-signals.svelte.ts
+msgid "Audio (analog)"
+msgstr "Audio (analog)"
+
+#: src/lib/port-signals.svelte.ts
+msgid "Speaker"
+msgstr "Speaker"
+
+#: src/lib/port-signals.svelte.ts
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: src/lib/port-signals.svelte.ts
+msgid "Power"
+msgstr "Power"
+
+#: src/lib/components/ui/product-editor/product-editor.svelte
+msgid "DMX modes"
+msgstr "DMX modes"
+
+#: src/lib/components/ui/product-editor/product-editor.svelte
+msgid "The modes this fixture can run in, with their channel count — the first is the one a cabling plan starts with."
+msgstr "The modes this fixture can run in, with their channel count — the first is the one a cabling plan starts with."
+
+#: src/lib/components/ui/product-ports/product-ports.svelte
+msgid "Signal"
+msgstr "Signal"
+
+#: src/lib/components/ui/product-ports/product-ports.svelte
+msgid "Signal …"
+msgstr "Signal …"
+
+#: src/lib/components/ui/product-ports/product-ports.svelte
+msgid "Port names"
+msgstr "Port names"
+
+#: src/lib/components/ui/product-ports/product-ports.svelte
+msgid "Names, e.g. In #"
+msgstr "Names, e.g. In #"
+
+#: src/lib/components/ui/product-ports/product-ports.svelte
+msgid "Names: # counts from 1 (In # → In 1, In 2 …), #9 starts at 9, @ runs A, B, C. Left empty, the label is numbered."
+msgstr "Names: # counts from 1 (In # → In 1, In 2 …), #9 starts at 9, @ runs A, B, C. Left empty, the label is numbered."
+
+#: src/lib/components/ui/product-dmx-modes/product-dmx-modes.svelte
+msgid "No DMX modes recorded for this fixture yet."
+msgstr "No DMX modes recorded for this fixture yet."
+
+#: src/lib/components/ui/product-dmx-modes/product-dmx-modes.svelte
+msgid "Mode"
+msgstr "Mode"
+
+#: src/lib/components/ui/product-dmx-modes/product-dmx-modes.svelte
+msgid "Mode, e.g. 6ch"
+msgstr "Mode, e.g. 6ch"
+
+#: src/lib/components/ui/product-dmx-modes/product-dmx-modes.svelte
+#: src/lib/components/ui/product-dmx-modes/product-dmx-modes.svelte
+msgid "Channels"
+msgstr "Channels"
+
+#: src/lib/components/ui/product-dmx-modes/product-dmx-modes.svelte
+msgid "default"
+msgstr "default"
+
+#: src/lib/components/ui/product-dmx-modes/product-dmx-modes.svelte
+msgid "Make this the mode a plan starts with"
+msgstr "Make this the mode a plan starts with"
+
+#: src/lib/components/ui/product-dmx-modes/product-dmx-modes.svelte
+msgid "Make default"
+msgstr "Make default"
+
+#: src/lib/components/ui/product-dmx-modes/product-dmx-modes.svelte
+msgid "channels"
+msgstr "channels"
+
+#: src/lib/components/ui/product-dmx-modes/product-dmx-modes.svelte
+msgid "Add DMX mode"
+msgstr "Add DMX mode"
+
+#: src/lib/components/ui/product-ports/product-ports.svelte
+msgid "Placeholders: # counts from 1 (In # → In 1, In 2 …), #9 from 9, @ runs A, B, C"
+msgstr "Placeholders: # counts from 1 (In # → In 1, In 2 …), #9 from 9, @ runs A, B, C"

@@ -36,9 +36,11 @@
 		getProducts,
 		mergeProducts,
 		setOrgProductPrice,
+		setProductDmxModes,
 		setProductPorts,
 		updateProduct
 	} from '#lib/remote/assets.remote.js';
+	import { LIGHT_CATEGORY_ID } from '#lib/ports.js';
 	import type { getMyOrgs } from '#lib/remote/orgs.remote.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
@@ -71,6 +73,13 @@
 		portsUnchanged,
 		type PortDraft
 	} from '#lib/components/ui/product-ports/index.js';
+	import {
+		ProductDmxModes,
+		dmxModeDraftsFrom,
+		dmxModeInputsFrom,
+		dmxModesUnchanged,
+		type DmxModeDraft
+	} from '#lib/components/ui/product-dmx-modes/index.js';
 
 	type CatalogProduct = Awaited<ReturnType<typeof getProductCatalog>>[number];
 
@@ -175,6 +184,8 @@
 	// org; replacing one follows the identity rule. See `setProductPorts`.
 	let imageLocked = $derived((identityLocked && !!product.imagePath) || !canContribute);
 	let portsLocked = $derived((identityLocked && product.ports.length > 0) || !canContribute);
+	// Same rule for the DMX modes: a first list is open, changing one is not.
+	let modesLocked = $derived((identityLocked && product.dmxModes.length > 0) || !canContribute);
 
 	function storedPrice(orgId: string): number | undefined {
 		const row = product.prices.find((p) => p.organizationId === orgId);
@@ -200,6 +211,7 @@
 	// A cleared field means no manufacturer, the same as picking that entry.
 	let chosenManufacturerId = $derived(manufacturer ? manufacturerIdOf(manufacturer) : null);
 	let portRows = $state<PortDraft[]>([]);
+	let modeRows = $state<DmxModeDraft[]>([]);
 	// One price per org the user manages — prices are per-org, and undefined
 	// means "no price set for this org".
 	let priceDrafts = $state<Record<string, number | undefined>>({});
@@ -231,6 +243,7 @@
 		notInterchangeableDraft = product.notInterchangeable;
 		containerDraft = product.isContainer;
 		portRows = portDraftsFrom(product.ports);
+		modeRows = dmxModeDraftsFrom(product.dmxModes);
 	});
 
 	// Price drafts additionally follow the org filter: switching it swaps which
@@ -295,6 +308,14 @@
 	// product turned into either loses its panel on save.
 	let hasPanel = $derived(!draft.cable && !draft.isLicense);
 	let portsDirty = $derived(seeded && !portsUnchanged(hasPanel ? portRows : [], product.ports));
+	// DMX modes belong to a fixture: shown for a Light product, or wherever some
+	// are stored already, so a product moved out of Light can still drop them.
+	let showModes = $derived(
+		hasPanel && (draft.categoryId === LIGHT_CATEGORY_ID || product.dmxModes.length > 0)
+	);
+	let modesDirty = $derived(
+		seeded && !dmxModesUnchanged(hasPanel ? modeRows : [], product.dmxModes)
+	);
 
 	let dirtyPriceOrgIds = $derived(
 		seeded
@@ -303,7 +324,9 @@
 					.filter((orgId) => (priceDrafts[orgId] ?? null) !== (storedPrice(orgId) ?? null))
 			: []
 	);
-	let isDirty = $derived(identityDirty || imageDirty || portsDirty || dirtyPriceOrgIds.length > 0);
+	let isDirty = $derived(
+		identityDirty || imageDirty || portsDirty || modesDirty || dirtyPriceOrgIds.length > 0
+	);
 	$effect(() => {
 		if (dirty !== isDirty) dirty = isDirty;
 	});
@@ -351,6 +374,12 @@
 				await setProductPorts({
 					productId: product.id,
 					ports: hasPanel ? portInputsFrom(portRows) : []
+				}).updates(...PRODUCT_VIEWS);
+			}
+			if (modesDirty) {
+				await setProductDmxModes({
+					productId: product.id,
+					modes: hasPanel ? dmxModeInputsFrom(modeRows) : []
 				}).updates(...PRODUCT_VIEWS);
 			}
 			for (const orgId of dirtyPriceOrgIds) {
@@ -722,6 +751,20 @@
 					{categories}
 					disabled={portsLocked}
 					idPrefix="{idPrefix}-ports"
+				/>
+			</div>
+		{/if}
+		{#if showModes}
+			<div class="mt-4 space-y-2">
+				<p class="text-sm font-medium">DMX modes</p>
+				<p class="text-sm text-muted-foreground">
+					The modes this fixture can run in, with their channel count — the first is the one a
+					cabling plan starts with.
+				</p>
+				<ProductDmxModes
+					bind:rows={modeRows}
+					disabled={modesLocked}
+					idPrefix="{idPrefix}-dmx-modes"
 				/>
 			</div>
 		{/if}

@@ -119,6 +119,14 @@ export type Connector = Prisma.ConnectorModel;
  */
 export type ProductPort = Prisma.ProductPortModel;
 /**
+ * Model DmxMode
+ * One DMX mode of a fixture: "6ch", "Extended 16ch". Per product, like the
+ * panel — every unit of a model speaks the same modes. Which mode a unit runs
+ * in is the cabling plan's business, not the catalogue's. The first mode is the
+ * one a plan starts with. Changed as one list with `setProductDmxModes`.
+ */
+export type DmxMode = Prisma.DmxModeModel;
+/**
  * Model CableWay
  * One way of a loom: a pair of ends that runs the length of a cable carrying
  * two or more of them — "6× Schuko M→F", "1× DMX XLR3 M→F". A plain lead has

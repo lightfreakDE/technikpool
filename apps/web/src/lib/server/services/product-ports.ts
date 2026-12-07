@@ -1,6 +1,6 @@
 import { prisma } from '#lib/server/auth.js';
 import { appError } from '#lib/errors.js';
-import { portRequirement, type PortRequirement } from '#lib/ports.js';
+import { portRequirement, portSignal, type PortRequirement, type PortSignal } from '#lib/ports.js';
 
 /** One line of a device's panel as the forms send it. */
 export type PortInput = {
@@ -8,6 +8,9 @@ export type PortInput = {
 	count: number;
 	label: string | null;
 	requirement: PortRequirement | null;
+	/** Optional on input, so a client that predates the column sends a valid line. */
+	signal?: PortSignal | null;
+	namePattern?: string | null;
 };
 
 /**
@@ -28,7 +31,9 @@ export async function portSnapshot(productId: string): Promise<PortSnapshot[]> {
 		connector: p.connector.name,
 		count: p.count,
 		label: p.label,
-		requirement: portRequirement(p.requirement)
+		requirement: portRequirement(p.requirement),
+		signal: portSignal(p.signal),
+		namePattern: p.namePattern
 	}));
 }
 
@@ -44,8 +49,10 @@ export function samePorts(a: readonly PortInput[], b: readonly PortInput[]): boo
 				p.connectorId === b[i].connectorId &&
 				p.count === b[i].count &&
 				(p.label ?? null) === (b[i].label ?? null) &&
-				// Older log entries predate the column and carry no key at all.
-				(p.requirement ?? null) === (b[i].requirement ?? null)
+				// Older log entries predate these columns and carry no key at all.
+				(p.requirement ?? null) === (b[i].requirement ?? null) &&
+				(p.signal ?? null) === (b[i].signal ?? null) &&
+				(p.namePattern ?? null) === (b[i].namePattern ?? null)
 		)
 	);
 }
@@ -58,7 +65,9 @@ export function normalizePorts(ports: readonly PortInput[]): PortInput[] {
 			connectorId: p.connectorId,
 			count: Math.max(1, Math.round(p.count)),
 			label: p.label?.trim() || null,
-			requirement: portRequirement(p.requirement)
+			requirement: portRequirement(p.requirement),
+			signal: portSignal(p.signal),
+			namePattern: p.namePattern?.trim() || null
 		}));
 }
 
@@ -80,6 +89,8 @@ export async function writePorts(productId: string, ports: readonly PortInput[])
 				count: p.count,
 				label: p.label,
 				requirement: p.requirement ?? null,
+				signal: p.signal ?? null,
+				namePattern: p.namePattern ?? null,
 				productId,
 				sortOrder
 			}))

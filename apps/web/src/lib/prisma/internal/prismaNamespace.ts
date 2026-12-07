@@ -405,6 +405,7 @@ export const ModelName = {
 	Manufacturer: 'Manufacturer',
 	Connector: 'Connector',
 	ProductPort: 'ProductPort',
+	DmxMode: 'DmxMode',
 	CableWay: 'CableWay',
 	Category: 'Category',
 	Product: 'Product',
@@ -485,6 +486,7 @@ export type TypeMap<
 			| 'manufacturer'
 			| 'connector'
 			| 'productPort'
+			| 'dmxMode'
 			| 'cableWay'
 			| 'category'
 			| 'product'
@@ -1648,6 +1650,80 @@ export type TypeMap<
 				count: {
 					args: Prisma.ProductPortCountArgs<ExtArgs>;
 					result: runtime.Types.Utils.Optional<Prisma.ProductPortCountAggregateOutputType> | number;
+				};
+			};
+		};
+		DmxMode: {
+			payload: Prisma.$DmxModePayload<ExtArgs>;
+			fields: Prisma.DmxModeFieldRefs;
+			operations: {
+				findUnique: {
+					args: Prisma.DmxModeFindUniqueArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$DmxModePayload> | null;
+				};
+				findUniqueOrThrow: {
+					args: Prisma.DmxModeFindUniqueOrThrowArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$DmxModePayload>;
+				};
+				findFirst: {
+					args: Prisma.DmxModeFindFirstArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$DmxModePayload> | null;
+				};
+				findFirstOrThrow: {
+					args: Prisma.DmxModeFindFirstOrThrowArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$DmxModePayload>;
+				};
+				findMany: {
+					args: Prisma.DmxModeFindManyArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$DmxModePayload>[];
+				};
+				create: {
+					args: Prisma.DmxModeCreateArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$DmxModePayload>;
+				};
+				createMany: {
+					args: Prisma.DmxModeCreateManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				createManyAndReturn: {
+					args: Prisma.DmxModeCreateManyAndReturnArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$DmxModePayload>[];
+				};
+				delete: {
+					args: Prisma.DmxModeDeleteArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$DmxModePayload>;
+				};
+				update: {
+					args: Prisma.DmxModeUpdateArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$DmxModePayload>;
+				};
+				deleteMany: {
+					args: Prisma.DmxModeDeleteManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				updateMany: {
+					args: Prisma.DmxModeUpdateManyArgs<ExtArgs>;
+					result: BatchPayload;
+				};
+				updateManyAndReturn: {
+					args: Prisma.DmxModeUpdateManyAndReturnArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$DmxModePayload>[];
+				};
+				upsert: {
+					args: Prisma.DmxModeUpsertArgs<ExtArgs>;
+					result: runtime.Types.Utils.PayloadToResult<Prisma.$DmxModePayload>;
+				};
+				aggregate: {
+					args: Prisma.DmxModeAggregateArgs<ExtArgs>;
+					result: runtime.Types.Utils.Optional<Prisma.AggregateDmxMode>;
+				};
+				groupBy: {
+					args: Prisma.DmxModeGroupByArgs<ExtArgs>;
+					result: runtime.Types.Utils.Optional<Prisma.DmxModeGroupByOutputType>[];
+				};
+				count: {
+					args: Prisma.DmxModeCountArgs<ExtArgs>;
+					result: runtime.Types.Utils.Optional<Prisma.DmxModeCountAggregateOutputType> | number;
 				};
 			};
 		};
@@ -5284,11 +5360,24 @@ export const ProductPortScalarFieldEnum = {
 	count: 'count',
 	label: 'label',
 	requirement: 'requirement',
-	sortOrder: 'sortOrder'
+	sortOrder: 'sortOrder',
+	signal: 'signal',
+	namePattern: 'namePattern'
 } as const;
 
 export type ProductPortScalarFieldEnum =
 	(typeof ProductPortScalarFieldEnum)[keyof typeof ProductPortScalarFieldEnum];
+
+export const DmxModeScalarFieldEnum = {
+	id: 'id',
+	productId: 'productId',
+	name: 'name',
+	channels: 'channels',
+	sortOrder: 'sortOrder'
+} as const;
+
+export type DmxModeScalarFieldEnum =
+	(typeof DmxModeScalarFieldEnum)[keyof typeof DmxModeScalarFieldEnum];
 
 export const CableWayScalarFieldEnum = {
 	id: 'id',
@@ -6371,6 +6460,7 @@ export type GlobalOmitConfig = {
 	manufacturer?: Prisma.ManufacturerOmit;
 	connector?: Prisma.ConnectorOmit;
 	productPort?: Prisma.ProductPortOmit;
+	dmxMode?: Prisma.DmxModeOmit;
 	cableWay?: Prisma.CableWayOmit;
 	category?: Prisma.CategoryOmit;
 	product?: Prisma.ProductOmit;

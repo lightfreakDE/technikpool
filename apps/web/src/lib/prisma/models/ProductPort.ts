@@ -50,6 +50,8 @@ export type ProductPortMinAggregateOutputType = {
 	label: string | null;
 	requirement: string | null;
 	sortOrder: number | null;
+	signal: string | null;
+	namePattern: string | null;
 };
 
 export type ProductPortMaxAggregateOutputType = {
@@ -60,6 +62,8 @@ export type ProductPortMaxAggregateOutputType = {
 	label: string | null;
 	requirement: string | null;
 	sortOrder: number | null;
+	signal: string | null;
+	namePattern: string | null;
 };
 
 export type ProductPortCountAggregateOutputType = {
@@ -70,6 +74,8 @@ export type ProductPortCountAggregateOutputType = {
 	label: number;
 	requirement: number;
 	sortOrder: number;
+	signal: number;
+	namePattern: number;
 	_all: number;
 };
 
@@ -91,6 +97,8 @@ export type ProductPortMinAggregateInputType = {
 	label?: true;
 	requirement?: true;
 	sortOrder?: true;
+	signal?: true;
+	namePattern?: true;
 };
 
 export type ProductPortMaxAggregateInputType = {
@@ -101,6 +109,8 @@ export type ProductPortMaxAggregateInputType = {
 	label?: true;
 	requirement?: true;
 	sortOrder?: true;
+	signal?: true;
+	namePattern?: true;
 };
 
 export type ProductPortCountAggregateInputType = {
@@ -111,6 +121,8 @@ export type ProductPortCountAggregateInputType = {
 	label?: true;
 	requirement?: true;
 	sortOrder?: true;
+	signal?: true;
+	namePattern?: true;
 	_all?: true;
 };
 
@@ -211,6 +223,8 @@ export type ProductPortGroupByOutputType = {
 	label: string | null;
 	requirement: string | null;
 	sortOrder: number;
+	signal: string | null;
+	namePattern: string | null;
 	_count: ProductPortCountAggregateOutputType | null;
 	_avg: ProductPortAvgAggregateOutputType | null;
 	_sum: ProductPortSumAggregateOutputType | null;
@@ -241,6 +255,8 @@ export type ProductPortWhereInput = {
 	label?: Prisma.StringNullableFilter<'ProductPort'> | string | null;
 	requirement?: Prisma.StringNullableFilter<'ProductPort'> | string | null;
 	sortOrder?: Prisma.IntFilter<'ProductPort'> | number;
+	signal?: Prisma.StringNullableFilter<'ProductPort'> | string | null;
+	namePattern?: Prisma.StringNullableFilter<'ProductPort'> | string | null;
 	product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>;
 	connector?: Prisma.XOR<Prisma.ConnectorScalarRelationFilter, Prisma.ConnectorWhereInput>;
 };
@@ -253,6 +269,8 @@ export type ProductPortOrderByWithRelationInput = {
 	label?: Prisma.SortOrderInput | Prisma.SortOrder;
 	requirement?: Prisma.SortOrderInput | Prisma.SortOrder;
 	sortOrder?: Prisma.SortOrder;
+	signal?: Prisma.SortOrderInput | Prisma.SortOrder;
+	namePattern?: Prisma.SortOrderInput | Prisma.SortOrder;
 	product?: Prisma.ProductOrderByWithRelationInput;
 	connector?: Prisma.ConnectorOrderByWithRelationInput;
 };
@@ -269,6 +287,8 @@ export type ProductPortWhereUniqueInput = Prisma.AtLeast<
 		label?: Prisma.StringNullableFilter<'ProductPort'> | string | null;
 		requirement?: Prisma.StringNullableFilter<'ProductPort'> | string | null;
 		sortOrder?: Prisma.IntFilter<'ProductPort'> | number;
+		signal?: Prisma.StringNullableFilter<'ProductPort'> | string | null;
+		namePattern?: Prisma.StringNullableFilter<'ProductPort'> | string | null;
 		product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>;
 		connector?: Prisma.XOR<Prisma.ConnectorScalarRelationFilter, Prisma.ConnectorWhereInput>;
 	},
@@ -283,6 +303,8 @@ export type ProductPortOrderByWithAggregationInput = {
 	label?: Prisma.SortOrderInput | Prisma.SortOrder;
 	requirement?: Prisma.SortOrderInput | Prisma.SortOrder;
 	sortOrder?: Prisma.SortOrder;
+	signal?: Prisma.SortOrderInput | Prisma.SortOrder;
+	namePattern?: Prisma.SortOrderInput | Prisma.SortOrder;
 	_count?: Prisma.ProductPortCountOrderByAggregateInput;
 	_avg?: Prisma.ProductPortAvgOrderByAggregateInput;
 	_max?: Prisma.ProductPortMaxOrderByAggregateInput;
@@ -305,6 +327,8 @@ export type ProductPortScalarWhereWithAggregatesInput = {
 	label?: Prisma.StringNullableWithAggregatesFilter<'ProductPort'> | string | null;
 	requirement?: Prisma.StringNullableWithAggregatesFilter<'ProductPort'> | string | null;
 	sortOrder?: Prisma.IntWithAggregatesFilter<'ProductPort'> | number;
+	signal?: Prisma.StringNullableWithAggregatesFilter<'ProductPort'> | string | null;
+	namePattern?: Prisma.StringNullableWithAggregatesFilter<'ProductPort'> | string | null;
 };
 
 export type ProductPortCreateInput = {
@@ -313,6 +337,8 @@ export type ProductPortCreateInput = {
 	label?: string | null;
 	requirement?: string | null;
 	sortOrder?: number;
+	signal?: string | null;
+	namePattern?: string | null;
 	product: Prisma.ProductCreateNestedOneWithoutPortsInput;
 	connector: Prisma.ConnectorCreateNestedOneWithoutPortsInput;
 };
@@ -325,6 +351,8 @@ export type ProductPortUncheckedCreateInput = {
 	label?: string | null;
 	requirement?: string | null;
 	sortOrder?: number;
+	signal?: string | null;
+	namePattern?: string | null;
 };
 
 export type ProductPortUpdateInput = {
@@ -333,6 +361,8 @@ export type ProductPortUpdateInput = {
 	label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	requirement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+	signal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	namePattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	product?: Prisma.ProductUpdateOneRequiredWithoutPortsNestedInput;
 	connector?: Prisma.ConnectorUpdateOneRequiredWithoutPortsNestedInput;
 };
@@ -345,6 +375,8 @@ export type ProductPortUncheckedUpdateInput = {
 	label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	requirement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+	signal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	namePattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 };
 
 export type ProductPortCreateManyInput = {
@@ -355,6 +387,8 @@ export type ProductPortCreateManyInput = {
 	label?: string | null;
 	requirement?: string | null;
 	sortOrder?: number;
+	signal?: string | null;
+	namePattern?: string | null;
 };
 
 export type ProductPortUpdateManyMutationInput = {
@@ -363,6 +397,8 @@ export type ProductPortUpdateManyMutationInput = {
 	label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	requirement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+	signal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	namePattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 };
 
 export type ProductPortUncheckedUpdateManyInput = {
@@ -373,6 +409,8 @@ export type ProductPortUncheckedUpdateManyInput = {
 	label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	requirement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+	signal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	namePattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 };
 
 export type ProductPortListRelationFilter = {
@@ -393,6 +431,8 @@ export type ProductPortCountOrderByAggregateInput = {
 	label?: Prisma.SortOrder;
 	requirement?: Prisma.SortOrder;
 	sortOrder?: Prisma.SortOrder;
+	signal?: Prisma.SortOrder;
+	namePattern?: Prisma.SortOrder;
 };
 
 export type ProductPortAvgOrderByAggregateInput = {
@@ -408,6 +448,8 @@ export type ProductPortMaxOrderByAggregateInput = {
 	label?: Prisma.SortOrder;
 	requirement?: Prisma.SortOrder;
 	sortOrder?: Prisma.SortOrder;
+	signal?: Prisma.SortOrder;
+	namePattern?: Prisma.SortOrder;
 };
 
 export type ProductPortMinOrderByAggregateInput = {
@@ -418,6 +460,8 @@ export type ProductPortMinOrderByAggregateInput = {
 	label?: Prisma.SortOrder;
 	requirement?: Prisma.SortOrder;
 	sortOrder?: Prisma.SortOrder;
+	signal?: Prisma.SortOrder;
+	namePattern?: Prisma.SortOrder;
 };
 
 export type ProductPortSumOrderByAggregateInput = {
@@ -603,6 +647,8 @@ export type ProductPortCreateWithoutConnectorInput = {
 	label?: string | null;
 	requirement?: string | null;
 	sortOrder?: number;
+	signal?: string | null;
+	namePattern?: string | null;
 	product: Prisma.ProductCreateNestedOneWithoutPortsInput;
 };
 
@@ -613,6 +659,8 @@ export type ProductPortUncheckedCreateWithoutConnectorInput = {
 	label?: string | null;
 	requirement?: string | null;
 	sortOrder?: number;
+	signal?: string | null;
+	namePattern?: string | null;
 };
 
 export type ProductPortCreateOrConnectWithoutConnectorInput = {
@@ -667,6 +715,8 @@ export type ProductPortScalarWhereInput = {
 	label?: Prisma.StringNullableFilter<'ProductPort'> | string | null;
 	requirement?: Prisma.StringNullableFilter<'ProductPort'> | string | null;
 	sortOrder?: Prisma.IntFilter<'ProductPort'> | number;
+	signal?: Prisma.StringNullableFilter<'ProductPort'> | string | null;
+	namePattern?: Prisma.StringNullableFilter<'ProductPort'> | string | null;
 };
 
 export type ProductPortCreateWithoutProductInput = {
@@ -675,6 +725,8 @@ export type ProductPortCreateWithoutProductInput = {
 	label?: string | null;
 	requirement?: string | null;
 	sortOrder?: number;
+	signal?: string | null;
+	namePattern?: string | null;
 	connector: Prisma.ConnectorCreateNestedOneWithoutPortsInput;
 };
 
@@ -685,6 +737,8 @@ export type ProductPortUncheckedCreateWithoutProductInput = {
 	label?: string | null;
 	requirement?: string | null;
 	sortOrder?: number;
+	signal?: string | null;
+	namePattern?: string | null;
 };
 
 export type ProductPortCreateOrConnectWithoutProductInput = {
@@ -735,6 +789,8 @@ export type ProductPortCreateManyConnectorInput = {
 	label?: string | null;
 	requirement?: string | null;
 	sortOrder?: number;
+	signal?: string | null;
+	namePattern?: string | null;
 };
 
 export type ProductPortUpdateWithoutConnectorInput = {
@@ -743,6 +799,8 @@ export type ProductPortUpdateWithoutConnectorInput = {
 	label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	requirement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+	signal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	namePattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	product?: Prisma.ProductUpdateOneRequiredWithoutPortsNestedInput;
 };
 
@@ -753,6 +811,8 @@ export type ProductPortUncheckedUpdateWithoutConnectorInput = {
 	label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	requirement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+	signal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	namePattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 };
 
 export type ProductPortUncheckedUpdateManyWithoutConnectorInput = {
@@ -762,6 +822,8 @@ export type ProductPortUncheckedUpdateManyWithoutConnectorInput = {
 	label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	requirement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+	signal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	namePattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 };
 
 export type ProductPortCreateManyProductInput = {
@@ -771,6 +833,8 @@ export type ProductPortCreateManyProductInput = {
 	label?: string | null;
 	requirement?: string | null;
 	sortOrder?: number;
+	signal?: string | null;
+	namePattern?: string | null;
 };
 
 export type ProductPortUpdateWithoutProductInput = {
@@ -779,6 +843,8 @@ export type ProductPortUpdateWithoutProductInput = {
 	label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	requirement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+	signal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	namePattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	connector?: Prisma.ConnectorUpdateOneRequiredWithoutPortsNestedInput;
 };
 
@@ -789,6 +855,8 @@ export type ProductPortUncheckedUpdateWithoutProductInput = {
 	label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	requirement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+	signal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	namePattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 };
 
 export type ProductPortUncheckedUpdateManyWithoutProductInput = {
@@ -798,6 +866,8 @@ export type ProductPortUncheckedUpdateManyWithoutProductInput = {
 	label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	requirement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sortOrder?: Prisma.IntFieldUpdateOperationsInput | number;
+	signal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	namePattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 };
 
 export type ProductPortSelect<
@@ -811,6 +881,8 @@ export type ProductPortSelect<
 		label?: boolean;
 		requirement?: boolean;
 		sortOrder?: boolean;
+		signal?: boolean;
+		namePattern?: boolean;
 		product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>;
 		connector?: boolean | Prisma.ConnectorDefaultArgs<ExtArgs>;
 	},
@@ -828,6 +900,8 @@ export type ProductPortSelectCreateManyAndReturn<
 		label?: boolean;
 		requirement?: boolean;
 		sortOrder?: boolean;
+		signal?: boolean;
+		namePattern?: boolean;
 		product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>;
 		connector?: boolean | Prisma.ConnectorDefaultArgs<ExtArgs>;
 	},
@@ -845,6 +919,8 @@ export type ProductPortSelectUpdateManyAndReturn<
 		label?: boolean;
 		requirement?: boolean;
 		sortOrder?: boolean;
+		signal?: boolean;
+		namePattern?: boolean;
 		product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>;
 		connector?: boolean | Prisma.ConnectorDefaultArgs<ExtArgs>;
 	},
@@ -859,12 +935,22 @@ export type ProductPortSelectScalar = {
 	label?: boolean;
 	requirement?: boolean;
 	sortOrder?: boolean;
+	signal?: boolean;
+	namePattern?: boolean;
 };
 
 export type ProductPortOmit<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = runtime.Types.Extensions.GetOmit<
-	'id' | 'productId' | 'connectorId' | 'count' | 'label' | 'requirement' | 'sortOrder',
+	| 'id'
+	| 'productId'
+	| 'connectorId'
+	| 'count'
+	| 'label'
+	| 'requirement'
+	| 'sortOrder'
+	| 'signal'
+	| 'namePattern',
 	ExtArgs['result']['productPort']
 >;
 export type ProductPortInclude<
@@ -923,6 +1009,20 @@ export type $ProductPortPayload<
 			 * Order on the panel as entered, so the list reads the way the device does.
 			 */
 			sortOrder: number;
+			/**
+			 * What the line carries — `audio`, `aes50`, `dmx`, `ethernet` … (`PORT_SIGNALS`
+			 * in src/lib/ports.ts). Null: not said. Stored because the connector cannot
+			 * say it: an etherCON is AES50 on a stagebox and Ethernet on a switch, an XLR
+			 * is audio on a mixer and DMX on a fixture. The form suggests one from the
+			 * connector and the department (`suggestPortSignal`) and anyone may change it.
+			 */
+			signal: string | null;
+			/**
+			 * How the lines are named one by one, for patch lists and the cabling plan:
+			 * `#` counts from 1 ("In #" → In 1 … In 16), `#9` from 9, `@` runs A, B, C.
+			 * Null: the label, numbered when `count` is more than one (`portNames`).
+			 */
+			namePattern: string | null;
 		},
 		ExtArgs['result']['productPort']
 	>;
@@ -1527,6 +1627,8 @@ export interface ProductPortFieldRefs {
 	readonly label: Prisma.FieldRef<'ProductPort', 'String'>;
 	readonly requirement: Prisma.FieldRef<'ProductPort', 'String'>;
 	readonly sortOrder: Prisma.FieldRef<'ProductPort', 'Int'>;
+	readonly signal: Prisma.FieldRef<'ProductPort', 'String'>;
+	readonly namePattern: Prisma.FieldRef<'ProductPort', 'String'>;
 }
 
 // Custom InputTypes

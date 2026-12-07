@@ -42,6 +42,7 @@ const prefixes = {
 	OrgMembership: 'orgm',
 	Product: 'prd',
 	ProductPort: 'prdp',
+	DmxMode: 'dmxm',
 	ProductDocument: 'pdoc',
 	Production: 'prdn',
 	ProductionCrew: 'prdc',

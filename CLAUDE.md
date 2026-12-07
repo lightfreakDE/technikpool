@@ -354,6 +354,27 @@ name and `#rrggbb`). Kept by ADMIN+ on the org page, no versions. Plan:
 - Palette names are translated in `#lib/cable-colors.svelte.ts`; the PDFs use the German ones
   from `#lib/cable-colors.ts`.
 
+## A device's panel: signals, port names, DMX modes
+
+The groundwork for a cabling plan (which cable goes from which port to which). Per product,
+like the rest of the panel, and changed under the same rule (`assertMayDescribe` in
+`services/products.ts`: a first entry is open to any org member, changing one follows
+`productControl`), logged whole in the catalog log and revertable there.
+
+- **`ProductPort.signal`** — what a line carries (`PORT_SIGNALS` in `#lib/ports.ts`: `audio`,
+  `aes50`, `speaker`, `dmx`, `ethernet`, `sdi`, `hdmi`, `power`, `usb`, `other`). Stored, because
+  the connector cannot say it: an etherCON is AES50 on a stagebox and Ethernet on a switch. The
+  form fills one in from the connector and the department (`suggestPortSignal`) and never over
+  a choice somebody made; display names in `#lib/port-signals.svelte.ts`.
+- **`ProductPort.namePattern`** — the ports of a line one by one: `#` counts from 1
+  (`In #` → In 1 … In 16), `#9` from 9, `@` runs A, B, C. Without one the label is numbered.
+  `portNames` is the one rule (tested in `ports.test.ts`); `/api/v1` sends the result as
+  `ProductPort.names`.
+- **`DmxMode`** — a fixture's modes with their channel count, in order; the first is the one a
+  plan starts with. Shown in the product editor for Light products and wherever modes exist.
+  `setProductDmxModes` (service and remote), `dmxModes` on `CatalogProduct` and
+  `ProductUpdateRequest`.
+
 ## Swapping linked units (Austausch)
 
 Units stay fixed-linked — a unit in its kit, an accessory on its unit — but whoever packs takes the

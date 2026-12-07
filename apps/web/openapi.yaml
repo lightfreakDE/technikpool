@@ -3422,6 +3422,14 @@ components:
               description: The device's built-in connectors, in panel order. Empty on a cable.
               items:
                 $ref: '#/components/schemas/ProductPort'
+            dmxModes:
+              type: array
+              description: |
+                A fixture's DMX modes, the first being the one a plan starts
+                with. Empty on everything else. Not required, so an older
+                client keeps compiling.
+              items:
+                $ref: '#/components/schemas/DmxMode'
             units:
               $ref: '#/components/schemas/CatalogProductUnits'
 
@@ -3520,6 +3528,29 @@ components:
           description: The device's built-in connectors in panel order, replacing the panel. `[]` clears it.
           items:
             $ref: '#/components/schemas/ProductPortInput'
+        dmxModes:
+          type: array
+          maxItems: 50
+          description: |
+            A fixture's DMX modes in order, replacing the list. `[]` clears
+            it. A second mode of the same name is dropped.
+          items:
+            $ref: '#/components/schemas/DmxMode'
+
+    DmxMode:
+      type: object
+      additionalProperties: false
+      required: [name, channels]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 60
+          description: What the manual calls it — `6ch`, `Extended`.
+        channels:
+          type: integer
+          minimum: 1
+          maximum: 512
 
     CableUpdate:
       type: object
@@ -3572,6 +3603,23 @@ components:
           description: What the panel is printed with — `DMX In`, `Power Out`.
         requirement:
           $ref: '#/components/schemas/PortRequirement'
+        signal:
+          $ref: '#/components/schemas/PortSignal'
+        namePattern:
+          type: [string, 'null']
+          maxLength: 80
+          description: |
+            How the lines are named one by one: `#` counts from 1 (`In #` →
+            In 1 … In 16), `#9` from 9, `@` runs A, B, C. Null names them
+            after the label, numbered when there are several.
+
+    PortSignal:
+      type: [string, 'null']
+      enum: [audio, aes50, speaker, dmx, ethernet, sdi, hdmi, power, usb, other, null]
+      description: |
+        What the line carries. The connector alone cannot say it: an
+        etherCON is AES50 on a stagebox and Ethernet on a switch. Null when
+        nobody said.
 
     PortRequirement:
       type: [string, 'null']
@@ -3593,6 +3641,19 @@ components:
           type: [string, 'null']
         requirement:
           $ref: '#/components/schemas/PortRequirement'
+        signal:
+          $ref: '#/components/schemas/PortSignal'
+        namePattern:
+          type: [string, 'null']
+          description: See `ProductPortInput.namePattern`. Not required, so an older client keeps compiling.
+        names:
+          type: array
+          description: |
+            The ports of this line one by one, as patch lists name them —
+            worked out from `namePattern`, else the label. Not required, so
+            an older client keeps compiling.
+          items:
+            type: string
 
     Connector:
       type: object

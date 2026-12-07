@@ -10,7 +10,7 @@ import {
 	inspectionOverride,
 	requiredInspectionTypes
 } from '#lib/inspection-due.js';
-import { portRequirement } from '#lib/ports.js';
+import { portNames, portRequirement, portSignal } from '#lib/ports.js';
 import { bundleLabel, withCaption } from '#lib/product-label.js';
 import { withCableNames } from '#lib/server/services/cable-ends.js';
 import {
@@ -235,8 +235,11 @@ export function toCatalogProduct(
 			count: number;
 			label: string | null;
 			requirement: string | null;
+			signal: string | null;
+			namePattern: string | null;
 			connector: { name: string };
 		}[];
+		dmxModes: { name: string; channels: number }[];
 	},
 	extra: {
 		mainsConnectors: string[];
@@ -263,8 +266,12 @@ export function toCatalogProduct(
 			connector: p.connector.name,
 			count: p.count,
 			label: p.label,
-			requirement: portRequirement(p.requirement)
+			requirement: portRequirement(p.requirement),
+			signal: portSignal(p.signal),
+			namePattern: p.namePattern,
+			names: portNames({ ...p, connectorName: p.connector.name })
 		})),
+		dmxModes: product.dmxModes.map((m) => ({ name: m.name, channels: m.channels })),
 		units: extra.units
 	};
 }

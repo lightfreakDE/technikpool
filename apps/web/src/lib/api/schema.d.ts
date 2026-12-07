@@ -1961,6 +1961,12 @@ export interface components {
             mainsConnectors: string[];
             /** @description The device's built-in connectors, in panel order. Empty on a cable. */
             ports?: components["schemas"]["ProductPort"][];
+            /**
+             * @description A fixture's DMX modes, the first being the one a plan starts
+             *     with. Empty on everything else. Not required, so an older
+             *     client keeps compiling.
+             */
+            dmxModes?: components["schemas"]["DmxMode"][];
             units: components["schemas"]["CatalogProductUnits"];
         };
         ProductInspectionRequirement: {
@@ -2022,6 +2028,16 @@ export interface components {
             cable?: components["schemas"]["CableUpdate"] | null;
             /** @description The device's built-in connectors in panel order, replacing the panel. `[]` clears it. */
             ports?: components["schemas"]["ProductPortInput"][];
+            /**
+             * @description A fixture's DMX modes in order, replacing the list. `[]` clears
+             *     it. A second mode of the same name is dropped.
+             */
+            dmxModes?: components["schemas"]["DmxMode"][];
+        };
+        DmxMode: {
+            /** @description What the manual calls it — `6ch`, `Extended`. */
+            name: string;
+            channels: number;
         };
         CableUpdate: {
             /** @description The wire — `CAT7`, `2,5 mm²`. Usually null. */
@@ -2044,7 +2060,21 @@ export interface components {
             /** @description What the panel is printed with — `DMX In`, `Power Out`. */
             label?: string | null;
             requirement?: components["schemas"]["PortRequirement"];
+            signal?: components["schemas"]["PortSignal"];
+            /**
+             * @description How the lines are named one by one: `#` counts from 1 (`In #` →
+             *     In 1 … In 16), `#9` from 9, `@` runs A, B, C. Null names them
+             *     after the label, numbered when there are several.
+             */
+            namePattern?: string | null;
         };
+        /**
+         * @description What the line carries. The connector alone cannot say it: an
+         *     etherCON is AES50 on a stagebox and Ethernet on a switch. Null when
+         *     nobody said.
+         * @enum {string|null}
+         */
+        PortSignal: "audio" | "aes50" | "speaker" | "dmx" | "ethernet" | "sdi" | "hdmi" | "power" | "usb" | "other" | null;
         /**
          * @description Whether the port must be connected for a production's connection
          *     check: `required` alone, or a letter shared by alternatives of which
@@ -2057,6 +2087,15 @@ export interface components {
             count: number;
             label: string | null;
             requirement: components["schemas"]["PortRequirement"];
+            signal?: components["schemas"]["PortSignal"];
+            /** @description See `ProductPortInput.namePattern`. Not required, so an older client keeps compiling. */
+            namePattern?: string | null;
+            /**
+             * @description The ports of this line one by one, as patch lists name them —
+             *     worked out from `namePattern`, else the label. Not required, so
+             *     an older client keeps compiling.
+             */
+            names?: string[];
         };
         Connector: {
             /** @description Products naming it at a cable end, on a loom's way or on their panel. */

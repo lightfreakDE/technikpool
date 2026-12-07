@@ -123,20 +123,35 @@
 	// A device's connectors and a loom's ways are both logged as the whole list on
 	// both sides — see `setProductPorts` and `writeWays`. They are told apart by
 	// what a row carries: a port names a connector, a way has two ends.
-	type LoggedPort = { connector: string; count: number; label: string | null };
+	type LoggedPort = {
+		connector: string;
+		count: number;
+		label: string | null;
+		signal?: string | null;
+		namePattern?: string | null;
+	};
 	type LoggedWay = {
 		count: number;
 		cableType: string | null;
 		connectorA: string | null;
 		connectorB: string | null;
 	};
+	// A fixture's DMX modes are a whole list too (`setProductDmxModes`), told
+	// apart by their channel count.
+	type LoggedDmxMode = { name: string; channels: number };
 	function logValue(value: unknown): string {
 		if (!Array.isArray(value)) return String(value ?? '—');
 		if (value.length === 0) return '—';
 		if ('connector' in (value[0] ?? {})) {
 			return (value as LoggedPort[])
-				.map((p) => `${p.count}× ${p.connector}${p.label ? ` (${p.label})` : ''}`)
+				.map((p) => {
+					const extra = [p.signal, p.namePattern].filter(Boolean).join(', ');
+					return `${p.count}× ${p.connector}${p.label ? ` (${p.label})` : ''}${extra ? ` [${extra}]` : ''}`;
+				})
 				.join(', ');
+		}
+		if ('channels' in (value[0] ?? {})) {
+			return (value as LoggedDmxMode[]).map((m) => `${m.name} (${m.channels})`).join(', ');
 		}
 		return (value as LoggedWay[])
 			.map((w) =>

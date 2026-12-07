@@ -30,6 +30,13 @@ import {
 	type PortInput,
 	type PortSnapshot
 } from '#lib/server/services/product-ports.js';
+import {
+	dmxModeSnapshot,
+	normalizeDmxModes,
+	sameDmxModes,
+	writeDmxModes,
+	type DmxModeInput
+} from '#lib/server/services/product-dmx-modes.js';
 
 // Changing a product or a category, shared by the web's remote functions and
 // `/api/v1`. The caller validates the input's shape and decides what to
@@ -571,22 +578,7 @@ export async function setProductPorts(
 	const next = normalizePorts(ports);
 	if (samePorts(before, next)) return { changed: false };
 
-	if (!systemAdmin) {
-		if (before.length === 0) {
-			if ((await writableOrgIds(userId)).length === 0) appError(403, 'product_edit_forbidden');
-		} else {
-			const managed = await managedOrgIds(userId);
-			if (managed.length === 0) appError(403, 'product_edit_forbidden');
-			const control = await productControl({ id: userId, systemAdmin, managed }, product);
-			if (!control.allowed) {
-				if (control.reason === 'foreign_units') {
-					appError(403, 'product_units_other_orgs', [control.orgNames]);
-				}
-				appError(403, 'product_unowned_not_creator', [product.name]);
-			}
-		}
-	}
-
+	await assertMayDescribe(userId, systemAdmin, product, before.length === 0);
 	await writePorts(product.id, next);
 	await logCatalogChange({
 		userId,
@@ -598,13 +590,72 @@ export async function setProductPorts(
 	return { changed: true };
 }
 
+/**
+ * The rule behind a product's panel and its DMX modes: the first entry is open
+ * to anyone who works in an org at all, changing one somebody already made
+ * answers to `productControl` like a replaced picture does.
+ */
+async function assertMayDescribe(
+	userId: string,
+	systemAdmin: boolean,
+	product: { id: string; name: string; createdById: string | null },
+	first: boolean
+) {
+	if (systemAdmin) return;
+	if (first) {
+		if ((await writableOrgIds(userId)).length === 0) appError(403, 'product_edit_forbidden');
+		return;
+	}
+	const managed = await managedOrgIds(userId);
+	if (managed.length === 0) appError(403, 'product_edit_forbidden');
+	const control = await productControl({ id: userId, systemAdmin, managed }, product);
+	if (!control.allowed) {
+		if (control.reason === 'foreign_units') {
+			appError(403, 'product_units_other_orgs', [control.orgNames]);
+		}
+		appError(403, 'product_unowned_not_creator', [product.name]);
+	}
+}
+
+/**
+ * A fixture's DMX modes, replaced as one list — "6ch", "Extended 16ch". Same
+ * rule as the panel (`assertMayDescribe`): a description somebody looked up in
+ * the manual, not what decides which product a unit is.
+ */
+export async function setProductDmxModes(
+	userId: string,
+	productId: string,
+	modes: readonly DmxModeInput[]
+) {
+	const systemAdmin = await isSystemAdmin(userId);
+	const product = await prisma.product.findUniqueOrThrow({
+		where: { id: productId },
+		select: { id: true, name: true, createdById: true, manufacturerId: true }
+	});
+	const before = await dmxModeSnapshot(product.id);
+	const next = normalizeDmxModes(modes);
+	if (sameDmxModes(before, next)) return { changed: false };
+
+	await assertMayDescribe(userId, systemAdmin, product, before.length === 0);
+	await writeDmxModes(product.id, next);
+	await logCatalogChange({
+		userId,
+		action: 'PRODUCT_UPDATED',
+		productId: product.id,
+		manufacturerId: product.manufacturerId,
+		data: { changes: [{ field: 'dmxModes', from: before, to: next }] }
+	});
+	return { changed: true };
+}
+
 /** What `/api/v1`'s catalog endpoints load of a product. */
 export const CATALOG_PRODUCT_INCLUDE = {
 	manufacturer: true,
 	category: { include: { inspectionTypes: { select: { typeId: true } } } },
 	inspectionTypes: { select: { typeId: true, required: true } },
 	...CABLE_ENDS,
-	ports: { include: { connector: { select: { name: true } } }, orderBy: { sortOrder: 'asc' } }
+	ports: { include: { connector: { select: { name: true } } }, orderBy: { sortOrder: 'asc' } },
+	dmxModes: { orderBy: { sortOrder: 'asc' }, select: { name: true, channels: true } }
 } as const;
 
 /**
@@ -984,10 +1035,21 @@ export async function revertCatalogChange(userId: string, entryId: string) {
 			portsRevert = from.filter((p) => alive.has(p.connectorId));
 		}
 	}
+	// DMX modes, on the same terms as the panel.
+	const modesChange = logged.find((change) => change.field === 'dmxModes');
+	const modesBefore = modesChange ? await dmxModeSnapshot(product.id) : [];
+	let modesRevert: DmxModeInput[] | null = null;
+	if (modesChange) {
+		const wrote = (modesChange.to ?? []) as unknown as DmxModeInput[];
+		if (sameDmxModes(modesBefore, wrote)) {
+			modesRevert = (modesChange.from ?? []) as unknown as DmxModeInput[];
+		}
+	}
 	if (
 		Object.keys(data).length === 0 &&
 		!portsRevert &&
 		!waysRevert &&
+		!modesRevert &&
 		inspectionRevert.length === 0
 	) {
 		appError(409, 'catalog_revert_stale');
@@ -1006,6 +1068,7 @@ export async function revertCatalogChange(userId: string, entryId: string) {
 		Object.keys(data).length === 0 &&
 		!portsRevert &&
 		!waysRevert &&
+		!modesRevert &&
 		inspectionRevert.length === 0
 	) {
 		appError(409, 'catalog_revert_stale');
@@ -1080,6 +1143,10 @@ export async function revertCatalogChange(userId: string, entryId: string) {
 	if (portsRevert) {
 		await writePorts(product.id, portsRevert);
 		changes.push({ field: 'ports', from: portsBefore, to: await portSnapshot(product.id) });
+	}
+	if (modesRevert) {
+		await writeDmxModes(product.id, modesRevert);
+		changes.push({ field: 'dmxModes', from: modesBefore, to: await dmxModeSnapshot(product.id) });
 	}
 	await logCatalogChange({
 		userId,

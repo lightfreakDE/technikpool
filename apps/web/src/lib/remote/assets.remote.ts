@@ -77,7 +77,7 @@ import {
 	withEndNames,
 	withProductCableNames
 } from '#lib/server/services/cable-ends.js';
-import { PORT_REQUIREMENTS } from '#lib/ports.js';
+import { PORT_REQUIREMENTS, PORT_SIGNALS } from '#lib/ports.js';
 import { getConnectors, getConnectorUsage } from '#lib/remote/connectors.remote.js';
 import { getKnownAddresses } from '#lib/remote/addresses.remote.js';
 import { refreshEquipmentViews, type EquipmentChange } from './equipment-views';
@@ -108,6 +108,7 @@ import {
 	mergeProducts as mergeProductsRecord,
 	revertCatalogChange as revertCatalogChangeRecord,
 	setProductPorts as setProductPortsRecord,
+	setProductDmxModes as setProductDmxModesRecord,
 	updateCategory as updateCategoryRecord,
 	updateProduct as updateProductRecord
 } from '#lib/server/services/products.js';
@@ -898,7 +899,8 @@ async function catalogRows(
 			// product editor is built on this row, on /products and on a product's
 			// own page alike.
 			...CABLE_ENDS,
-			ports: { include: { connector: true }, orderBy: { sortOrder: 'asc' } }
+			ports: { include: { connector: true }, orderBy: { sortOrder: 'asc' } },
+			dmxModes: { orderBy: { sortOrder: 'asc' } }
 		},
 		orderBy: [{ manufacturer: { name: 'asc' } }, { name: 'asc' }]
 	});
@@ -2088,7 +2090,9 @@ const setProductPortsSchema = v.object({
 				connectorId: v.pipe(v.string(), v.minLength(1)),
 				count: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(999)),
 				label: v.nullable(v.pipe(v.string(), v.maxLength(80))),
-				requirement: v.optional(v.nullable(v.picklist(PORT_REQUIREMENTS)), null)
+				requirement: v.optional(v.nullable(v.picklist(PORT_REQUIREMENTS)), null),
+				signal: v.optional(v.nullable(v.picklist(PORT_SIGNALS)), null),
+				namePattern: v.optional(v.nullable(v.pipe(v.string(), v.maxLength(80))), null)
 			})
 		),
 		v.maxLength(100)
@@ -2113,6 +2117,30 @@ export const setProductPorts = command(setProductPortsSchema, async (input) => {
 		connectorsCreated: false
 	});
 	await getConnectorUsage().refresh();
+});
+
+const setProductDmxModesSchema = v.object({
+	productId: v.string(),
+	modes: v.pipe(
+		v.array(
+			v.object({
+				name: v.pipe(v.string(), v.trim(), v.minLength(1), v.maxLength(60)),
+				channels: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(512))
+			})
+		),
+		v.maxLength(50)
+	)
+});
+
+/**
+ * A fixture's DMX modes, replaced as one list. Same rule as the panel — see
+ * `setProductDmxModes` in the service.
+ */
+export const setProductDmxModes = command(setProductDmxModesSchema, async (input) => {
+	const user = await requireAuth();
+	const { changed } = await setProductDmxModesRecord(user.id, input.productId, input.modes);
+	if (!changed) return;
+	await refreshProductViews({ cable: false, connectorsCreated: false });
 });
 
 /**

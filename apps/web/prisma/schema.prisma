@@ -489,9 +489,34 @@ model ProductPort {
   requirement String?
   /// Order on the panel as entered, so the list reads the way the device does.
   sortOrder   Int       @default(0)
+  /// What the line carries — `audio`, `aes50`, `dmx`, `ethernet` … (`PORT_SIGNALS`
+  /// in src/lib/ports.ts). Null: not said. Stored because the connector cannot
+  /// say it: an etherCON is AES50 on a stagebox and Ethernet on a switch, an XLR
+  /// is audio on a mixer and DMX on a fixture. The form suggests one from the
+  /// connector and the department (`suggestPortSignal`) and anyone may change it.
+  signal      String?
+  /// How the lines are named one by one, for patch lists and the cabling plan:
+  /// `#` counts from 1 ("In #" → In 1 … In 16), `#9` from 9, `@` runs A, B, C.
+  /// Null: the label, numbered when `count` is more than one (`portNames`).
+  namePattern String?
 
   @@index([productId])
   @@index([connectorId])
+}
+
+/// One DMX mode of a fixture: "6ch", "Extended 16ch". Per product, like the
+/// panel — every unit of a model speaks the same modes. Which mode a unit runs
+/// in is the cabling plan's business, not the catalogue's. The first mode is the
+/// one a plan starts with. Changed as one list with `setProductDmxModes`.
+model DmxMode {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name      String
+  channels  Int
+  sortOrder Int     @default(0)
+
+  @@index([productId])
 }
 
 /// One way of a loom: a pair of ends that runs the length of a cable carrying
@@ -650,6 +675,8 @@ model Product {
   /// The connectors built into this device. Empty on cables, whose ends are
   /// `connectorAId/BId`, and on licences.
   ports           ProductPort[]
+  /// DMX modes, on a fixture. Empty on everything else.
+  dmxModes        DmxMode[]
   documents       ProductDocument[]
 
   featuredInBundleTemplates BundleTemplate[] @relation("BundleTemplateFeaturedProducts")

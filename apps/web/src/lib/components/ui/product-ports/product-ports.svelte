@@ -1,7 +1,12 @@
 <script module lang="ts">
 	import type { Prisma } from '#lib/prisma/client.js';
 
-	import { portRequirement, type PortRequirement } from '#lib/ports.js';
+	import {
+		portRequirement,
+		portSignal,
+		type PortRequirement,
+		type PortSignal
+	} from '#lib/ports.js';
 
 	export type StoredPort = Prisma.ProductPortGetPayload<{ include: { connector: true } }>;
 
@@ -21,6 +26,10 @@
 		requirement: PortRequirement | null;
 		/** Like `autoLabel`: what a pick filled in, which the next pick may replace. */
 		autoRequirement: PortRequirement | null;
+		signal: PortSignal | null;
+		/** Like `autoLabel`. */
+		autoSignal: PortSignal | null;
+		namePattern: string;
 	};
 
 	let nextKey = 0;
@@ -34,7 +43,10 @@
 			label: port?.label ?? '',
 			autoLabel: '',
 			requirement: portRequirement(port?.requirement),
-			autoRequirement: null
+			autoRequirement: null,
+			signal: portSignal(port?.signal),
+			autoSignal: null,
+			namePattern: port?.namePattern ?? ''
 		};
 	}
 
@@ -50,7 +62,9 @@
 				connectorId: d.connectorId,
 				count: Math.max(1, Math.round(d.count ?? 1)),
 				label: d.label.trim() || null,
-				requirement: d.requirement
+				requirement: d.requirement,
+				signal: d.signal,
+				namePattern: d.namePattern.trim() || null
 			}));
 	}
 
@@ -64,7 +78,9 @@
 					p.connectorId === stored[i].connectorId &&
 					p.count === stored[i].count &&
 					p.label === (stored[i].label ?? null) &&
-					p.requirement === portRequirement(stored[i].requirement)
+					p.requirement === portRequirement(stored[i].requirement) &&
+					p.signal === portSignal(stored[i].signal) &&
+					p.namePattern === (stored[i].namePattern ?? null)
 			)
 		);
 	}
@@ -80,7 +96,14 @@
 	import { CreatableSelect } from '#lib/components/ui/creatable-select/index.js';
 	import { ConnectorFormModal } from '#lib/components/ui/connector-form-modal/index.js';
 	import { getConnectors } from '#lib/remote/connectors.remote.js';
-	import { nextPortRequirement, portLabelSuggestions } from '#lib/ports.js';
+	import {
+		PORT_SIGNALS,
+		nextPortRequirement,
+		portLabelSuggestions,
+		portNames,
+		suggestPortSignal
+	} from '#lib/ports.js';
+	import { portSignalLabel } from '#lib/port-signals.svelte.js';
 
 	type Props = {
 		rows: PortDraft[];
@@ -154,6 +177,25 @@
 			row.requirement = required;
 			row.autoRequirement = required;
 		}
+		// What the line carries, from the connector and the department — the
+		// same rule again: a signal somebody chose stays.
+		if (row.signal === row.autoSignal) {
+			const connector = fresh ?? connectors.find((c) => c.id === row.connectorId);
+			const signal = connector ? suggestPortSignal(connector, productCategoryId, categories) : null;
+			row.signal = signal;
+			row.autoSignal = signal;
+		}
+	}
+
+	/** "In 1 … In 16" — what the pattern makes of this line, to check it while typing. */
+	function namesPreview(row: PortDraft) {
+		const names = portNames({
+			count: row.count ?? 1,
+			label: row.label,
+			namePattern: row.namePattern,
+			connectorName: row.name
+		});
+		return names.length <= 3 ? names.join(', ') : `${names[0]} … ${names[names.length - 1]}`;
 	}
 
 	function cycleRequirement(row: PortDraft) {
@@ -253,6 +295,33 @@
 				onclick={() => removeRow(r.key)}
 			/>
 		</div>
+		<!-- What the line carries and what its ports are called, one by one —
+		     for patch lists and the cabling plan. Under the line it belongs to,
+		     indented past the count. -->
+		<div class="flex items-center gap-2 pl-[5.25rem]">
+			<select
+				aria-label="Signal"
+				class="h-8 shrink-0 rounded-md border border-input bg-background px-2 text-xs"
+				{disabled}
+				bind:value={r.signal}
+			>
+				<option value={null}>Signal …</option>
+				{#each PORT_SIGNALS as signal (signal)}
+					<option value={signal}>{portSignalLabel(signal)}</option>
+				{/each}
+			</select>
+			<Input
+				aria-label="Port names"
+				class="h-8 w-40 shrink-0 text-xs"
+				placeholder="Names, e.g. In #"
+				title="Placeholders: # counts from 1 (In # → In 1, In 2 …), #9 from 9, @ runs A, B, C"
+				{disabled}
+				bind:value={r.namePattern}
+			/>
+			{#if r.connectorId}
+				<span class="min-w-0 truncate text-xs text-muted-foreground">{namesPreview(r)}</span>
+			{/if}
+		</div>
 	{/each}
 	{#if !disabled}
 		<Button icon="add" variant="outline" size="sm" onclick={addRow}>Add connector</Button>
@@ -261,6 +330,10 @@
 		<p class="text-xs text-muted-foreground">
 			Click the circle: — optional, ● required, A/B one of the lines with that letter. The
 			production's connection check expects a cable on every required line.
+		</p>
+		<p class="text-xs text-muted-foreground">
+			Names: # counts from 1 (In # → In 1, In 2 …), #9 starts at 9, @ runs A, B, C. Left empty, the
+			label is numbered.
 		</p>
 	{/if}
 </div>

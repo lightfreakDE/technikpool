@@ -2,14 +2,19 @@ import type { RequestHandler } from './$types';
 import * as v from 'valibot';
 import { prisma } from '#lib/server/auth.js';
 import { apiError, ApiResponse, apiJson, handleApi, requireApiUser } from '#lib/server/api.js';
-import { deleteProduct, setProductPorts, updateProduct } from '#lib/server/services/products.js';
+import {
+	deleteProduct,
+	setProductDmxModes,
+	setProductPorts,
+	updateProduct
+} from '#lib/server/services/products.js';
 import {
 	catalogProductBody,
 	requireManufacturerExists,
 	requireProductExists
 } from '#lib/server/api-catalog.js';
 import { connectorSlug } from '#lib/server/services/connectors.js';
-import { PORT_REQUIREMENTS } from '#lib/ports.js';
+import { PORT_REQUIREMENTS, PORT_SIGNALS } from '#lib/ports.js';
 import { parseApiBody } from '#lib/server/api-body.js';
 import { DEFAULT_INSPECTION_TYPE_ID } from '#lib/inspection-due.js';
 
@@ -53,10 +58,23 @@ const bodySchema = v.strictObject({
 					connector: v.pipe(v.string(), v.trim(), v.minLength(1)),
 					count: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(999)),
 					label: v.optional(v.nullable(v.pipe(v.string(), v.maxLength(80)))),
-					requirement: v.optional(v.nullable(v.picklist(PORT_REQUIREMENTS)))
+					requirement: v.optional(v.nullable(v.picklist(PORT_REQUIREMENTS))),
+					signal: v.optional(v.nullable(v.picklist(PORT_SIGNALS))),
+					namePattern: v.optional(v.nullable(v.pipe(v.string(), v.maxLength(80))))
 				})
 			),
 			v.maxLength(100)
+		)
+	),
+	dmxModes: v.optional(
+		v.pipe(
+			v.array(
+				v.strictObject({
+					name: v.pipe(v.string(), v.trim(), v.minLength(1), v.maxLength(60)),
+					channels: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(512))
+				})
+			),
+			v.maxLength(50)
 		)
 	)
 });
@@ -88,7 +106,9 @@ async function portInputs(ports: v.InferOutput<typeof bodySchema>['ports']) {
 		connectorId: idOf.get(connectorSlug(p.connector))!,
 		count: p.count,
 		label: p.label ?? null,
-		requirement: p.requirement ?? null
+		requirement: p.requirement ?? null,
+		signal: p.signal ?? null,
+		namePattern: p.namePattern ?? null
 	}));
 }
 
@@ -149,6 +169,7 @@ export const PATCH: RequestHandler = ({ locals, params, request }) =>
 					})
 		});
 		if (ports) await setProductPorts(user.id, params.productId, ports);
+		if (body.dmxModes) await setProductDmxModes(user.id, params.productId, body.dmxModes);
 
 		return apiJson('ProductUpdated', {
 			product: await catalogProductBody(user.id, params.productId),
